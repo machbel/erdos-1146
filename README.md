@@ -10,7 +10,7 @@ This note proves the following. All of it is elementary and unconditional.
 
 1. **Theorem 1 (criterion).** A positive answer follows from a *single-scale, positive-proportion* Fourier property of the 3-smooth numbers. Only the frequencies $\|\theta\|\ge\omega/M$ need Fourier input; the low frequencies are handled by the Schnirelmann condition itself.
 2. **Corollary 2.** By contraposition, if $H$ is **not** an essential component, then for every fixed family of weightings there are arbitrarily large $M$ and frequencies $\theta\in[\omega/M,1/2]$ whose $\times2\times3$ orbit segment $\{2^a3^b\theta\}_{2^a3^b\le M}$ lies within $\rho$ of the integers, outside a weighted $\varepsilon$-proportion.
-3. **Proposition 3.** Bounded multiples of $1/M$ are detected by the top band $H\cap(M/2,M]$, with proportion $\ge 1/13$. So the frequencies in Corollary 2 must satisfy $M\theta\to\infty$.
+3. **Propositions 3 and 3′.** Frequencies $\theta\in[1/M,(\log M)^{\kappa}/M]$ are detected by the top band $H\cap(M/2,M]$, with proportion $\ge 1/48$. This holds for every $\kappa<1/(\mu-1)$ and $M\ge M_0(\kappa)$, where $\mu<\infty$ is the irrationality measure of $\log_23$ (finite by Feldman's and Baker's effective bounds for linear forms in logarithms); bounded $M\theta$ get proportion $\ge1/13$. So, for weightings that give the top band weight $w$ and with $\varepsilon<w/48$ (for instance $\mu^\star_M$ of Section 3 with $\varepsilon<1/192$), the frequencies in Corollary 2 must satisfy $M\theta>(\log M)^{\kappa}$ for large $M$.
 4. **Corollary 4 (digit form).** For such frequencies, the binary and ternary expansions both have few digit changes (in ternary, mostly runs of $0$s and $2$s), and almost all of the top band lies near the integers. The digit conditions carry information only when $\theta$ is not tiny (see the remark after it).
 5. **Lemma 5 (triangle lemma).** For any $\theta$, the set of $(a,b)$ with $\|2^a3^b\theta\|<\rho$ ($\rho\le1/4$) is a disjoint union of "triangles" $\{P\ge m,\ 2^a3^b|E|<\rho\}$, whose apices and parameters satisfy explicit congruences with $\theta$.
 6. **Proposition 6 (rate).** In any counterexample, $S(N)/N-\alpha\ge c\,\alpha(1-\alpha)/\log N$ for all large $N$, where $S=A+H$ and $\alpha=\sigma(A)$.
@@ -144,6 +144,37 @@ $$\#\{h\in B_M:\|h\theta\|\ge\rho\}\ \ge\ \tfrac1{13}\,|B_M|.$$
 
 `code/band.py` checks this in exact arithmetic, on a grid of 4001 values of $c\in[1,16]$. For these $c$ and $M\approx2^{40},2^{80},2^{160},2^{320}$, the minimum detected proportion at $\rho=1/4$ is $0.231$, $0.235$, $0.257$, $0.262$ (d).
 
+The same conclusion holds up to a power of $\log M$, by an elementary block argument instead of Weyl's theorem.
+
+**Proposition 3′.** Let $\beta=\log_23$, and let $\mu$ be an irrationality measure for it: $|\beta-p/q|>q^{-\mu}$ for all large $q$. Such a $\mu<\infty$ exists: $|q\log3-p\log2|>q^{-C}$ for an absolute $C$ follows from the effective lower bounds for linear forms in logarithms that are polynomial in the coefficients (N. I. Feldman, 1968; A. Baker, 1972; see Baker's book, 1975). Baker's original 1966–68 bounds, being superpolynomial, would not suffice. Let $\rho\le1/4$. Then there is $c_0=c_0(\beta,\mu)>0$ such that for all large $M$ and every $\theta$ with
+$$1\le M\theta\le c_0\,(\log M)^{1/(\mu-1)},$$
+we have
+$$\#\{h\in B_M:\|h\theta\|\ge\rho\}\ \ge\ \tfrac1{48}\,|B_M|.$$
+
+*Proof.* Keep the notation of Proposition 3: $n=|B_M|=\lfloor\log_3M\rfloor+1$, $u_b=\{\log_2M-b\beta\}$, $c=M\theta$, and $V_c$ a union of at most $c+2$ intervals with $|V_c|=\ell(c)>1/12$.
+
+*Block lemma.* Let $p/q$ be a convergent of $\beta$, so $\gcd(p,q)=1$ and $|\beta-p/q|<1/(qq')$, where $q'\ge q$ is the next convergent denominator. Then for every $b_0$ and every interval $I\subseteq\mathbb R/\mathbb Z$, the $q$ points $u_{b_0+j}$ ($0\le j<q$) include at least $q|I|-2$ points of $I$.
+- Write $u_{b_0+j}\equiv x_0-jp/q-j(\beta-p/q)$. The points $x_0-jp/q$ form a full coset of $\frac1q\mathbb Z$.
+- The perturbations $j(\beta-p/q)$ all have the same sign and modulus $<q/(qq')\le1/q$.
+- Say they are negative shifts, and $I=[s,t]$. Every coset point in $[s+1/q,t]$ is moved into $I$, and there are at least $q(|I|-1/q)-1$ such points. The other sign is symmetric.
+
+*Counting.*
+- By the block lemma, each block of $q$ consecutive indices $b$ contains at least $q|V_c|-2(c+2)\ge q/12-2(c+2)$ detected indices.
+- Choose the convergent denominator $q=q_j$ minimal with $q_j\ge48(c+2)$. Then each block contributes at least $q/24$.
+- If $q\le n$, the $\lfloor n/q\rfloor\ge n/(2q)$ disjoint blocks inside $[0,n)$ give at least $n/48$ detected indices.
+
+*Size of $q_j$.*
+- From $q_{j-1}^{-\mu}<|\beta-p_{j-1}/q_{j-1}|<1/(q_{j-1}q_j)$ we get $q_j<q_{j-1}^{\mu-1}$ once $q_{j-1}$ is large; for the finitely many small ones, $q_j\le C_{\beta,\mu}\,q_{j-1}^{\mu-1}$.
+- Hence $q_j\le C_{\beta,\mu}(48(c+2))^{\mu-1}$, which is at most $n\asymp\log M$ when $c\le c_0(\log M)^{1/(\mu-1)}$. $\square$
+
+*Remarks.*
+- A 2026 preprint (G. V. Chudnovsky, arXiv:2610.28079) states $\mu\le3$ for ratios of logarithms of multiplicatively independent rationals. If correct, it allows any exponent $<1/2$. We have not checked that preprint. For almost every real number, $\mu=2$, which would allow $(\log M)^{1-o(1)}$.
+- With $n\asymp\log M$ sample points and a target set made of about $c$ intervals, no argument of this equidistribution type can go much beyond $c\asymp\log M$. Larger $c$ is a genuine $\times2\times3$ question about the sums $\sum_{h\in B_M}e(kh\theta)$.
+- The convergent denominators of $\log_23$ are $1,1,2,5,12,41,53,306,665,15601,31867,\dots$ (partial quotients $1,1,1,2,2,3,1,5,2,23,2,2,1,1,55,\dots$). The constants are therefore only asymptotically meaningful.
+- `code/blocks.py` checks the block lemma numerically on random shifts and intervals for the first eight convergents ($q\le665$); the minimum slack in $q|I|-2$ was $0.46$ (d).
+
+*Numerics beyond the proven range (d).* `code/band2.py` takes $\theta=c/M$ on grids of $300$ values per sampled octave, with $c$ up to $8192$, and $M\approx2^{320},2^{640},2^{1280}$, so $n=202$, $404$, $808$. In the six alternate octaves $[4,8),[16,32),\dots,[4096,8192)$ that were sampled, the minimum detected proportion at $\rho=1/4$ stays between $0.39$ and $0.48$, including for $c\gg n$. A grid is not an adversary, so this says nothing rigorous.
+
 Now apply Corollary 2 to the measure $\mu_M^{\star}$ that gives weight $1/4$ each to the uniform measures on:
 - $P_2=\{2^a\le M\}$,
 - $P_3=\{3^b\le M\}$,
@@ -159,15 +190,17 @@ Take $\rho=1/9$, and use two digit facts:
 2. all but at most $\varepsilon(\lfloor\log_3M\rfloor+1)$ indices $0\le b\le\log_3M$ have $t_{b+1}=t_{b+2}\in\{0,2\}$, where $\theta=0.t_1t_2\dots$ in ternary;
 3. $\|h\theta\|<1/9$ for all but $\varepsilon|T_M|$ of the $h\in T_M$, and for all but $\varepsilon|B_M|$ of the $h\in B_M$.
 
+If moreover $\varepsilon<1/48$, then also $M\theta>c_0(\log M)^{1/(\mu-1)}$ (Proposition 3′).
+
 *Proof.*
 - Apply Corollary 2 to $\mu^\star_M$ with $\rho=1/9$, $\omega=1$ and $\varepsilon/4$, so that $\theta\ge1/M$. Each of the four detected proportions is then below $\varepsilon$.
-- Proposition 3, applied with $\rho=1/9$ and its $C$, forces $\theta>C/M$ once $M$ is large, because $\varepsilon<1/13$.
+- Proposition 3, applied with $\rho=1/9$ and its $C$, forces $\theta>C/M$ once $M$ is large, because $\varepsilon<1/13$. With $\varepsilon<1/48$, Proposition 3′ forces $M\theta>c_0(\log M)^{1/(\mu-1)}$.
 - For item 1: each $i\le\log_2M$ with $\|2^i\theta\|<1/8$ forces $d_{i+1}=d_{i+2}=d_{i+3}$, so each change is charged to a detected power $2^i$.
 - Item 2 follows the same way from $3^b$. $\square$
 
 *Remark (where the information is).* Items 1–2 and the $T_M$ part of item 3 hold automatically for every $\theta\le M^{-1+O(\varepsilon)}$. Such $\theta$ have about $\log_2 M$ leading zeros in both bases, and $\|h\theta\|<1/9$ for all $h<1/(9\theta)$.
 
-So in the range $C/M<\theta\le M^{-1+O(\varepsilon)}$, the only binding condition is the band condition 3. Proposition 3 settles it for bounded $M\theta$; a quantitative Weyl bound (Baker's irrationality measure for $\log_23$) should push this to $M\theta\le(\log M)^{\kappa}$ for some small $\kappa>0$. We have not written that out.
+So in the range $C/M<\theta\le M^{-1+O(\varepsilon)}$, the only binding condition is the band condition 3. Proposition 3 settles it for bounded $M\theta$, and, when $\varepsilon<1/48$, Proposition 3′ settles it for $M\theta\le c_0(\log M)^{1/(\mu-1)}$. The range $(\log M)^{1/(\mu-1)}\lesssim M\theta\le M^{O(\varepsilon)}$ remains open.
 
 For $\theta\ge M^{-1/2}$, say, items 1–2 are genuinely restrictive. Such $\theta$ must be within $O(1/M)$ both of a rational $n/2^A$ whose binary digits form at most $\varepsilon(\log_2M+1)+1$ blocks, and of a rational $n'/3^B$ whose ternary digits form at most $\varepsilon(\log_3M+1)+1$ blocks, mostly of $0$s and $2$s.
 
@@ -264,7 +297,7 @@ By Theorem 1, a proof of #1146 would follow from:
 
 > **Conjecture (positive-proportion $\times2\times3$).** There are $\rho,\omega,c>0$ such that, for the measures $\mu^\star_M$ of Section 3 (or any fixed family), every $\theta$ with $\|\theta\|\ge\omega/M$ satisfies $\mu^\star_M\{h:\|h\theta\|\ge\rho\}\ge c$ for all large $M$.
 
-**Small $\theta$.** Proposition 3 covers $1/M\le\theta\le C/M$. The range $C/M<\theta\le M^{-1+o(1)}$ concerns how the band products $h\theta$ are distributed modulo $1$, for $h\in(M/2,M]$ 3-smooth and $M\theta\to\infty$. Each band contains only $O(\log M)$ points, so this is a short-sum equidistribution question.
+**Small $\theta$.** Propositions 3 and 3′ cover $1/M\le\theta\le c_0(\log M)^{1/(\mu-1)}/M$. The range above that, up to $M^{-1+O(\varepsilon)}$, concerns how the band products $h\theta$ are distributed modulo $1$, for $h\in(M/2,M]$ 3-smooth and $M\theta\to\infty$. Each band contains only $O(\log M)$ points, so this is a short-sum equidistribution question.
 
 **$\theta\ge M^{-1/2}$.** Corollary 4 requires rationals $n/2^A$ and $n'/3^B$ (with $2^A,3^B\approx M$), each with at most $\varepsilon\log M$ digit blocks, to agree within $O(1/M)$.
 
@@ -287,6 +320,8 @@ Requires Python 3 with `numpy` and `scipy`.
 ```
 python -I code/triangles.py            # Lemma 5, exact check (about 1 min)
 python -I code/band.py                 # Proposition 3, exact check
+python -I code/blocks.py               # block lemma of Proposition 3', convergents of log2(3)
+python -I code/band2.py                # top-band detection for c = M*theta up to 8192
 python code/lp2.py 1048576 s3 8        # LP value for N = 2^20 (about 5 min)
 python code/lp2.py 262144 p2           # powers of 2
 python code/fixedmu.py 4194304 2       # measure mu', M = 2^22
@@ -297,7 +332,7 @@ python -I code/structured.py 48 1      # exact adversarial search, M = 2^48
 
 Research, proofs, code and write-up were produced by Claude (Anthropic's AI assistant), working autonomously at the request of Víctor Gómez, who commissioned and submitted the work.
 
-Before publication, two independent adversarial review passes checked the note. Neither found fatal errors, and their corrections are incorporated:
+Before publication, independent adversarial review passes checked the note (a third pass covered Proposition 3′). None found fatal errors, and their corrections are incorporated:
 - the vacuity of the digit conditions for tiny $\theta$, now addressed by Proposition 3 and a remark;
 - an unconditional proof of Proposition 6;
 - a weaker reading of the numerics.
@@ -310,6 +345,9 @@ Errors are still possible; corrections are welcome.
 - I. Z. Ruzsa, Essential components, *Proc. London Math. Soc.* (3) 54 (1987), 38–56.
 - I. Z. Ruzsa, Erdős and the integers, *J. Number Theory* 79 (1999), 115–163.
 - Z. Ge, T. H. Lê, Essential components in vector spaces over finite fields, *Combinatorics and Number Theory* 10 (2021), 149–165.
+- N. I. Feldman, An improvement of the estimate of a linear form in the logarithms of algebraic numbers, *Mat. Sb.* 77 (1968), 423–436.
+- A. Baker, A sharpening of the bounds for linear forms in logarithms, *Acta Arith.* 21 (1972), 117–129; *Transcendental Number Theory*, Cambridge, 1975.
+- G. V. Chudnovsky, Irrationality exponents of logarithmic numbers: values, quotients, and graded approximation, arXiv:2610.28079 (2026), preprint.
 - C. L. Stewart, On the representation of an integer in two different bases, *J. reine angew. Math.* 319 (1980), 63–72.
 - J. Bourgain, E. Lindenstrauss, Ph. Michel, A. Venkatesh, Some effective results for ×a×b, *Ergodic Theory Dynam. Systems* 29 (2009), 1705–1722.
 - H. Furstenberg, Disjointness in ergodic theory, *Math. Systems Theory* 1 (1967), 1–49.
