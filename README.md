@@ -1,0 +1,316 @@
+# Erdős Problem #1146: a Fourier criterion and the structure of potential counterexamples
+
+**Status: partial result. The problem stays open.**
+
+Erdős problem #1146 ([erdosproblems.com/1146](https://www.erdosproblems.com/1146), [Va99, 1.19]) asks:
+
+> Is $H=\{2^m3^n : m,n\ge 0\}$ an *essential component*? That is, does $\sigma(A+H)>\sigma(A)$ hold for every $A\subseteq\mathbb N$ with $0<\sigma(A)<1$, where $\sigma$ is Schnirelmann density?
+
+This note proves the following. All of it is elementary and unconditional.
+
+1. **Theorem 1 (criterion).** A positive answer follows from a *single-scale, positive-proportion* Fourier property of the 3-smooth numbers. Only the frequencies $\|\theta\|\ge\omega/M$ need Fourier input; the low frequencies are handled by the Schnirelmann condition itself.
+2. **Corollary 2.** By contraposition, if $H$ is **not** an essential component, then for every fixed family of weightings there are arbitrarily large $M$ and frequencies $\theta\in[\omega/M,1/2]$ whose $\times2\times3$ orbit segment $\{2^a3^b\theta\}_{2^a3^b\le M}$ lies within $\rho$ of the integers, outside a weighted $\varepsilon$-proportion.
+3. **Proposition 3.** Bounded multiples of $1/M$ are detected by the top band $H\cap(M/2,M]$, with proportion $\ge 1/13$. So the frequencies in Corollary 2 must satisfy $M\theta\to\infty$.
+4. **Corollary 4 (digit form).** For such frequencies, the binary and ternary expansions both have few digit changes (in ternary, mostly runs of $0$s and $2$s), and almost all of the top band lies near the integers. The digit conditions carry information only when $\theta$ is not tiny (see the remark after it).
+5. **Lemma 5 (triangle lemma).** For any $\theta$, the set of $(a,b)$ with $\|2^a3^b\theta\|<\rho$ ($\rho\le1/4$) is a disjoint union of "triangles" $\{P\ge m,\ 2^a3^b|E|<\rho\}$, whose apices and parameters satisfy explicit congruences with $\theta$.
+6. **Proposition 6 (rate).** In any counterexample, $S(N)/N-\alpha\ge c\,\alpha(1-\alpha)/\log N$ for all large $N$, where $S=A+H$ and $\alpha=\sigma(A)$.
+
+We **do not** prove the Fourier hypothesis of Theorem 1.
+
+- **Numerics (Section 7).** They are consistent with it, but they are equally consistent with a slow decay to $0$.
+- **The obstruction (Section 8).** Proving the hypothesis amounts to a quantitative "positive proportion" version of Furstenberg's $\times2\times3$ phenomenon, of two-bases-digit type.
+
+Labels:
+- **(a)** proved here from the definitions;
+- **(c)** heuristic;
+- **(d)** computational only.
+
+---
+
+## 0. Conventions
+
+- $\mathbb N=\{1,2,\dots\}$.
+- For $X\subseteq\mathbb N$: $X(n)=|X\cap[1,n]|$ and $\sigma(X)=\inf_{n\ge1}X(n)/n$.
+- Sums are taken with $0$ adjoined: $A+B=\{a+b: a\in A\cup\{0\},\ b\in B\cup\{0\}\}\setminus\{0\}$. So $A\subseteq A+H$.
+- $H=\{2^a3^b\}$ contains $1$.
+- For a real $x$, $\|x\|$ is the distance to the nearest integer, and $e(x)=e^{2\pi i x}$.
+- For $M\ge1$ let $T_M=H\cap[1,M]$, identified with the lattice set $\Lambda_M=\{(a,b)\in\mathbb Z_{\ge0}^2: 2^a3^b\le M\}$, and write $h(a,b)=2^a3^b$.
+- $(a,b)\le(a',b')$ means coordinatewise; $\wedge$ and $\vee$ are coordinatewise min and max. Hence $h(P\wedge Q)=\gcd(h(P),h(Q))$ and $h(P\vee Q)=\operatorname{lcm}(h(P),h(Q))$.
+
+Fix $A$ with $\sigma(A)=\alpha\in(0,1)$, put $S=A+H$ and $f=1_A$. For $u\ge0$:
+
+$$m_u(N)=\#\{n\in[1,N-u]: f(n)\ne f(n+u)\}.$$
+
+## 1. Almost-invariance (a)
+
+**Lemma 1.** For every $N\ge1$ and every $h\in H\cap[1,N]$,
+$$m_h(N)\le \eta(N)\,N,\qquad \eta(N):=2\Big(\frac{S(N)}N-\alpha\Big).$$
+Also $A(N)\le(\alpha+\eta(N)/2)N$, and $S(N)>\alpha N$ for every $N$. Consequently, *if* $\sigma(S)=\alpha$, then $\eta(N_j)\to0$ along some $N_j\to\infty$.
+
+*Proof.* Put $\partial(N)=S(N)-A(N)\ge0$.
+
+- If $n\le N-h$, $n\in A$ and $n+h\notin A$, then $n+h\in S\setminus A$. So the number of such $n$ is at most $\partial(N)$.
+- The number of $n\le N-h$ with $n\notin A$, $n+h\in A$ equals $(A(N)-A(h))-(A(N-h)-\#\{n\le N-h:n\in A,\ n+h\notin A\})$.
+  - Using $A(h)\ge\alpha h$ and $A(N-h)\ge\alpha(N-h)$, this is at most $A(N)-\alpha N+\partial(N)$.
+- Adding the two counts gives $m_h(N)\le2\partial(N)+(A(N)-\alpha N)\le2(S(N)-\alpha N)$, because $A(N)\ge\alpha N$.
+- The bound on $A(N)$ follows from $A(N)\le S(N)$.
+
+Strictness of $S(N)>\alpha N$:
+- $\sigma(A)>0$ forces $1\in A$.
+- If $A\cap[1,N]=[1,N]$, then $S(N)=N>\alpha N$.
+- Otherwise the least $t\le N$ missing from $A$ satisfies $t=(t-1)+1\in S\setminus A$, so $S(N)\ge A(N)+1>\alpha N$.
+
+Hence, if $\sigma(S)=\alpha$, the infimum of $S(N)/N$ is attained at no finite $N$, and any sequence with $S(N)/N\to\alpha$ tends to infinity. $\square$
+
+The last sentence is the "boundary-zero criterion" of the erdosproblemaday working report. What is used below is the *uniformity in $h$*.
+
+## 2. A Fourier criterion (a)
+
+**Theorem 1.** Let $\rho\in(0,1/2)$, $\omega\ge1$ and $c>0$. Suppose that for every $M\ge M_*$ there is a probability measure $\mu_M$ on $T_M$ with
+$$\mu_M\{h\in T_M: \|h\theta\|\ge\rho\}\ \ge\ c\qquad\text{for every }\theta\in\mathbb R\text{ with }\|\theta\|\ge \omega/M. \tag{D}$$
+Then $H$ is an essential component. More precisely, for every $A$ with $\sigma(A)=\alpha\in(0,1)$ there are $\kappa=\kappa(\alpha,\rho,\omega,c)>0$ and $N_0=N_0(\alpha,\rho,\omega,c,M_*)$ such that $S(N)/N\ge\alpha+\kappa/2$ for all $N\ge N_0$. Together with $S(N)>\alpha N$ for every $N$, this gives $\sigma(A+H)>\alpha$.
+
+*Proof.*
+
+**Parameters.**
+- $c_1=4c\sin^2(\pi\rho)$.
+- $K=\lceil 64/(c_1\alpha(1-\alpha))\rceil$.
+- $\sigma_0=\sqrt{\alpha(1-\alpha)}/(8\pi\omega)$, so that $2\pi^2\sigma_0^2\omega^2=\alpha(1-\alpha)/32$.
+- $\kappa=\min\{(1-\alpha)/100,\ \alpha(1-\alpha)/(100(8/c_1+1))\}$.
+- Given $N$, let $M=\lfloor N/K\rfloor$, $\beta=A(N)/N$ and $\eta=\eta(N)$.
+
+Since $\log2/\log3$ is irrational, consecutive elements of $H$ have ratio tending to $1$. For $\sigma_0M\le x\le2\sigma_0M$ we may also use a power of $2$ in $[x/2,x]$. Take $N_0$ so large that, for $N\ge N_0$:
+1. $M\ge M_*$;
+2. every interval $[x-\sigma_0M,x]$ with $\sigma_0M\le x\le N$ meets $H$;
+3. $(N-1)/N\ge0.99$.
+
+Let $N\ge N_0$ and suppose, for contradiction, that $\eta\le\kappa$.
+
+**Step 1 (Fourier on $\mathbb Z/N\mathbb Z$).**
+- Let $F$ be $f|_{[1,N]}$ viewed on $\mathbb Z/N\mathbb Z$, and $G=F-\beta$.
+- For $0\le s<N$ put $c_s=\#\{n\in\mathbb Z/N: F(n+s)\ne F(n)\}=\sum_n|G(n+s)-G(n)|^2$.
+- At most $s$ residues wrap around, so $c_s\le m_s(N)+s$. For $h\in T_M$, Lemma 1 gives $c_h\le\eta N+M$.
+- With $\widehat G(\xi)=\sum_nG(n)e(-n\xi/N)$, Parseval gives
+$$\sum_n|G(n+s)-G(n)|^2=\frac1N\sum_{\xi}|\widehat G(\xi)|^2\,|e(s\xi/N)-1|^2 .$$
+- Let $\Xi_{hi}=\{\xi:\|\xi/N\|\ge\omega/M\}$ and $\Xi_{lo}$ the rest.
+- If $\|x\|\ge\rho$ then $|e(x)-1|^2=4\sin^2(\pi\|x\|)\ge4\sin^2(\pi\rho)$. So by (D), $\mathbb E_{h\sim\mu_M}|e(h\xi/N)-1|^2\ge c_1$ for $\xi\in\Xi_{hi}$.
+- Averaging the identity over $h\sim\mu_M$:
+$$E_{hi}:=\frac1N\sum_{\xi\in\Xi_{hi}}|\widehat G(\xi)|^2\le\frac{\eta N+M}{c_1}.$$
+- Split $G=B+R$, where $B$ is the inverse transform of $\widehat G\,1_{\Xi_{lo}}$. Then $\sum|R|^2=E_{hi}$ and $\sum|B|^2\le\sum|G|^2=N\beta(1-\beta)\le N/4$.
+- For $0\le s\le\sigma_0M$ and $\xi\in\Xi_{lo}$ we have $|e(s\xi/N)-1|\le2\pi s\|\xi/N\|\le2\pi\sigma_0\omega$. Hence $\sum_n|B(n+s)-B(n)|^2\le(2\pi\sigma_0\omega)^2N/4$.
+- Therefore
+$$m_s(N)\le c_s\le2\sum|\Delta_sB|^2+8\sum|R|^2\le2\pi^2\sigma_0^2\omega^2N+\frac{8(\eta N+M)}{c_1}\le N\Big(\frac{\alpha(1-\alpha)}{32}+\frac{\alpha(1-\alpha)}8+\frac{8\eta}{c_1}\Big),$$
+using $8M/(c_1N)\le8/(c_1K)\le\alpha(1-\alpha)/8$.
+
+**Step 2 (all shifts).**
+- Let $\sigma_0M<u\le N-1$. Pick $h\in H$ with $u-\sigma_0M\le h\le u$ and put $s=u-h\in[0,\sigma_0M]$.
+- If $f(n)\ne f(n+u)$ with $n\le N-u$, then $f(n)\ne f(n+s)$ or $f(n+s)\ne f(n+s+h)$. Here $n\le N-s$ and $n+s\le N-h$, so $m_u(N)\le m_s(N)+m_h(N)$.
+- So for every $1\le u\le N-1$:
+$$m_u(N)\le N\Big(\tfrac{5}{32}\alpha(1-\alpha)+(8/c_1+1)\eta\Big)\le0.167\,\alpha(1-\alpha)N .$$
+
+**Step 3 (counting pairs).**
+- $\sum_{u=1}^{N-1}m_u(N)$ is the number of pairs $1\le n<n'\le N$ with $f(n)\ne f(n')$.
+- With $N_1=\lfloor N/2\rfloor$, take $n\in A\cap[1,N_1]$ and $n'\in(N_1,N]\setminus A$.
+  - There are at least $\alpha N_1\ge\alpha(N-1)/2$ choices of $n$.
+  - There are at least $(N-N_1)-(\beta N-\alpha N_1)\ge(N/2)(1-\alpha-\eta)$ choices of $n'$, because $\beta\le\alpha+\eta/2$.
+- So
+$$\sum_u m_u(N)\ge\tfrac{\alpha(N-1)}2\cdot\tfrac N2(1-\alpha-\eta)\ge0.99\cdot0.99\cdot\tfrac{\alpha(1-\alpha)}4N^2>0.24\,\alpha(1-\alpha)N^2 ,$$
+while Step 2 gives at most $0.167\,\alpha(1-\alpha)N^2$. Contradiction.
+
+Hence $\eta(N)>\kappa$ for all $N\ge N_0$. $\square$
+
+*Remark (relation to known work).* Ruzsa's study of essential components (Proc. LMS 1987), including his construction of essential components with $O((\log x)^{1+\varepsilon})$ elements, is Fourier-analytic. We were not able to read that paper. Theorem 1, or something equivalent or stronger, may well appear there or follow easily from it. We present Theorem 1 as a self-contained proof of a criterion that may be known, and we claim no novelty for it.
+
+## 3. What a counterexample must look like (a)
+
+**Corollary 2.** Suppose $H$ is not an essential component. Fix $\rho\in(0,1/2)$, $\omega\ge1$, $\varepsilon>0$, and probability measures $\mu_M$ on $T_M$. Then there are arbitrarily large $M$ and $\theta\in[\omega/M,1/2]$ with $\mu_M\{h:\|h\theta\|\ge\rho\}<\varepsilon$.
+
+*Proof.* This is the contrapositive of Theorem 1 with $c=\varepsilon$. The reduction to $\theta\in[\omega/M,1/2]$ uses $\|h\theta\|=\|h(-\theta)\|$ and periodicity. $\square$
+
+Very small frequencies are always detected by the top band.
+
+**Proposition 3.** Let $B_M=H\cap(M/2,M]$, let $\rho\le1/4$, and let $C\ge1$. For $M\ge M_0(C)$ and every $\theta\in[1/M,C/M]$,
+$$\#\{h\in B_M:\|h\theta\|\ge\rho\}\ \ge\ \tfrac1{13}\,|B_M|.$$
+
+*Proof.*
+- For each $b$ with $3^b\le M$, exactly one $a\ge0$ satisfies $2^a3^b\in(M/2,M]$. So $|B_M|=\lfloor\log_3M\rfloor+1$ and $h_b/M=2^{-u_b}$, where $u_b=\{\log_2M-b\log_23\}$.
+- Since $\log_23$ is irrational, the discrepancy $D_n$ (over intervals) of the shifted rotation $(u_b)_{b<n}$ tends to $0$ as $n\to\infty$. It is at most twice the discrepancy of the unshifted sequence, so the convergence is uniform in the shift $\log_2M$ (Weyl).
+- Write $c=M\theta\in[1,C]$ and $V_c=\{u\in[0,1):\|c2^{-u}\|\ge\rho\}$. This set is a union of at most $C+2$ intervals.
+- Its measure is $\ell(c)=\int_{J}\frac{dx}{x\ln2}\ge\frac{|J|}{c\ln2}$, where $J=\{x\in(c/2,c]:\|x\|\ge\rho\}$.
+- We claim $|J|\ge c/16$, using $\rho\le1/4$.
+  - For $c\ge2$, the interval $(c/2,c]$ contains $\lfloor c/2\rfloor\ge c/4$ disjoint subintervals of length $1$, each carrying exactly $1-2\rho\ge1/2$ of $\{\|x\|\ge\rho\}$.
+  - For $1\le c\le2$, a direct check of the three cases $c\le1+\rho$, $1+\rho\le c\le2-2\rho$ and $c\ge2-2\rho$ gives $|J|\ge(1-3\rho)/2\ge1/8$.
+- Hence $\ell(c)\ge1/(16\ln2)>1/12$, and the detected proportion is at least $\ell(c)-2(C+2)D_{|B_M|}\ge1/13$ for $M$ large. $\square$
+
+`code/band.py` checks this in exact arithmetic, on a grid of 4001 values of $c\in[1,16]$. For these $c$ and $M\approx2^{40},2^{80},2^{160},2^{320}$, the minimum detected proportion at $\rho=1/4$ is $0.231$, $0.235$, $0.257$, $0.262$ (d).
+
+Now apply Corollary 2 to the measure $\mu_M^{\star}$ that gives weight $1/4$ each to the uniform measures on:
+- $P_2=\{2^a\le M\}$,
+- $P_3=\{3^b\le M\}$,
+- $T_M$,
+- $B_M$.
+
+Take $\rho=1/9$, and use two digit facts:
+- If $\|x\|<1/8$, the first three binary digits of $x\bmod1$ are $000$ or $111$.
+- If $\|x\|<1/9$, the first two ternary digits are $00$ or $22$.
+
+**Corollary 4.** If $H$ is not an essential component, then for every $\varepsilon\in(0,1/13)$ and every $C\ge1$ there are arbitrarily large $M$ and $\theta\in(C/M,1/2]$ such that:
+1. at most $\varepsilon(\lfloor\log_2M\rfloor+1)$ indices $0\le i\le\log_2M$ have $d_{i+1}\ne d_{i+2}$, where $\theta=0.d_1d_2\dots$ in binary;
+2. all but at most $\varepsilon(\lfloor\log_3M\rfloor+1)$ indices $0\le b\le\log_3M$ have $t_{b+1}=t_{b+2}\in\{0,2\}$, where $\theta=0.t_1t_2\dots$ in ternary;
+3. $\|h\theta\|<1/9$ for all but $\varepsilon|T_M|$ of the $h\in T_M$, and for all but $\varepsilon|B_M|$ of the $h\in B_M$.
+
+*Proof.*
+- Apply Corollary 2 to $\mu^\star_M$ with $\rho=1/9$, $\omega=1$ and $\varepsilon/4$, so that $\theta\ge1/M$. Each of the four detected proportions is then below $\varepsilon$.
+- Proposition 3, applied with $\rho=1/9$ and its $C$, forces $\theta>C/M$ once $M$ is large, because $\varepsilon<1/13$.
+- For item 1: each $i\le\log_2M$ with $\|2^i\theta\|<1/8$ forces $d_{i+1}=d_{i+2}=d_{i+3}$, so each change is charged to a detected power $2^i$.
+- Item 2 follows the same way from $3^b$. $\square$
+
+*Remark (where the information is).* Items 1–2 and the $T_M$ part of item 3 hold automatically for every $\theta\le M^{-1+O(\varepsilon)}$. Such $\theta$ have about $\log_2 M$ leading zeros in both bases, and $\|h\theta\|<1/9$ for all $h<1/(9\theta)$.
+
+So in the range $C/M<\theta\le M^{-1+O(\varepsilon)}$, the only binding condition is the band condition 3. Proposition 3 settles it for bounded $M\theta$; a quantitative Weyl bound (Baker's irrationality measure for $\log_23$) should push this to $M\theta\le(\log M)^{\kappa}$ for some small $\kappa>0$. We have not written that out.
+
+For $\theta\ge M^{-1/2}$, say, items 1–2 are genuinely restrictive. Such $\theta$ must be within $O(1/M)$ both of a rational $n/2^A$ whose binary digits form at most $\varepsilon(\log_2M+1)+1$ blocks, and of a rational $n'/3^B$ whose ternary digits form at most $\varepsilon(\log_3M+1)+1$ blocks, mostly of $0$s and $2$s.
+
+## 4. The triangle lemma (a)
+
+**Lemma 5.** Let $\theta\in\mathbb R$, $M\ge1$, $0<\rho\le1/4$, and $U=\{P\in\Lambda_M:\|h(P)\theta\|<\rho\}$. Split $U$ into components under lattice adjacency (points differing by a unit vector). Every component $C$ has a real $E_C$ and a point $m_C\in C$ such that:
+1. $h(P)\theta-h(P)E_C\in\mathbb Z$ and $|h(P)E_C|<\rho$ for every $P\in C$;
+2. $m_C$ is the **minimum** of $C$, and $C=\{P\in\Lambda_M: P\ge m_C,\ h(P)|E_C|<\rho\}$;
+3. $\theta-E_C\in h(m_C)^{-1}\mathbb Z$;
+4. if $C\ne C'$, then $E_C\ne E_{C'}$, and $|E_C-E_{C'}|\ge1/\operatorname{lcm}(h(m_C),h(m_{C'}))$.
+
+In the coordinates $(a\log2,\ b\log3)$, each component is the set of lattice points in a right isosceles triangle. Its right-angle vertex is the apex $m_C$, and its hypotenuse lies on the line $a\log2+b\log3=\log\min(M,\rho/|E_C|)$, with $\rho/0=\infty$. Components may be single points.
+
+Distinct components are never adjacent. So the lattice points adjacent to a component from outside are not in $U$; examples are the lower neighbours of the apex and the outer layer along the hypotenuse.
+
+*Proof.*
+- Let $e(P)\in(-\tfrac12,\tfrac12]$ be the signed residue of $h(P)\theta$, so $|e(P)|<\rho$ on $U$.
+- If $P$ and $P'=P+(1,0)$ are both in $U$, then $e(P')-2e(P)\in\mathbb Z$ and $|e(P')-2e(P)|<3\rho<1$, so $e(P')=2e(P)$.
+- Likewise, for $P+(0,1)$ we get $|e(P')-3e(P)|<4\rho\le1$, so $e(P')=3e(P)$.
+- So $E(P):=e(P)/h(P)$ is constant on components, which gives item 1.
+
+**Up-closure.** Let $P\in C$, $Q\in\Lambda_M$, $Q\ge P$ and $h(Q)|E|<\rho$.
+- Then $h(Q)\theta=(h(Q)/h(P))\,h(P)\theta\equiv h(Q)E\pmod1$, so $Q\in U$.
+- Every point $R$ on a monotone lattice path from $P$ to $Q$ satisfies $h(R)\le h(Q)\le M$ and $h(R)|E|<\rho$, so it is in $U$ too. Hence $Q\in C$.
+
+**Minimum.** Let $m,m'\in C$.
+- From item 1, $\theta-E\in h(m)^{-1}\mathbb Z\cap h(m')^{-1}\mathbb Z=h(m\wedge m')^{-1}\mathbb Z$.
+- So $h(m\wedge m')\theta\equiv h(m\wedge m')E$, with $|h(m\wedge m')E|\le|h(m)E|<\rho$. Thus $m\wedge m'\in U$, with signed residue $h(m\wedge m')E$.
+- Up-closure from $m\wedge m'$ puts $m$ in the same component, so $m\wedge m'\in C$.
+- Therefore $C$ is closed under $\wedge$ and has a least element. This proves item 2 (the inclusion $\supseteq$ is up-closure) and item 3.
+
+**Item 4.**
+- $E_C-E_{C'}\in h(m_C)^{-1}\mathbb Z+h(m_{C'})^{-1}\mathbb Z=\operatorname{lcm}^{-1}\mathbb Z$.
+- If $E_C=E_{C'}$, the same argument puts $m_C\wedge m_{C'}$ in $U$, with monotone paths inside $U$ to both apices, so $C=C'$. $\square$
+
+`code/triangles.py` checks items 1–3 in exact rational arithmetic on 3000 random $(\theta,M,\rho)$; all 66 046 components were triangles (d).
+
+*Informal consequence.* Consider a frequency as in Corollary 4 with $\theta\ge M^{-1/2}$. Up to an $\varepsilon$-proportion in each of the four weightings, $\Lambda_M$ is covered by disjoint triangles, separated by gaps at least one lattice point wide, and subject to the congruences 3–4. (For tiny $\theta$ a single triangle with apex $(0,0)$ covers almost everything, which is why the band condition is needed.)
+
+Plane geometry alone does not exclude such near-coverings. For example, the recursive covering of a triangle by positive half-size copies leaves arbitrarily small area using $O_\varepsilon(1)$ triangles. The arithmetic in items 3–4 is what must exclude them.
+
+## 5. A rate for counterexamples (a)
+
+**Proposition 6.** There is an absolute $c_2>0$ with the following property. For every $A$ with $\sigma(A)=\alpha\in(0,1)$ there is $N_0(\alpha)$ such that every $N\ge N_0(\alpha)$ satisfies
+$$\frac{S(N)}N-\alpha\ \ge\ c_2\,\frac{\alpha(1-\alpha)}{\log N}.$$
+
+*Proof.* Rerun the proof of Theorem 1 at the single scale $N$ with these choices:
+- $\rho=1/4$ and $\omega=1$;
+- $\mu_M$ uniform on the powers of $2$ in $[1,M]$;
+- $c=1/(\log_2N+1)$, which is at most $1/(\log_2M+1)$.
+
+**Hypothesis (D) holds with this $c$.** Let $\theta\in[1/M,1/2]$.
+- If $\theta\ge1/4$, then $h=1$ detects it.
+- Otherwise take the least $a\ge1$ with $2^a\theta\ge1/4$. Then $2^a\theta<1/2$, so $\|2^a\theta\|\ge1/4$, and $2^a<1/(2\theta)\le M/2$.
+
+**Consequences for the parameters.** Now $c_1\asymp1/\log N$, $K\asymp\log N/(\alpha(1-\alpha))$ and $\sigma_0M\asymp_\alpha N/\log N$.
+
+**Replacing Step 2 by greedy subtraction of powers of 2.**
+- Set $u_0=u$ and $u_{i+1}=u_i-2^{\lfloor\log_2u_i\rfloor}<u_i/2$. Stop at the first $r$ with $u_r\le\sigma_0M$; then $r\le\log_2(N/(\sigma_0M))+1=O_\alpha(\log\log N)$.
+- Telescoping, with all intermediate points in $[1,N]$, gives $m_u\le m_{u_r}+\sum_{i<r}m_{2^{\lfloor\log_2u_i\rfloor}}\le m_{u_r}+r\eta N$.
+
+**Conclusion.** Step 3 then gives a contradiction as soon as $(8/c_1+r+1)\eta\le\alpha(1-\alpha)/100$, and $8/c_1+r+1\asymp\log N$. $\square$
+
+The proof uses only powers of $2$. So Proposition 6 holds for every set containing all powers of $2$, including the non-essential set $\{2^k\}$ itself. It says that $\sigma(A+H)=\sigma(A)$ can be approached at most logarithmically fast.
+
+## 6. LP duality (a)
+
+For fixed $M$ and $\rho$, the pattern $\{h:\|h\theta\|\ge\rho\}$ takes finitely many values as $\theta$ varies. Von Neumann's minimax theorem then gives
+$$\max_{\mu}\ \min_{\|\theta\|\ge\omega/M}\mu\{h:\|h\theta\|\ge\rho\}=\min_{\nu}\ \max_{h\in T_M}\nu\{\theta:\|h\theta\|\ge\rho\},$$
+where $\nu$ ranges over (finitely supported) probability measures on $\{\theta:\|\theta\|\ge\omega/M\}$.
+
+So (D) fails at scale $M$ exactly when some random frequency $\theta\sim\nu$, with $\|\theta\|\ge\omega/M$, makes **every** single $h\in T_M$ detect it with probability less than $c$. In the proof of Theorem 1, the normalised high-frequency spectral measure $|\widehat G|^2$ plays an analogous role, with the weight $|e(h\theta)-1|^2$ in place of the indicator.
+
+## 7. Numerical evidence (d)
+
+These numbers are evidence only, not part of any proof. They test frequencies on finite grids or by heuristic search, not all real $\theta$, and they use $\rho=0.1$ with a strict inequality.
+
+| computation | range | result |
+|---|---|---|
+| LP optimum $v(N)=\max_\mu\min_\theta\mu\{\|h\theta\|>0.1\}$<br>$h\in H\cap[1,N/4]$, $\theta\in\frac1{8N}\mathbb Z\cap[16/N,1/2]$<br>(`code/lp2.py`) | $N=2^{12},2^{14},2^{16},2^{18},2^{20}$ | $0.539,\ 0.475,\ 0.450,\ 0.433,\ 0.415$ |
+| same LP for powers of $2$ only | $N=2^{12},2^{15},2^{18}$ | $1/3,\ 1/4,\ 1/5$, i.e. $3/\log_2(N/8)$, tending to $0$ |
+| measure $\mu'_M$: ¼ each on $P_2$, $P_3$, the band $T_M\cap[M/160,M]$ and $T_M$<br>minimum over the grid $\frac1{RM}\mathbb Z\cap[16/M,1/2]$<br>(`code/fixedmu.py`; $R=4$ up to $2^{18}$, $R=2$ after) | $M=2^{10},2^{12},\dots,2^{22}$ | $0.408,\ 0.384,\ 0.366,\ 0.349,\ 0.339,\ 0.335,\ 0.330$ |
+| $\mu'_M$, exact arithmetic, adversarial search over sums of at most three terms $\pm n/(2^k3^j)$ plus local search<br>(`code/structured.py`) | $M=2^{24},2^{32},2^{40},2^{48}$ | $0.292,\ 0.282,\ 0.268,\ 0.259$; minimizers $\theta\approx\tfrac12,\ \tfrac12,\ \tfrac1{32},\ \tfrac1{16}$ |
+
+How to read these numbers:
+- **Every sequence is still decreasing.**
+- **The LP values fit $a+b/\log_2N$ (with $a\approx0.23$) and $b'/\sqrt{\log_2N}$ about equally well.** So they are consistent both with a positive limit and with slow decay to $0$; the data do **not** decide whether (D) holds.
+- **The grid resolution limits the third row.** At resolution $1/(2M)$, the products $h\theta$ with $h\approx M$ move by up to $1/2$ between grid points, and the structured search at $2^{24}$ already goes below the grid value at $2^{22}$.
+- **The infimum for $\mu'_M$ is at most $3/16+o(1)$.** At $\theta=1/16$, three of every four powers of $3$ detect (since $3^b\bmod16$ cycles through $1,3,9,11$), and only an $o(1)$ share of the other three components does. Its value is $0.259$ at $2^{48}$, $0.223$ at $2^{100}$ and $0.205$ at $2^{200}$. Much of the decrease in the last row is this single fixed $\theta$ converging to its positive limit.
+
+## 8. What remains, and why it is hard (c)
+
+By Theorem 1, a proof of #1146 would follow from:
+
+> **Conjecture (positive-proportion $\times2\times3$).** There are $\rho,\omega,c>0$ such that, for the measures $\mu^\star_M$ of Section 3 (or any fixed family), every $\theta$ with $\|\theta\|\ge\omega/M$ satisfies $\mu^\star_M\{h:\|h\theta\|\ge\rho\}\ge c$ for all large $M$.
+
+**Small $\theta$.** Proposition 3 covers $1/M\le\theta\le C/M$. The range $C/M<\theta\le M^{-1+o(1)}$ concerns how the band products $h\theta$ are distributed modulo $1$, for $h\in(M/2,M]$ 3-smooth and $M\theta\to\infty$. Each band contains only $O(\log M)$ points, so this is a short-sum equidistribution question.
+
+**$\theta\ge M^{-1/2}$.** Corollary 4 requires rationals $n/2^A$ and $n'/3^B$ (with $2^A,3^B\approx M$), each with at most $\varepsilon\log M$ digit blocks, to agree within $O(1/M)$.
+
+A naive count runs as follows:
+- There are $e^{O(H(\varepsilon))\log M}$ candidates of each kind.
+- If binary and ternary sparsity behaved independently, the expected number of coincidences would be about $M^{H}\cdot M^{H-1}=M^{2H(\varepsilon)/\log 2-1}\to0$ for small $\varepsilon$, with entropy in nats and digits counted in base 2.
+
+This is only a heuristic. The independence assumption is false for tiny $\theta$, which are sparse in both bases at once; that is why that range is treated separately above.
+
+Known tools fall short:
+- Furstenberg's theorem and its effective forms (Bourgain–Lindenstrauss–Michel–Venkatesh) give density of $\times2\times3$ orbits, not a positive proportion of points far from the integers.
+- Lower bounds for the digit complexity of the same integer in two bases (Stewart) grow only like $\log\log/\log\log\log$. Even if they could be transferred to this real-number setting (which we have not done), they would give far less than a positive proportion.
+
+We have not succeeded in turning linear forms in logarithms (Baker, Yu) into exclusions of the relevant configurations beyond very short digit blocks. We regard the remaining gap as a Diophantine obstruction of two-bases-digit type, of a strength not currently available.
+
+## 9. Reproducing
+
+Requires Python 3 with `numpy` and `scipy`.
+
+```
+python -I code/triangles.py            # Lemma 5, exact check (about 1 min)
+python -I code/band.py                 # Proposition 3, exact check
+python code/lp2.py 1048576 s3 8        # LP value for N = 2^20 (about 5 min)
+python code/lp2.py 262144 p2           # powers of 2
+python code/fixedmu.py 4194304 2       # measure mu', M = 2^22
+python -I code/structured.py 48 1      # exact adversarial search, M = 2^48
+```
+
+## Credits
+
+Research, proofs, code and write-up were produced by Claude (Anthropic's AI assistant), working autonomously at the request of Víctor Gómez, who commissioned and submitted the work.
+
+Before publication, two independent adversarial review passes checked the note. Neither found fatal errors, and their corrections are incorporated:
+- the vacuity of the digit conditions for tiny $\theta$, now addressed by Proposition 3 and a remark;
+- an unconditional proof of Proposition 6;
+- a weaker reading of the numerics.
+
+Errors are still possible; corrections are welcome.
+
+## References
+
+- [Va99] *Some of Paul's favorite problems*, problem 1.19.
+- I. Z. Ruzsa, Essential components, *Proc. London Math. Soc.* (3) 54 (1987), 38–56.
+- I. Z. Ruzsa, Erdős and the integers, *J. Number Theory* 79 (1999), 115–163.
+- Z. Ge, T. H. Lê, Essential components in vector spaces over finite fields, *Combinatorics and Number Theory* 10 (2021), 149–165.
+- C. L. Stewart, On the representation of an integer in two different bases, *J. reine angew. Math.* 319 (1980), 63–72.
+- J. Bourgain, E. Lindenstrauss, Ph. Michel, A. Venkatesh, Some effective results for ×a×b, *Ergodic Theory Dynam. Systems* 29 (2009), 1705–1722.
+- H. Furstenberg, Disjointness in ergodic theory, *Math. Systems Theory* 1 (1967), 1–49.
+- erdosproblemaday.com, working report on #1146 (boundary-zero criterion, periodic competitors, CP-SAT values).
