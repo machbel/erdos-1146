@@ -14,11 +14,13 @@ This note proves the following. All of it is elementary and unconditional.
 4. **Corollary 4 (digit form).** For such frequencies, the binary and ternary expansions both have few digit changes (in ternary, mostly runs of $0$s and $2$s), and almost all of the top band lies near the integers. The digit conditions carry information only when $\theta$ is not tiny (see the remark after it).
 5. **Lemma 5 (triangle lemma).** For any $\theta$, the set of $(a,b)$ with $\|2^a3^b\theta\|<\rho$ ($\rho\le1/4$) is a disjoint union of "triangles" $\{P\ge m,\ 2^a3^b|E|<\rho\}$, whose apices and parameters satisfy explicit congruences with $\theta$.
 6. **Proposition 6 (rate).** In any counterexample, $S(N)/N-\alpha\ge c\,\alpha(1-\alpha)/\log N$ for all large $N$, where $S=A+H$ and $\alpha=\sigma(A)$.
+7. **Proposition 7 (rows and columns).** Every $\theta$ with $\|\theta\|\ge1/M$ is detected by at least $\log M/(2\log3)$ elements of $H\cap[1,M]$ ($\rho\le1/6$).
+8. **Proposition 8 (reduction for $\theta\ge M^{-1/2}$).** The Fourier hypothesis, even restricted to the frequencies $2^{-k}\ge M^{-1/2}$, implies that infinitely many powers $3^b$ have $\gg b$ of their $\approx b\log_23$ binary positions "non-constant", and hence $\gg b$ nonzero binary digits. The best individual lower bound we know is $s_2(3^b)>\log b/(2\log\log b)$, from Stewart's theorem; on average over $b$ we prove only $\gg\log b$, both for these positions and for $s_2(3^b)$ (Lemma 9). Likewise, infinitely many $2^a$ would need $\gg a$ nonzero ternary digits.
 
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
 - **Numerics (Section 7).** They are consistent with it, but they are equally consistent with a slow decay to $0$.
-- **The obstruction (Section 8).** Proving the hypothesis amounts to a quantitative "positive proportion" version of Furstenberg's $\times2\times3$ phenomenon, of two-bases-digit type.
+- **The obstruction (Section 8).** Proving the hypothesis amounts to a quantitative "positive proportion" version of Furstenberg's $\times2\times3$ phenomenon, of two-bases-digit type. Proposition 8 makes this precise in the range $\theta\ge M^{-1/2}$.
 
 Labels:
 - **(a)** proved here from the definitions;
@@ -313,6 +315,49 @@ Known tools fall short:
 
 We have not succeeded in turning linear forms in logarithms (Baker, Yu) into exclusions of the relevant configurations beyond very short digit blocks. We regard the remaining gap as a Diophantine obstruction of two-bases-digit type, of a strength not currently available.
 
+## 8′. The range $\theta\ge M^{-1/2}$: a reduction to binary digits of $3^b$ (a)
+
+This section shows what the conjecture of Section 8 costs in the range $\|\theta\|\ge M^{-1/2}$. First, an unconditional lower bound of logarithmic size.
+
+**Proposition 7.** Let $0<\rho\le1/6$, $M\ge1$ and $\|\theta\|\ge1/M$. Then
+$$\#\{h\in T_M:\|h\theta\|\ge\rho\}\ \ge\ \frac{\log M}{2\log3}.$$
+
+*Proof.*
+- *Rows.* Fix $b$ with $3^b\le M$ and let $A_b=\lfloor\log_2(M/3^b)\rfloor$. Suppose $\|2^a3^b\theta\|<\rho$ for all $0\le a\le A_b$. Write $y_a$ for the signed distance from $2^a3^b\theta$ to the nearest integer. Since $|2y_a|<2\rho<1/2$, we get $y_{a+1}=2y_a$, so $|y_0|<\rho2^{-A_b}<2\rho\,3^b/M$. Call such a row *empty*. For an empty row, $|\theta-n_b/3^b|<1/(2M)$ for some integer $n_b$.
+- If rows $b<b'$ are both empty and $n_b/3^b\ne n_{b'}/3^{b'}$, these fractions differ by at least $3^{-b'}\ge1/M$, but by the previous item they differ by less than $1/M$. So all empty rows give the same rational $r=n_0/3^{c_0}$ in lowest terms, every empty row has $b\ge c_0$, and the $c_0$ rows $b<c_0$ each contain a detected point.
+- *Columns.* The same argument with $\times3$ (using $|3y|<3\rho\le1/2$) shows: all empty columns $a$ give one rational $r'=m_0/2^{a_0}$ with $|\theta-r'|<1/(2M)$, and the $a_0$ columns $a<a_0$ each contain a detected point.
+- If no row is empty, there are $\lfloor\log_3M\rfloor+1$ detected points, one per row; similarly if no column is empty. Otherwise $|r-r'|<1/M$. If $r=r'$, then $r$ is an integer (coprime denominators), so $\|\theta\|<1/(2M)$, which is excluded. So $r\ne r'$, hence $|r-r'|\ge1/(2^{a_0}3^{c_0})$ and $2^{a_0}3^{c_0}>M$. Then $c_0\log3>\frac12\log M$ or $a_0\log2>\frac12\log M$, and the number of detected points is at least $\max(a_0,c_0)\ge\log M/(2\log3)$. $\square$
+
+Since $|T_M|\asymp(\log M)^2$, this is a proportion $\gg1/\log M$ only. The next result explains why going further in this range needs new ideas.
+
+For an integer $n\ge1$ and $0<\rho<1/2$, let
+$$N_\rho(n)=\#\{j\ge1:\ \|n/2^j\|\ge\rho\}.$$
+$\|n/2^j\|$ is read off the binary digits of $n$ just below position $j$. If $L=\lceil\log_2(1/\rho)\rceil+1$ and the $L$ digits of $n$ just below position $j$ are all equal, then $\|n/2^j\|<\rho$. Let $\kappa_2(n)$ be the number of changes between consecutive binary digits of $n$, and $s_2(n)$ the number of nonzero binary digits. Pad the digit string with zeros on both sides; this adds at most two changes (above the top digit, and below the last digit if $n$ is odd). Each detected $j$ has a change of the padded string among the $L-1$ gaps just below position $j$, and each change serves at most $L-1$ values of $j$. Hence $N_\rho(n)\le(L-1)(\kappa_2(n)+2)\le L\,(2s_2(n)+1)$, using $\kappa_2(n)\le2s_2(n)-1$. (Without the padding the bound $L(\kappa_2+1)$ can fail, for example for $n=2^m-1$.)
+
+**Proposition 8.** Suppose hypothesis (D) of Theorem 1 holds with constants $\rho,\omega,c$, even only for the frequencies $\theta\in[M^{-1/2},1/2]$. Then:
+1. There are infinitely many $b$ with $N_\rho(3^b)\ge(c/2-o(1))\,b\log_23$. In particular $s_2(3^b)\ge c'b$ for infinitely many $b$, with $c'=c'(\rho,c)>0$.
+2. If (D) holds with $\mu_M$ uniform on $T_M$, then $\sum_{b\le B}N_\rho(3^b)\ge c''B^2$ for all large $B$.
+3. The same statements hold with the roles of $2$ and $3$ exchanged: $N^{(3)}_\rho(n)=\#\{j\ge1:\|n/3^j\|\ge\rho\}$ satisfies $N^{(3)}_\rho(2^a)\gg a$ for infinitely many $a$. Since a window of ternary digits that are all $0$ or all $2$ gives $\|n/3^j\|<\rho$, this means that the ternary expansion of $2^a$ has $\gg a$ positions outside long runs of $0$s and of $2$s, and in particular $\gg a$ nonzero ternary digits. (A run of $1$s is detected, so this is not a statement about digit changes.)
+
+*Proof.*
+- Take $M=2^K$ and the frequencies $\theta_k=2^{-k}$, $1\le k\le K_1=\lfloor K/2\rfloor$. They satisfy $M^{-1/2}\le\theta_k\le1/2$.
+- For $h=2^a3^b$, the number $h\theta_k=3^b2^{a-k}$ is an integer if $a\ge k$. If $a<k$, then $\|h\theta_k\|=\|3^b/2^{k-a}\|$.
+- Sum the inequalities $\mu_M\{h:\|h\theta_k\|\ge\rho\}\ge c$ over $k$:
+$$cK_1\ \le\ \sum_{h=2^a3^b\in T_M}\mu_M(h)\,\#\{k\le K_1:\ k>a,\ \|3^b/2^{k-a}\|\ge\rho\}\ \le\ \max_{3^b\le M}N_\rho(3^b).$$
+- So some $b$ with $3^b\le2^K$ has $N_\rho(3^b)\ge cK_1\ge\frac c2\,b\log_23-c$. Since $N_\rho(n)\le\log_2(n/\rho)+1$, this $b$ is at least $(cK_1-O(1))/\log_23$, which tends to infinity with $K$. This proves item 1; the bound on $s_2$ follows from $N_\rho\le L(2s_2+1)$.
+- For item 2, with $\mu_M$ uniform, the same sum gives $cK_1|T_M|\le\sum_{(a,b)\in T_M}N_\rho(3^b)\le(K+1)\sum_{b\le K/\log_23}N_\rho(3^b)$, and $|T_M|\asymp K^2$.
+- Item 3: take $M=3^K$ and $\theta_k=3^{-k}$. $\square$
+
+**What is known.** Senge and Straus (1973) showed $s_2(3^b)\to\infty$, and a consequence of Stewart's two-bases theorem (1980) is $s_2(3^b)>\log b/(2\log\log b)$ for large $b$. Bugeaud (2026) recently showed, by the Schmidt Subspace Theorem, that for large $b$ the binary word of $3^b$ is not Sturmian, and more generally does not have factor complexity $p(\ell)\le C\ell$. He describes the Senge–Straus and Stewart results and those of Bugeaud–Kaneko (2018) as the only earlier contributions he knows of. None of these gives a linear number of digits. We know of no result giving $s_2(3^b)\gg b$, or $N_\rho(3^b)\gg b$, even for infinitely many $b$. On average, the elementary bound is the following.
+
+**Lemma 9.** For $0<\rho<1/2$, $\sum_{0\le b<B}N_\rho(3^b)\ge(1-2\rho-o(1))\,B\log_2B$.
+
+*Proof.* For $j\ge3$, the residue $3^b\bmod2^j$ is periodic in $b$ with period $2^{j-2}$. Over one period it runs once through the subgroup $\langle3\rangle=\{r\equiv1,3\bmod8\}$ of $(\mathbb Z/2^j)^{\times}$. A proportion $1-2\rho+O(2^{3-j})$ of these residues $r$ satisfies $\|r/2^j\|\ge\rho$. So for $2^{j}\le B/\log B$, the average over $b<B$ of $\mathbf 1[\|3^b/2^j\|\ge\rho]$ is $1-2\rho+O(2^{3-j}+1/\log B)$. Summing over $3\le j\le\log_2B-\log_2\log B$ gives the claim. $\square$
+
+So a proof of the conjecture of Section 8 in the range $\theta\ge M^{-1/2}$, for any family of weightings, would have to produce infinitely many $3^b$ with linearly many binary digit changes (item 1). For the uniform weighting it would also have to lift the average from $B\log B$ (Lemma 9) to $B^2$ (item 2). In this range it requires at least some control of the *middle* binary digits of $3^b$. (c) Heuristically, 2-adic periodicity controls only the lowest $O(\log b)$ digits, and equidistribution of $b\log_23$ only the highest $O(\log b)$.
+
+*Numerics (d).* `code/digits3.py` computes $N_{1/9}(3^b)/\log_2(3^b)$ exactly for $20\le b\le3000$: the minimum is $0.672$ (at $b=46$), the mean is $0.781$, close to the random-digit value $7/9$. The uniform detected proportion of $\theta=2^{-k}=M^{-1/2}$, with $M=4^k$, is $0.452$, $0.416$, $0.398$, $0.397$, $0.393$ for $k=20,40,80,160,320$, close to $7/18$. `code/axes_bb.py` minimises, by exact branch and bound over $\theta\in[M^{-1/2},1/2]$, the detected proportion on the two axes $\{2^a\}\cup\{3^b\}$ alone (sum of the two proportions): $0.594$, $0.546$, $0.485$, $0.421$ for $M=2^{16},2^{20},2^{24},2^{28}$, attained at $\theta=2^{-8},\ 5\cdot2^{-12},\ 5\cdot2^{-14},\ 3^{-8}$ respectively, all within a factor $1.25$ of $M^{-1/2}$, in line with the heuristic limit $7/18$. These are consistent with the conjecture and prove nothing.
+
 ## 9. Reproducing
 
 Requires Python 3 with `numpy` and `scipy`.
@@ -322,6 +367,8 @@ python -I code/triangles.py            # Lemma 5, exact check (about 1 min)
 python -I code/band.py                 # Proposition 3, exact check
 python -I code/blocks.py               # block lemma of Proposition 3', convergents of log2(3)
 python -I code/band2.py                # top-band detection for c = M*theta up to 8192
+python -I code/digits3.py              # Section 8': binary digits of 3^b, detection of theta = M^{-1/2}
+python -I code/axes_bb.py 24           # Section 8': exact branch and bound on the two axes
 python code/lp2.py 1048576 s3 8        # LP value for N = 2^20 (about 5 min)
 python code/lp2.py 262144 p2           # powers of 2
 python code/fixedmu.py 4194304 2       # measure mu', M = 2^22
@@ -332,7 +379,7 @@ python -I code/structured.py 48 1      # exact adversarial search, M = 2^48
 
 Research, proofs, code and write-up were produced by Claude (Anthropic's AI assistant), working autonomously at the request of Víctor Gómez, who commissioned and submitted the work.
 
-Before publication, independent adversarial review passes checked the note (a third pass covered Proposition 3′). None found fatal errors, and their corrections are incorporated:
+Before publication, independent adversarial review passes checked the note (a third pass covered Proposition 3′, a fourth Section 8′). None found fatal errors, and their corrections are incorporated:
 - the vacuity of the digit conditions for tiny $\theta$, now addressed by Proposition 3 and a remark;
 - an unconditional proof of Proposition 6;
 - a weaker reading of the numerics.
@@ -348,6 +395,9 @@ Errors are still possible; corrections are welcome.
 - N. I. Feldman, An improvement of the estimate of a linear form in the logarithms of algebraic numbers, *Mat. Sb.* 77 (1968), 423–436.
 - A. Baker, A sharpening of the bounds for linear forms in logarithms, *Acta Arith.* 21 (1972), 117–129; *Transcendental Number Theory*, Cambridge, 1975.
 - G. V. Chudnovsky, Irrationality exponents of logarithmic numbers: values, quotients, and graded approximation, arXiv:2610.28079 (2026), preprint.
+- H. G. Senge, E. G. Straus, PV-numbers and sets of multiplicity, *Period. Math. Hungar.* 3 (1973), 93–100.
+- Y. Bugeaud, On the binary representation of powers of 3, arXiv:2608.23017 (2026).
+- Y. Bugeaud, H. Kaneko, On the digital representation of smooth numbers, *Math. Proc. Cambridge Philos. Soc.* (2018), 533–540.
 - C. L. Stewart, On the representation of an integer in two different bases, *J. reine angew. Math.* 319 (1980), 63–72.
 - J. Bourgain, E. Lindenstrauss, Ph. Michel, A. Venkatesh, Some effective results for ×a×b, *Ergodic Theory Dynam. Systems* 29 (2009), 1705–1722.
 - H. Furstenberg, Disjointness in ergodic theory, *Math. Systems Theory* 1 (1967), 1–49.
