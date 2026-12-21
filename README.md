@@ -17,6 +17,7 @@ This note proves the following. All of it is elementary and unconditional.
 7. **Proposition 7 (rows and columns).** Every $\theta$ with $\|\theta\|\ge1/M$ is detected by at least $\log M/(2\log3)$ elements of $H\cap[1,M]$ ($\rho\le1/6$).
 8. **Proposition 8 (reduction for $\theta\ge M^{-1/2}$).** The Fourier hypothesis, even restricted to the frequencies $2^{-k}\ge M^{-1/2}$, implies that infinitely many powers $3^b$ have $\gg b$ of their $\approx b\log_23$ binary positions "non-constant", and hence $\gg b$ nonzero binary digits. The best individual lower bound we know is $s_2(3^b)>\log b/(2\log\log b)$, from Stewart's theorem; on average over $b$ we prove only $\gg\log b$, both for these positions and for $s_2(3^b)$ (Lemma 9). Likewise, infinitely many $2^a$ would need $\gg a$ nonzero ternary digits.
 9. **Proposition 10 and Corollary 11 (Section 8″).** For the fixed measure $\mu^\star_M$, every $\theta$ with $\|\theta\|\ge1/M$ is detected with proportion $\gg\log\log M/\log M$. The proof uses the triangle lemma, 2-adic and 3-adic periodicity, and Proposition 3′. Consequently, in any counterexample $S(N)/N-\alpha\gg\alpha(1-\alpha)\log\log N/\log N$, which improves Proposition 6. The improvement uses all of $H$; Proposition 6 holds already for the powers of $2$.
+10. **Theorem 12 and Corollary 13 (Section 8‴, `notes/beyond_loglog.md`).** The bound is improved to $\log\log M\,\log\log\log M/\log M$ using a band-run lemma and short 2-adic and 3-adic exponential sums. An exact computation of the true minimum at $M\le2^{52}$ stays near $0.24$.
 
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
@@ -483,6 +484,26 @@ $$\frac{S(N)}N-\alpha\ \ge\ c_4\,\alpha(1-\alpha)\,\frac{\log\log N}{\log N}.$$
 
 The minimum of $\mu^\star_M$-proportion $\times\log M/\log\log M$ over them was $2.24$, $3.21$, $4.87$, $8.11$, and the $\mu^\star_M$-proportion itself stayed above $0.19$. A finite list of frequencies is not an adversary.
 
+## 8‴. Beyond $\log\log M/\log M$ (a)
+
+The full text, with proofs, is in [`notes/beyond_loglog.md`](notes/beyond_loglog.md), and the scripts are in `code/beyond/`. Summary:
+
+- **Lemma A (runs in the band).** For $\theta\in[1/M,1/2]$, a run of consecutive undetected elements of $B_M$ has at most $\lceil\log_3(2M\theta+\frac16)\rceil$ elements. It is proved with 2-adic valuations. It replaces Proposition 3′, so the Diophantine exponent of $\log_23$ is no longer needed.
+- **Lemma K (short sums).** Let $T\le X$ and $r\ge0$.
+  - For odd $a$ and $4\le j\le2+\frac{r+1}2\log_2X$: $\big|\sum_{t<T}e(a3^t/2^j)\big|\le7X^{1-2^{-(r+1)}}$.
+  - Similarly for $e(a2^t/3^j)$ with $3\nmid a$.
+  - The proof is van der Corput differencing with a $p$-adic stride. It is the same range as Vandehey's differencing method (arXiv:1606.07911), and we claim no novelty for it.
+- **Proposition 12.** Let $W(T)$ be such that the columns $j\le W(T)$ of $k3^t\bmod2^j$ and of $k2^t\bmod3^j$ ($t<T$) have a positive proportion of detected entries. Then $\mu^\star_M$ detects every $\|\theta\|\ge1/M$ with proportion $\gg W(\sqrt{\log M}/3)/\log M$. Proposition 10 is the case $W=\log T$.
+- **Theorem 12 (unconditional).** $\mu^\star_M\{h:\|h\theta\|\ge\frac1{12}\}\ge c\,\log\log M\,\log\log\log M/\log M$, with absolute effective constants.
+- **Corollary 13.** In any counterexample, $S(N)/N-\alpha\gg\alpha(1-\alpha)\log\log N\log\log\log N/\log N$.
+- **Corollary 14.** $\sum_{b<B}N_\rho(3^b)\gg B\log B\log\log B$ ($\rho\le1/8$), which improves Lemma 9.
+- **Conditional and barrier results.**
+  - A Korobov–Vinogradov bound for the same sums would give $(\log\log M)^{3/2-\varepsilon}/\log M$. It is cited and not verified for $p=2$.
+  - Propositions 16–18 show that any rate $\psi/\log M$ for $\mu^\star_M$ forces digit statements about $3^b$ of strength $\psi$.
+- **Numerics (d).** An exact branch and bound over all real $\theta\in[1/M,1/2]$ gives the true minimum of the $\mu^\star_M$-proportion for $M=2^{12},\dots,2^{52}$. It is $0.336\to0.237$. It does not decay like $\log\log M/\log M$, and it is consistent with a limit $3/16$, attained at $\theta=k/16$.
+
+**Verification.** These results were checked line by line in two separate passes, one by an independent automated referee and one by the author of Section 8″. No error was found. They are not formalized, and no human mathematician has checked them.
+
 ## 9. Formal verification in Lean 4
 
 The directory `lean/` is a Lean 4 project (Lean `v4.37.1`, Mathlib `v4.37.1`). Every theorem listed below is proved without `sorry`, and `#print axioms` reports only the standard axioms `propext`, `Classical.choice` and `Quot.sound` (`lean/Axioms.lean`).
@@ -495,10 +516,11 @@ The directory `lean/` is a Lean 4 project (Lean `v4.37.1`, Mathlib `v4.37.1`). E
 | Block lemma (Prop. 3′) | `block_lemma` | For coprime $p,q$ with $\lvert\beta-p/q\rvert q^2\le1$, the points $x_0-j\beta$, $j<q$, meet every closed interval $[s,t]$ of length $\le1$ modulo $1$ at least $q(t-s)-2$ times. `convergent_hyp`: the convergent condition $\lvert\beta-p/q\rvert<1/(qq')$, $q\le q'$, implies the hypothesis. |
 | Proposition 8, item 1 | `prop8`, `prop8_infinite` | The averaging and shifting argument (finite form), and the conclusion: for every $B$ some $b\ge B$ has at least $c\,(b\log_23/2-1)$ detected binary positions $j\le K$, where $3^b\le2^K$. |
 | Lemma 9 (2-adic input) | `orderOf_three`, `three_pow_periodic`, `three_pow_injective` | $3$ has order $2^{m}$ modulo $2^{m+2}$; periodicity; distinctness of $3^i$, $i<2^m$. |
+| Prop. 10, Step 2 (residue counts) | `binary_count`, `binary_count_strong`, `binary_small`, `ternary_count`, `ternary_count_strong`, `ternary_small`, `orderOf_four`, `two_pow_mul_mod_inj` | For odd $k$ and $j\ge4$: every window of $2^{j-2}$ consecutive $t$ contains at least $2^{j-2}/4$ values with $2^j\le8(3^tk\bmod2^j)\le7\cdot2^j$, and in fact at least $2^{j-3}$. For $j\le3$, every $t$ qualifies. For $3\nmid k$ and $j\ge1$: every window of $2\cdot3^{j-1}$ consecutive $t$ contains at least $2\cdot3^{j-1}/3$ values with $3^j\le9(2^tk\bmod3^j)\le8\cdot3^j$, and at least $14\cdot3^{j-3}$ for $j\ge3$. For $j\le2$, every $t$ qualifies. The exact order of $2$ modulo $3^j$ is not proved; the proof uses only that $2^d\not\equiv1\pmod{3^j}$ for $0<d<2\cdot3^{j-1}$. |
 
 `Erdos1146/Instances.lean` also checks that the hypotheses of `prop7` and `prop8` can be met. An independent audit compared every formal statement with the paper: no statement is vacuous or weaker than claimed.
 
-Not formalized: the remaining claims of Lemma 1 ($A(N)\le(\alpha+\eta/2)N$ and $\eta(N_j)\to0$), Theorem 1 and Corollary 2 (Fourier analysis), Propositions 3 and 6, the counting step of Proposition 3′ (from the block lemma to the proportion $1/48$), Corollary 4, Lemma 5, the counting step of Lemma 9, Proposition 8 items 2–3 and the digit inequalities $N_\rho\le(L-1)(\kappa_2+2)\le L(2s_2+1)$.
+Not formalized: the remaining claims of Lemma 1 ($A(N)\le(\alpha+\eta/2)N$ and $\eta(N_j)\to0$), Theorem 1 and Corollary 2 (Fourier analysis), Propositions 3 and 6, the counting step of Proposition 3′ (from the block lemma to the proportion $1/48$), Corollary 4, Lemma 5, the counting step of Lemma 9, Proposition 8 items 2–3, Proposition 10 apart from the residue counts of its Step 2, Corollary 11 and the digit inequalities $N_\rho\le(L-1)(\kappa_2+2)\le L(2s_2+1)$.
 
 Build:
 ```

@@ -1,0 +1,63 @@
+K=12: |P2|,|P3|,|T|,|B| = (13, 8, 56, 8); seed incumbent 0.33620 at 1/2
+K=12: MIN mu*-proportion = 0.336195 = 62656/186368  on the cell starting at theta = 1/2 (log2 theta = -1.000, M*theta = 2048); value*logM/loglogM = 1.320; nodes=2135, unresolved=0 (minLB None); 0.5s
+      [left endpoint of the cell, closed detection] P2 (1, 13), P3 (8, 8), T (8, 56), B (1, 8)
+K=14: |P2|,|P3|,|T|,|B| = (15, 9, 74, 9); seed incumbent 0.29707 at 1/2
+K=14: MIN mu*-proportion = 0.297072 = 106839/359640  on the cell starting at theta = 1/2 (log2 theta = -1.000, M*theta = 8192); value*logM/loglogM = 1.269; nodes=8228, unresolved=0 (minLB None); 0.1s
+      [left endpoint of the cell, closed detection] P2 (1, 15), P3 (9, 9), T (9, 74), B (0, 9)
+K=16: |P2|,|P3|,|T|,|B| = (17, 11, 95, 11); seed incumbent 0.31638 at 1/2
+K=16: MIN mu*-proportion = 0.316381 = 247302/781660  on the cell starting at theta = 1/2 (log2 theta = -1.000, M*theta = 3.277e+04); value*logM/loglogM = 1.458; nodes=9030, unresolved=0 (minLB None); 0.1s
+      [left endpoint of the cell, closed detection] P2 (1, 17), P3 (11, 11), T (11, 95), B (1, 11)
+K=18: |P2|,|P3|,|T|,|B| = (19, 12, 118, 12); seed incumbent 0.29919 at 5/16384
+K=18: MIN mu*-proportion = 0.299193 = 386376/1291392  on the cell starting at theta = 5/16384 (log2 theta = -11.678, M*theta = 80); value*logM/loglogM = 1.479; nodes=10427, unresolved=0 (minLB None); 0.1s
+      [left endpoint of the cell, closed detection] P2 (5, 19), P3 (2, 12), T (61, 118), B (3, 12)
+K=20: |P2|,|P3|,|T|,|B| = (21, 13, 143, 13); seed incumbent 0.30386 at 1/2
+K=20: MIN mu*-proportion = 0.303863 = 616850/2030028  on the cell starting at theta = 1/2 (log2 theta = -1.000, M*theta = 5.243e+05); value*logM/loglogM = 1.602; nodes=17231, unresolved=0 (minLB None); 0.1s
+      [left endpoint of the cell, closed detection] P2 (1, 21), P3 (13, 13), T (13, 143), B (1, 13)
+K=22: |P2|,|P3|,|T|,|B| = (23, 14, 171, 14); seed incumbent 0.28134 at 1/2
+K=22: MIN mu*-proportion = 0.281337 = 867496/3083472  on the cell starting at theta = 1/2 (log2 theta = -1.000, M*theta = 2.097e+06); value*logM/loglogM = 1.575; nodes=21428, unresolved=0 (minLB None); 0.1s
+      [left endpoint of the cell, closed detection] P2 (1, 23), P3 (14, 14), T (14, 171), B (0, 14)
+K=24: |P2|,|P3|,|T|,|B| = (25, 16, 202, 16); seed incumbent 0.29543 at 1/2
+K=24: MIN mu*-proportion = 0.295427 = 1527712/5171200  on the cell starting at theta = 1/2 (log2 theta = -1.000, M*theta = 8.389e+06); value*logM/loglogM = 1.748; nodes=80996, unresolved=0 (minLB None); 0.1s
+      [left endpoint of the cell, closed detection] P2 (1, 25), P3 (16, 16), T (16, 202), B (1, 16)
+K=26: |P2|,|P3|,|T|,|B| = (27, 17, 235, 17); seed incumbent 0.29205 at 1/2
+K=26: MIN mu*-proportion = 0.292050 = 2142136/7334820  on the cell starting at theta = 1/2 (log2 theta = -1.000, M*theta = 3.355e+07); value*logM/loglogM = 1.820; nodes=163465, unresolved=0 (minLB None); 0.1s
+      [left endpoint of the cell, closed detection] P2 (1, 27), P3 (17, 17), T (17, 235), B (1, 17)
+K=28: |P2|,|P3|,|T|,|B| = (29, 18, 271, 18); seed incumbent 0.27523 at 1/2
+K=28: MIN mu*-proportion = 0.275226 = 2803248/10185264  on the cell starting at theta = 1/2 (log2 theta = -1.000, M*theta = 1.342e+08); value*logM/loglogM = 1.801; nodes=208695, unresolved=0 (minLB None); 0.1s
+      [left endpoint of the cell, closed detection] P2 (1, 29), P3 (18, 18), T (18, 271), B (0, 18)
+K=30: |P2|,|P3|,|T|,|B| = (31, 19, 309, 19); seed incumbent 0.27344 at 1/2
+K=30: MIN mu*-proportion = 0.273437 = 3782197/13832076  on the cell starting at theta = 1/2 (log2 theta = -1.000, M*theta = 5.369e+08); value*logM/loglogM = 1.874; nodes=405256, unresolved=0 (minLB None); 0.2s
+      [left endpoint of the cell, closed detection] P2 (1, 31), P3 (19, 19), T (19, 309), B (0, 19)
+K=32: |P2|,|P3|,|T|,|B| = (33, 21, 350, 21); seed incumbent 0.27725 at 1/16
+K=32: MIN mu*-proportion = 0.277251 = 5648769/20374200  on the cell starting at theta = 1/16 (log2 theta = -4.000, M*theta = 2.684e+08); value*logM/loglogM = 1.984; nodes=1132649, unresolved=0 (minLB None); 0.3s
+      [left endpoint of the cell, closed detection] P2 (3, 33), P3 (15, 21), T (73, 350), B (2, 21)
+K=34: |P2|,|P3|,|T|,|B| = (35, 22, 393, 22); seed incumbent 0.28250 at 1/2
+K=34: MIN mu*-proportion = 0.280827 = 7478328/26629680  on the cell starting at theta = 1281593/18014398509481984 (log2 theta = -33.710, M*theta = 1.222); value*logM/loglogM = 2.094; nodes=2680012, unresolved=0 (minLB None); 0.7s
+      [left endpoint of the cell, closed detection] P2 (4, 35), P3 (2, 22), T (75, 393), B (16, 22)
+K=36: |P2|,|P3|,|T|,|B| = (37, 23, 439, 23); seed incumbent 0.26985 at 1/2
+K=36: MIN mu*-proportion = 0.262619 = 9026281/34370188  on the cell starting at theta = 4503599627283115/72057594037927936 (log2 theta = -4.000, M*theta = 4.295e+09); value*logM/loglogM = 2.037; nodes=2956692, unresolved=0 (minLB None); 0.8s
+      [left endpoint of the cell, closed detection] P2 (3, 37), P3 (17, 23), T (82, 439), B (1, 23)
+K=38: |P2|,|P3|,|T|,|B| = (39, 24, 487, 24); seed incumbent 0.26873 at 1/2
+K=38: MIN mu*-proportion = 0.261559 = 11445768/43759872  on the cell starting at theta = 667199944789953/18014398509481984 (log2 theta = -4.755, M*theta = 1.018e+10); value*logM/loglogM = 2.106; nodes=5537395, unresolved=0 (minLB None); 1.6s
+      [left endpoint of the cell, closed detection] P2 (28, 39), P3 (2, 24), T (99, 487), B (1, 24)
+K=40: |P2|,|P3|,|T|,|B| = (41, 26, 538, 26); seed incumbent 0.26860 at 1/847288609443
+K=40: MIN mu*-proportion = 0.262502 = 15656888/59644832  on the cell starting at theta = 18014398509460139/288230376151711744 (log2 theta = -4.000, M*theta = 6.872e+10); value*logM/loglogM = 2.191; nodes=13368277, unresolved=0 (minLB None); 3.9s
+      [left endpoint of the cell, closed detection] P2 (3, 41), P3 (19, 26), T (91, 538), B (2, 26)
+K=42: |P2|,|P3|,|T|,|B| = (43, 27, 591, 27); seed incumbent 0.26715 at 15/52776558133248
+K=42: MIN mu*-proportion = 0.266300 = 19733949/74104308  on the cell starting at theta = 20025/72057594037927936 (log2 theta = -41.710, M*theta = 1.222); value*logM/loglogM = 2.300; nodes=28658460, unresolved=0 (minLB None); 8.9s
+      [left endpoint of the cell, closed detection] P2 (4, 43), P3 (2, 27), T (93, 591), B (20, 27)
+K=44: |P2|,|P3|,|T|,|B| = (45, 28, 647, 28); seed incumbent 0.25472 at 1/2187
+K=44: MIN mu*-proportion = 0.254724 = 23257444/91304640  on the cell starting at theta = 1/2187 (log2 theta = -11.095, M*theta = 8.044e+09); value*logM/loglogM = 2.273; nodes=31984889, unresolved=0 (minLB None); 10.8s
+      [left endpoint of the cell, closed detection] P2 (23, 45), P3 (2, 28), T (213, 647), B (3, 28)
+K=46: |P2|,|P3|,|T|,|B| = (47, 30, 706, 30); seed incumbent 0.25917 at 5/16
+K=46: MIN mu*-proportion = 0.250660 = 29942640/119455200  on the cell starting at theta = 8781/576460752303423488 (log2 theta = -45.900, M*theta = 1.072); value*logM/loglogM = 2.308; nodes=65968517, unresolved=0 (minLB None); 26.3s
+      [left endpoint of the cell, closed detection] P2 (3, 47), P3 (2, 30), T (98, 706), B (22, 30)
+K=48: |P2|,|P3|,|T|,|B| = (49, 31, 767, 31); seed incumbent 0.26149 at 1/16
+K=48: MIN mu*-proportion = 0.257327 = 37175727/144469052  on the cell starting at theta = 277555177034981505/576460752303423488 (log2 theta = -1.054, M*theta = 1.355e+14); value*logM/loglogM = 2.443; nodes=175857600, unresolved=0 (minLB None); 65.1s
+      [left endpoint of the cell, closed detection] P2 (36, 49), P3 (3, 31), T (127, 767), B (1, 31)
+K=50: |P2|,|P3|,|T|,|B| = (51, 32, 830, 32); seed incumbent 0.24986 at 3/16
+K=50: MIN mu*-proportion = 0.249860 = 43321664/173383680  on the cell starting at theta = 3/16 (log2 theta = -2.415, M*theta = 2.111e+14); value*logM/loglogM = 2.442; nodes=209580923, unresolved=0 (minLB None); 81.2s
+      [left endpoint of the cell, closed detection] P2 (4, 51), P3 (24, 32), T (116, 830), B (1, 32)
+K=52: |P2|,|P3|,|T|,|B| = (53, 33, 896, 33); seed incumbent 0.24460 at 1/16
+K=52: MIN mu*-proportion = 0.236748 = 48973155/206857728  on the cell starting at theta = 18014398509481979/288230376151711744 (log2 theta = -4.000, M*theta = 2.815e+14); value*logM/loglogM = 2.380; nodes=226269449, unresolved=0 (minLB None); 103.4s
+      [left endpoint of the cell, closed detection] P2 (3, 53), P3 (24, 33), T (119, 896), B (1, 33)
