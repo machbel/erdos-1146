@@ -1,0 +1,7 @@
+cert_K64_w0.json: K=64 omega=2^0: U_iv=0.764686134 (stored U=0.764686135, ok=True); L=0.381957189 (not re-run: 293608565 nodes)  [31s]
+cert_K80_w0.json: K=80 omega=2^0: U_iv=0.758251966 (stored U=0.758251967, ok=True)  [57s]
+cert_K96_w0.json: K=96 omega=2^0: U_iv=0.745693664 (stored U=0.745693665, ok=True)  [78s]
+cert_K40_w4.json: K=40 omega=2^4: U_iv=0.861066108 (stored U=0.861066109, ok=True)  [9s]
+cert_K40_w0.json: K=40 omega=2^0: U_iv=0.831270387 (stored U=0.831270388, ok=True)  [8s]
+ladder_K80_w0.json: K=80 omega=2^0: U_iv=0.758251966 (stored U=0.758251967, ok=True); L=0.151650393 re-certified=True (nodes 15605067)  [61s]
+ladder_K96_w0.json: K=96 omega=2^0: U_iv=0.745693664 (stored U=0.745693665, ok=True); L=0.074569366 re-certified=True (nodes 1320911)  [57s]

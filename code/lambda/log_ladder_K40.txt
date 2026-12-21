@@ -1,0 +1,8 @@
+K=40 w=2^0 c=0.6 L=0.498762 roots 4096/4096 nodes=3065107 viol=0 certified=True [10s]
+K=40 w=2^0 c=0.7 L=0.581889 roots 4096/4096 nodes=15729985 viol=0 certified=True [40s]
+K=40 w=2^0 c=0.8 L=0.665016 roots 4096/4096 nodes=75247733 viol=0 certified=True [146s]
+K=40 w=2^0 c=0.9 L=0.748143 roots 1024/4096 nodes=85096256 viol=6 certified=False [153s]
+K=40 w=2^4 c=0.6 L=0.516640 roots 4096/4096 nodes=2479247 viol=0 certified=True [9s]
+K=40 w=2^4 c=0.7 L=0.602746 roots 4096/4096 nodes=14206695 viol=0 certified=True [28s]
+K=40 w=2^4 c=0.8 L=0.688853 roots 4096/4096 nodes=71916711 viol=0 certified=True [109s]
+K=40 w=2^4 c=0.9 L=0.774959 roots 3584/4096 nodes=271998793 viol=1 certified=False [323s]

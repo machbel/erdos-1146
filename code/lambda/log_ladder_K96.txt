@@ -1,0 +1,2 @@
+K=96 w=2^0 c=0.1 L=0.074569 roots 4096/4096 nodes=1320911 viol=0 certified=True [6s]
+K=96 w=2^0 c=0.15 L=0.111854 roots 3840/4096 nodes=153209051 viol=0 certified=False [410s]

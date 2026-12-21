@@ -1,0 +1,5 @@
+  K=96 w=2^0 beam it=1 rows=1678 LP=0.836880 supp(mu)=167 viol=601 minF=0.35573 [55s]
+  K=96 w=2^0 beam it=2 rows=2279 LP=0.820414 supp(mu)=202 viol=2329 minF=0.26630 [180s]
+  K=96 w=2^0 beam it=3 rows=3079 LP=0.786997 supp(mu)=235 viol=897 minF=0.48736 [407s]
+  K=96 w=2^0 beam it=4 rows=3879 LP=0.777816 supp(mu)=271 viol=480 minF=0.53378 [737s]
+  K=96 w=2^0 beam it=5 rows=4359 LP=0.771821 supp(mu)=272 viol=237 minF=0.57207 [1116s]

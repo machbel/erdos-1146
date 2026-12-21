@@ -21,6 +21,7 @@ This note proves the following. All of it is elementary and unconditional.
 11. **Theorem 19 and Corollary 20 (Section 8⁗, `notes/korobov_range.md`).** With Korobov's method and Ford's explicit Vinogradov mean value theorem, the bound becomes $(\log\log M)^{3/2}/\log M$ for detection, and $(\log\log N)^{3/2}/\log N$ for the rate of any counterexample.
 12. **Theorems 2–3 and Corollary 4 (Section 8⁗′, `notes/near_converse.md`).** The problem is equivalent to the Fourier hypothesis of Theorem 1 up to a factor $\log\log M$; consequently any proof must show that $3^b$ has $\gg b/\log b$ binary digit changes infinitely often.
 13. **Theorems A and B (Section 8⁗″, `notes/gap_examples.md`).** In the class of polylogarithmically sparse sets containing the powers of 2, both an essential component with $\lambda\to0$ and a non-essential set with $\lambda\log\log M\to\infty$ exist, so the $\log\log M$ gap cannot be closed without using more structure of $H$.
+14. **Certified numerics (Section 8⁗‴, `notes/lambda_numerics.md`).** $\lambda(2^K,1)$ is computed with two-sided certificates for $K\le36$ and upper bounds up to $K=96$. It behaves like $0.68+5.7/K$, which is evidence (not proof) that the hypothesis of Theorem 1′ holds.
 
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
@@ -544,6 +545,16 @@ Full text in [`notes/gap_examples.md`](notes/gap_examples.md); scripts in `code/
 - **Proposition E.** The Gaussian quantity $\Gamma=\min_\nu\mathbb E\sup_h(g(-h)-g(0))_+$ refines $\lambda$, and $\liminf\Gamma=0$ implies non-essential. Γ classifies both examples correctly.
 - **For $H=\{2^a3^b\}$** nothing new is proved. A proof must use structure of $H$ beyond what Theorems 1′ and 3 use.
 - **Verification.** An independent automated referee found no fatal error; the corrections are listed at the top of the note. The cited Corollary 3.3 of Mossel–O'Donnell–Regev–Steif–Sudakov was checked in the arXiv PDF. Not formalized; not checked by a human mathematician.
+
+## 8⁗‴. Certified values of λ(2^K, ω) (d)
+
+Full text in [`notes/lambda_numerics.md`](notes/lambda_numerics.md); scripts, certificates and logs in `code/lambda/`.
+- **Method.** Column generation for the LP defining λ. Upper bounds come from an explicit dual measure ν with exact rational atoms and interval evaluation. Lower bounds come from an explicit μ, with the minimum over the continuum of θ certified by branch and bound.
+- **Results, ω = 1.** λ is pinned within 0.6% for every even K ≤ 32, e.g. λ(2^32,1) ∈ [0.8585, 0.8611], and within 1% at K = 36. Upper bounds go up to K = 96: λ(2^96,1) ≤ 0.7457.
+- **Trend.** On this range λ ≈ 0.68 + 5.7/K, with rms error 0.0036. The product λ·ln K increases (certified two-sided from 2.75 to at least 2.97 between K = 6 and 36), so the decay is **not** of the 1/log log M type of Theorem 3. This is evidence that liminf λ > 0, i.e. that the hypothesis of Theorem 1′ holds and $H$ is essential. It is not a proof: models with limit 0 still fit the two-sided range K ≤ 36.
+- **Structure of the optimizers.**
+  - The optimal ν sits on 2-adic and 3-adic rationals; mixed denominators $2^i3^j$ carry essentially nothing.
+  - The optimal μ satisfies μ{2^a} = λ/3 and μ{3^b} = λ/4 exactly, because the constraints at θ = 1/3 and θ = 1/2 are tight.
 
 ## 9. Formal verification in Lean 4
 
