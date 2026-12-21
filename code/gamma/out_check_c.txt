@@ -1,0 +1,4 @@
+1. visibility lemma: 3833 tests, violations 0, largest min-|D| = 0.5283 (bound 0.641)
+2. disc inequality: min Re(w conj u)/|u|^2 = 0.1414 (claimed >= 0.0351)
+3. concavity ok: True; Mills ok: True; binomial max <= sqrt(2/(pi m)): True
+4. carries: 127418 non-fragile samples, violations 0, max |dF| = 8, max |supp h| = 4 (r+1 = 4)

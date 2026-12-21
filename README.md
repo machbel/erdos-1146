@@ -22,6 +22,7 @@ This note proves the following. All of it is elementary and unconditional.
 12. **Theorems 2–3 and Corollary 4 (Section 8⁗′, `notes/near_converse.md`).** The problem is equivalent to the Fourier hypothesis of Theorem 1 up to a factor $\log\log M$; consequently any proof must show that $3^b$ has $\gg b/\log b$ binary digit changes infinitely often.
 13. **Theorems A and B (Section 8⁗″, `notes/gap_examples.md`).** In the class of polylogarithmically sparse sets containing the powers of 2, both an essential component with $\lambda\to0$ and a non-essential set with $\lambda\log\log M\to\infty$ exist, so the $\log\log M$ gap cannot be closed without using more structure of $H$.
 14. **Certified numerics (Section 8⁗‴, `notes/lambda_numerics.md`).** $\lambda(2^K,1)$ is computed with two-sided certificates for $K\le36$ and upper bounds up to $K=96$. It behaves like $0.68+5.7/K$, which is evidence (not proof) that the hypothesis of Theorem 1′ holds.
+15. **Theorem C (Section 8⁗⁗, `notes/gamma_converse.md`).** The Gaussian quantity Γ does not characterise essential components in 𝒞 either. In 𝒞: λ bounded below ⇒ essential ⇒ Γ bounded below ⇒ λ·log|T| bounded below, and no arrow reverses.
 
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
@@ -555,6 +556,18 @@ Full text in [`notes/lambda_numerics.md`](notes/lambda_numerics.md); scripts, ce
 - **Structure of the optimizers.**
   - The optimal ν sits on 2-adic and 3-adic rationals; mixed denominators $2^i3^j$ carry essentially nothing.
   - The optimal μ satisfies μ{2^a} = λ/3 and μ{3^b} = λ/4 exactly, because the constraints at θ = 1/3 and θ = 1/2 are tight.
+
+## 8⁗⁗. The Gaussian criterion Γ is not sufficient either (a)
+
+Full text in [`notes/gamma_converse.md`](notes/gamma_converse.md); scripts in `code/gamma/`.
+- **Theorem C.** There is a set $G_C$ in the class 𝒞 of Section 8⁗″ that is **not** an essential component, although $\Gamma(N,\omega)\ge3.9\cdot10^{-6}$ for every $N\ge240$ and every $\omega\ge8$.
+  - The generators move a few long blocks of binary digits at once.
+  - The non-essential set comes from a bounded (non-Gaussian) rounding.
+  - The lower bound on $\Gamma$ holds against every spectral measure $\nu$, via independent cell statistics and a Mills-ratio threshold.
+- **Chain of implications in 𝒞.** liminf λ > 0 ⇒ essential ⇒ liminf Γ > 0 ⇒ liminf λ·log|T| > 0. No arrow can be reversed; the counterexamples are $H'$, $G_C$ and $H'''$.
+- **Smaller results.** An exact coarea identity for Γ, the four boundaries of a Gaussian level set, and an entropy form of the digit barrier (Corollary 4′).
+- **For $H=\{2^a3^b\}$** nothing new. The natural target remains liminf $\lambda_H>0$.
+- **Verification.** Two independent automated referees found no fatal error; the corrections are listed at the top of the note. Not formalized; not checked by a human mathematician.
 
 ## 9. Formal verification in Lean 4
 
