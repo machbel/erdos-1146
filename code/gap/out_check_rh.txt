@@ -1,0 +1,8 @@
+two-point: min(lhs-rhs) over random tests = 0.0
+Z/2^1 with carries: min(lhs-rhs) = 0.000e+00, min lhs/rhs = 1.0000
+Z/2^2 with carries: min(lhs-rhs) = -2.220e-16, min lhs/rhs = 1.0000
+Z/2^3 with carries: min(lhs-rhs) = -1.110e-16, min lhs/rhs = 1.0000
+Z/2^4 with carries: min(lhs-rhs) = 2.220e-16, min lhs/rhs = 1.0000
+Z/2^5 with carries: min(lhs-rhs) = 0.000e+00, min lhs/rhs = 1.0000
+Z/2^6 with carries: min(lhs-rhs) = 4.809e-06, min lhs/rhs = 1.0021
+Z/2^7 with carries: min(lhs-rhs) = 3.138e-08, min lhs/rhs = 1.0010

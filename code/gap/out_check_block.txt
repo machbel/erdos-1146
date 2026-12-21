@@ -1,0 +1,8 @@
+Lemma D: min E_n(y) = 0.5857864376269051  bound sin^2(pi/16) = 0.03806023374435662
+lambda lower bound: min over tests of mu-energy*(K+1)/sin^2(pi/16) = 45.802425062170144 (must be >= 1)
+max_h sum_j |e(h theta_j)-1|^2 = 4.0 (bound 18);  max_h sum_j |e(h theta_j)-1| = 2.0 (bound 2+2pi = 8.283)
+|J|=10: boundary bound p = 4.7944
+|J|=100: boundary bound p = 2.0747
+|J|=1000: boundary bound p = 0.7978
+|J|=10000: boundary bound p = 0.2908
+|J|=1000000: boundary bound p = 0.0356

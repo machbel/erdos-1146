@@ -1,0 +1,19 @@
+K=64
+  P2    |T|=    65 |J|=  30  eps= 0.226  Gamma= 0.924  union= 1.377  sqrt(eps/2pi)=0.190
+  H     |T|=  1345 |J|=  30  eps= 2.526  Gamma= 2.891  union= 6.033  sqrt(eps/2pi)=0.634
+K=128
+  P2    |T|=   129 |J|=  62  eps= 0.110  Gamma= 0.748  union= 1.032  sqrt(eps/2pi)=0.132
+  H     |T|=  5273 |J|=  62  eps= 2.395  Gamma= 3.181  union= 6.408  sqrt(eps/2pi)=0.617
+K=256
+  P2    |T|=   257 |J|= 126  eps= 0.054  Gamma= 0.592  union= 0.774  sqrt(eps/2pi)=0.093
+  H     |T|= 20883 |J|= 126  eps= 2.326  Gamma= 3.567  union= 6.802  sqrt(eps/2pi)=0.608
+blocks=6 (M=2^36)
+  BLK   |T|=   235 |J|=   3  eps= 1.334  Gamma= 1.341  union= 3.817  sqrt(eps/2pi)=0.461
+blocks=10 (M=2^100)
+  BLK   |T|=   555 |J|=   5  eps= 0.800  Gamma= 1.251  union= 3.180  sqrt(eps/2pi)=0.357
+blocks=16 (M=2^256)
+  BLK   |T|=  1104 |J|=   8  eps= 0.500  Gamma= 1.153  union= 2.647  sqrt(eps/2pi)=0.282
+blocks=24 (M=2^576)
+  BLK   |T|=  1953 |J|=  12  eps= 0.333  Gamma= 1.063  union= 2.248  sqrt(eps/2pi)=0.230
+blocks=32 (M=2^1024)
+  BLK   |T|=  2911 |J|=  16  eps= 0.250  Gamma= 0.973  union= 1.997  sqrt(eps/2pi)=0.199

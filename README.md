@@ -20,6 +20,7 @@ This note proves the following. All of it is elementary and unconditional.
 10. **Theorem 12 and Corollary 13 (Section 8‴, `notes/beyond_loglog.md`).** The bound is improved to $\log\log M\,\log\log\log M/\log M$ using a band-run lemma and short 2-adic and 3-adic exponential sums. An exact computation of the true minimum at $M\le2^{52}$ stays near $0.24$.
 11. **Theorem 19 and Corollary 20 (Section 8⁗, `notes/korobov_range.md`).** With Korobov's method and Ford's explicit Vinogradov mean value theorem, the bound becomes $(\log\log M)^{3/2}/\log M$ for detection, and $(\log\log N)^{3/2}/\log N$ for the rate of any counterexample.
 12. **Theorems 2–3 and Corollary 4 (Section 8⁗′, `notes/near_converse.md`).** The problem is equivalent to the Fourier hypothesis of Theorem 1 up to a factor $\log\log M$; consequently any proof must show that $3^b$ has $\gg b/\log b$ binary digit changes infinitely often.
+13. **Theorems A and B (Section 8⁗″, `notes/gap_examples.md`).** In the class of polylogarithmically sparse sets containing the powers of 2, both an essential component with $\lambda\to0$ and a non-essential set with $\lambda\log\log M\to\infty$ exist, so the $\log\log M$ gap cannot be closed without using more structure of $H$.
 
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
@@ -530,6 +531,19 @@ Full text in [`notes/near_converse.md`](notes/near_converse.md); scripts in `cod
 - **Corollary 4 (digit barrier for every proof).** If $H$ is essential, then $3^b$ has $\ge c\,b/\log b$ binary digit changes for infinitely many $b$ (and the ternary analogue for $2^a$). The best known lower bound (Stewart) is of order $\log b/\log\log b$. So any proof of #1146 must prove a two-bases digit result far beyond the current state of the art.
 - **Corollary 5.** If, along some sequence, every $3^b$ with $b\le B$ has $o(B/\log B)$ binary digit changes, then $H$ is not essential.
 - **Verification.** Two independent automated referees (the second re-derived Theorems 2–3 and Corollaries 4–5 and found no error), plus a reading of Theorem 3 by the author of this README. Not formalized; not checked by a human mathematician.
+
+## 8⁗″. The log log gap cannot be closed in general (a)
+
+Full text in [`notes/gap_examples.md`](notes/gap_examples.md); scripts in `code/gap/`. Let 𝒞 be the class of $G\subseteq\mathbb N$ that contain all powers of 2 and have $|G\cap[1,M]|\le C(\log M)^4$. Theorems 1′ and 3 of Section 8⁗′ hold throughout 𝒞.
+- **Theorem A.** There is an essential component $H'\in\mathcal C$ with $\lambda_{H'}(M,\omega)\le\psi(M)/\log\log M$, for any $\psi\to\infty$. So the factor $\log\log M$ in Theorem 3 cannot be removed in 𝒞.
+  - The generators have sparse random binary digits.
+  - Proof: reverse hypercontractivity on $\mathbb Z/2^K$ with true addition (carries only translate), Fourier sampling, and a reduction from Schnirelmann growth to two-set expansion mod $2^K$.
+- **Theorem B.** There is a non-essential $H'''\in\mathcal C$ with $\lambda_{H'''}\ge c/\sqrt{\log\log M}$, and more generally $\lambda\ge\varphi(M)$ for any $\varphi\to0$. So Theorem 1′ cannot be strengthened in 𝒞.
+  - The generators have their binary digits in a single block.
+- **Corollary AB.** No criterion of the form $\lambda\ge F(M)$ characterises essential components in 𝒞.
+- **Proposition E.** The Gaussian quantity $\Gamma=\min_\nu\mathbb E\sup_h(g(-h)-g(0))_+$ refines $\lambda$, and $\liminf\Gamma=0$ implies non-essential. Γ classifies both examples correctly.
+- **For $H=\{2^a3^b\}$** nothing new is proved. A proof must use structure of $H$ beyond what Theorems 1′ and 3 use.
+- **Verification.** An independent automated referee found no fatal error; the corrections are listed at the top of the note. The cited Corollary 3.3 of Mossel–O'Donnell–Regev–Steif–Sudakov was checked in the arXiv PDF. Not formalized; not checked by a human mathematician.
 
 ## 9. Formal verification in Lean 4
 
