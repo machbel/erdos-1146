@@ -16,6 +16,7 @@ This note proves the following. All of it is elementary and unconditional.
 6. **Proposition 6 (rate).** In any counterexample, $S(N)/N-\alpha\ge c\,\alpha(1-\alpha)/\log N$ for all large $N$, where $S=A+H$ and $\alpha=\sigma(A)$.
 7. **Proposition 7 (rows and columns).** Every $\theta$ with $\|\theta\|\ge1/M$ is detected by at least $\log M/(2\log3)$ elements of $H\cap[1,M]$ ($\rho\le1/6$).
 8. **Proposition 8 (reduction for $\theta\ge M^{-1/2}$).** The Fourier hypothesis, even restricted to the frequencies $2^{-k}\ge M^{-1/2}$, implies that infinitely many powers $3^b$ have $\gg b$ of their $\approx b\log_23$ binary positions "non-constant", and hence $\gg b$ nonzero binary digits. The best individual lower bound we know is $s_2(3^b)>\log b/(2\log\log b)$, from Stewart's theorem; on average over $b$ we prove only $\gg\log b$, both for these positions and for $s_2(3^b)$ (Lemma 9). Likewise, infinitely many $2^a$ would need $\gg a$ nonzero ternary digits.
+9. **Proposition 10 and Corollary 11 (Section 8″).** For the fixed measure $\mu^\star_M$, every $\theta$ with $\|\theta\|\ge1/M$ is detected with proportion $\gg\log\log M/\log M$. The proof uses the triangle lemma, 2-adic and 3-adic periodicity, and Proposition 3′. Consequently, in any counterexample $S(N)/N-\alpha\gg\alpha(1-\alpha)\log\log N/\log N$, which improves Proposition 6. The improvement uses all of $H$; Proposition 6 holds already for the powers of $2$.
 
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
@@ -360,6 +361,127 @@ $$cK_1\ \le\ \sum_{h=2^a3^b\in T_M}\mu_M(h)\,\#\{k\le K_1:\ k>a,\ \|3^b/2^{k-a}\
 So a proof of the conjecture of Section 8 in the range $\theta\ge M^{-1/2}$, for any family of weightings, would have to produce infinitely many $3^b$ with linearly many binary digit changes (item 1). For the uniform weighting it would also have to lift the average from $B\log B$ (Lemma 9) to $B^2$ (item 2). In this range it requires at least some control of the *middle* binary digits of $3^b$. (c) Heuristically, 2-adic periodicity controls only the lowest $O(\log b)$ digits, and equidistribution of $b\log_23$ only the highest $O(\log b)$.
 
 *Numerics (d).* `code/digits3.py` computes $N_{1/9}(3^b)/\log_2(3^b)$ exactly for $20\le b\le3000$: the minimum is $0.672$ (at $b=46$), the mean is $0.781$, close to the random-digit value $7/9$. The uniform detected proportion of $\theta=2^{-k}=M^{-1/2}$, with $M=4^k$, is $0.452$, $0.416$, $0.398$, $0.397$, $0.393$ for $k=20,40,80,160,320$, close to $7/18$. `code/axes_bb.py` minimises, by exact branch and bound over $\theta\in[M^{-1/2},1/2]$, the detected proportion on the two axes $\{2^a\}\cup\{3^b\}$ alone (sum of the two proportions): $0.594$, $0.546$, $0.485$, $0.421$ for $M=2^{16},2^{20},2^{24},2^{28}$, attained at $\theta=2^{-8},\ 5\cdot2^{-12},\ 5\cdot2^{-14},\ 3^{-8}$ respectively, all within a factor $1.25$ of $M^{-1/2}$, in line with the heuristic limit $7/18$. These are consistent with the conjecture and prove nothing.
+
+## 8″. A $\log\log M/\log M$ detection bound for every frequency (a)
+
+Proposition 7 gives every frequency a detected proportion $\gg1/\log M$. That is no better than the powers of $2$ alone, which is all Proposition 6 uses. This section gains a factor $\log\log M$ for the measure $\mu^\star_M$ of Section 3, and the gain needs all of $H$. The proof combines the triangle lemma (Lemma 5) with 2-adic and 3-adic periodicity, together with Proposition 3′.
+
+Throughout, $\rho=1/12$, $L=\log M$, and $\mu$, $c_0$ are as in Proposition 3′. Write $\kappa=1/(\mu-1)$. Put $P_2=\{2^a\le M\}$ and $P_3=\{3^b\le M\}$, and let $B_M=H\cap(M/2,M]$. "Detected" means $\|h\theta\|\ge\rho$.
+
+**Proposition 10.** There are $c>0$ and $M_0$, depending only on the irrationality exponent $\mu$ fixed in Proposition 3′, such that for $M\ge M_0$ and every $\theta$ with $\|\theta\|\ge1/M$, at least one of the following holds:
+1. at least $cL$ elements of $P_2$ are detected;
+2. at least $cL$ elements of $P_3$ are detected;
+3. $M\|\theta\|\le c_0L^{\kappa}$, and at least $|B_M|/48$ elements of $B_M$ are detected (Proposition 3′);
+4. at least $c\,L\log L$ elements of $T_M$ are detected.
+
+In particular, $\mu^\star_M\{h:\|h\theta\|\ge\rho\}\ge c'\log\log M/\log M$ for every such $\theta$, with $c'>0$ depending only on $\mu$. Alternative 4 is a proportion $\asymp\log L/L$ of $|T_M|\asymp L^2$; the other three are proportions $\gg1$ of their parts of $\mu^\star_M$.
+
+Item 4 alone can fail. $\theta=1/3$ is detected exactly on the row $b=0$, which has about $L/\log2$ points, so the axes are needed.
+
+*Proof.* By symmetry take $\theta\in[1/M,1/2]$. Let $D$ be the number of detected points of $\Lambda_M$ (item 4 counts these).
+- Apply Lemma 5. The undetected set $U$ is a disjoint union of components $C_i$, each with apex $m_i=(a_i,b_i)$, $g_i=h(m_i)$, and $\theta=k_i/g_i+E_i$ with $k_i\in\mathbb Z$ and $|g_iE_i|<\rho$.
+- Put $H_i=\min(M,\rho/|E_i|)$ and $s_i=\log(H_i/g_i)\ge0$, the size of $C_i$. Then $C_i=\{m_i+(r,t):\ r,t\ge0,\ g_i2^r3^t\le M,\ g_i2^r3^t|E_i|<\rho\}$, and $|C_i|\le(s_i/\log2+1)(s_i/\log3+1)\le3(s_i+1)^2$.
+
+*Step 1 (apex arithmetic and the number of components).*
+- **Parity of $k_i$.** If $a_i\ge1$ then $k_i$ is odd. Otherwise $(a_i-1,b_i)$ would satisfy $h\theta\equiv hE_i$ with $|hE_i|<\rho$. It would then lie in $U$, be adjacent to $m_i$, and lie below $m_i$, contradicting minimality.
+- **Divisibility by 3.** Likewise, if $b_i\ge1$ then $3\nmid k_i$.
+- **The lower neighbours of an apex are detected.**
+  - For $(a_i-1,b_i)$, $h\theta=(k_i+g_iE_i)/2$ with $k_i$ odd, so $\|h\theta\|>(1-\rho)/2\ge\rho$.
+  - For $(a_i,b_i-1)$, $h\theta=(k_i+g_iE_i)/3$ with $3\nmid k_i$, so $\|h\theta\|>(1-\rho)/3\ge\rho$.
+- **Counting.** Every apex other than $(0,0)$ has a lower neighbour, and a detected point is the lower neighbour of at most two apices. Hence the number of components is at most $2D+1$.
+
+*Step 2 (side strips).* Let $C_i$ be a component with $s_i\ge S:=3\log L$.
+- **Strip to the left.** Put $T=\lfloor s_i/(2\log3)\rfloor$ and $w_2=\min(a_i,\lfloor\log_2T\rfloor+2)$. Define
+$$\mathrm{Left}_i=\{(a_i-j,\ b_i+t):\ 1\le j\le w_2,\ 0\le t<T\}.$$
+  - For $t<T$ we have $t\log3\le s_i/2$, so $(a_i,b_i+t)\in C_i$.
+  - Hence a point $Q=(a_i-j,b_i+t)$ lies in $\Lambda_M$, and $h(Q)\theta=3^tk_i/2^j+h(Q)E_i$ with $|h(Q)E_i|<\rho2^{-j}\le1/24$.
+  - So $Q$ is detected as soon as $\|3^tk_i/2^j\|\ge1/8$.
+- **One binary position $j$.** Fix $j$ and let $t$ run over $[0,T)$; recall that $k_i$ is odd.
+  - For $j=1,2$, every $t$ qualifies: the values are $1/2$, or $1/4$ and $3/4$.
+  - For $j\ge3$, $t\mapsto3^tk_i\bmod2^j$ has period $P=2^{j-2}\le T$, the order of $3$ modulo $2^j$. One period runs over the coset $k_i\langle3\rangle$, which is the odd residues in two classes modulo $8$.
+  - For $j=3$ all four odd residues $r$ satisfy $\|r/8\|\ge1/8$.
+  - For $j\ge4$ each class has $2^{j-3}$ elements spaced $8$ apart, so at least $(3/4)2^{j-3}-1$ of them lie in $[2^j/8,7\cdot2^j/8]$. A period therefore contains at least $(3/4)P-2\ge P/4$ good $t$.
+  - With $\lfloor T/P\rfloor\ge T/(2P)$ full periods, each $j\le w_2$ gives at least $T/8$ detected points.
+- **Total to the left.** $\mathrm{Left}_i$ contains at least $Tw_2/8$ detected points.
+- **Strip below.** This is the symmetric construction. Put $T_2=\lfloor s_i/(2\log2)\rfloor$ and $w_3=\min(b_i,\lfloor\log_3(3T_2/4)\rfloor)$, and define
+$$\mathrm{Below}_i=\{(a_i+t,\ b_i-j):\ 1\le j\le w_3,\ 0\le t<T_2\}.$$
+  - Here $h\theta=2^tk_i/3^j+hE$ with $|hE|<\rho3^{-j}\le1/36$, so a point is detected as soon as $\|2^tk_i/3^j\|\ge1/9$.
+  - Since $2$ is a primitive root modulo every $3^j$ and $3\nmid k_i$, one period ($2\cdot3^{j-1}\le T_2/2$) runs over all units modulo $3^j$.
+  - At least a third of those units $r$ have $\|r/3^j\|\ge1/9$. For $j=1$ both units do; for $j\ge2$ the proportion is at least $7/9-3^{1-j}\ge4/9$.
+  - So $\mathrm{Below}_i$ contains at least $T_2w_3/6$ detected points.
+
+*Step 3 (disjointness).* Let $C_i\ne C_{i'}$ both have size $\ge S$, and suppose $Q=(x,y)\in\mathrm{Left}_i\cap\mathrm{Left}_{i'}$.
+- We have $a_i\ne a_{i'}$, since otherwise $(a_i,y)$ would lie in both components. Say $a_i<a_{i'}$.
+- In row $y$ the component $C_i$ contains $(a_i+r,y)$ for $0\le r<s_i/(2\log2)-1$, and $C_{i'}$ contains $(a_{i'},y)$. Disjointness gives $a_{i'}-a_i\ge s_i/(2\log2)-1\ge1.5\log_2L-1$.
+- On the other hand $a_{i'}-w_{2}'\le x<a_i$ with $w_2'\le\log_2L+2$, so $a_{i'}-a_i<\log_2L+2$.
+- This is a contradiction for large $L$. The same holds for the Below strips.
+- Left and Below strips of one component are disjoint: they lie on opposite sides of the apex coordinates.
+- Hence every point lies in at most one Left strip and at most one Below strip of a component of size $\ge S$.
+
+*Step 4 (at most one large component near the origin).* Let $\mathcal B=\{(a,b): 2^a\le\sqrt L,\ 3^b\le\sqrt L\}$.
+- If two components of size $\ge S$ had apices in $\mathcal B$, then $m=m_i\vee m_{i'}$ would satisfy $h(m)\le L<L^3\le e^{S}\le\min(H_i/g_i,H_{i'}/g_{i'})$.
+- So $m$ would lie in both components (Lemma 5, item 2), which is impossible.
+- Call $C_0$ the large component with apex in $\mathcal B$, if there is one.
+- Every other large component has $a_i>\frac12\log_2L$ or $b_i>\frac12\log_3L$. Its Left strip (when $a_i>\frac12\log_2L$) or Below strip (when $b_i>\frac12\log_3L$) then has width $w\ge\min(\tfrac12\log_2L,\ \log_2 s_i)-O(1)$, or the same with $\log_3$.
+- By Steps 2–3,
+$$D\ \ge\ \tfrac12\sum_{i\ne0,\ s_i\ge S}c_1\,s_i\,\big(\min(\log L,\log s_i)-O(1)\big)\qquad(\ast)$$
+for an absolute $c_1>0$.
+
+*Step 5 (area).* Suppose $D\le\varepsilon L\log L$, with $\varepsilon$ small. We show that item 1, 2 or 3 holds.
+- **Total.** $|\Lambda_M|\ge L^2/(2\log2\log3)=:\lambda L^2$, because the unit squares at the lattice points cover the triangle.
+- **Small components** ($s_i<S$). There are at most $2D+1$ of them, so their total size is at most $(2D+1)\cdot3(S+1)^2=O(\varepsilon L(\log L)^3)=o(L^2)$.
+- **Large components other than $C_0$ with $s_i\le\sqrt L$.** By $(\ast)$, where $\min(\log L,\log s_i)\ge\log S$, their sizes satisfy $\sum s_i=O(D/\log\log L)$. Their total size is therefore at most $3(\sqrt L+1)\sum(s_i+1)=O(L^{3/2}\log L)=o(L^2)$.
+- So $|C_0|+\sum_{i\ne0,\ s_i>\sqrt L}|C_i|\ge\lambda L^2/2$ for large $L$.
+
+*Case A:* $\sum_{i\ne0,\ s_i>\sqrt L}|C_i|\ge\lambda L^2/4$.
+- Since $s_i\le L$, we have $|C_i|\le3(L+1)(s_i+1)$, which forces $\sum s_i\ge\lambda L/13$.
+- In $(\ast)$ each such term has $\min(\log L,\log s_i)\ge\frac12\log L$, so $D\ge c_2L\log L$.
+- This contradicts $D\le\varepsilon L\log L$ once $\varepsilon<c_2$.
+
+*Case B:* $|C_0|\ge\lambda L^2/4$. Then $s_0\ge\sigma L$ with $\sigma=1/2-o(1)$. To see this, the unit squares at the points of $C_0$ lie in the triangle enlarged by $\log6$, so $|C_0|\le\lambda(s_0+\log6)^2$. Any fixed $\sigma>0$ would do below. Write $\theta=k_0/g_0+E_0$.
+- **B1: $b_0\ge1$.**
+  - For $0\le t<s_0/\log2$, the point $(a_0+t,b_0)$ lies in $C_0$. So $2^{a_0+t}\theta=2^tk_0/3^{b_0}+\delta$ with $|\delta|<\rho/3$.
+  - The period of $2^t$ modulo $3^{b_0}$ is at most $3^{b_0}\le\sqrt L$, so the counting of Step 2 applies to the $\gg L$ values of $t$.
+  - It detects $\gg L$ powers of $2$, which is item 1.
+- **B2: $b_0=0$, $a_0\ge1$.**
+  - Symmetrically, $3^t\theta=3^tk_0/2^{a_0}+\delta$ with $|\delta|<\rho/2$ for $t<s_0/\log3$, and the period is at most $2^{a_0}\le\sqrt L$.
+  - This gives item 2.
+- **B3: $m_0=(0,0)$.**
+  - Then $E_0\equiv\theta$ and $|E_0|=\theta$. If $H_0=M$ then $\theta\le\rho/M<1/M$, which is excluded. So $s_0=\log(\rho/\theta)\ge\sigma L$, that is, $\theta\le\rho M^{-\sigma}$.
+  - If $M\theta\le c_0L^\kappa$, item 3 holds by Proposition 3′.
+  - Otherwise consider the scales $M_r=2^{-r}M$ with $1\le M_r\theta\le c_0\sigma^\kappa L^\kappa$. There are at least $\kappa\log_2L-O(1)$ of them.
+  - Each satisfies $M_r\ge1/\theta\ge M^{\sigma}/\rho$. Hence $\log M_r\ge\sigma L$, and Proposition 3′ applies at scale $M_r$: at least $|B_{M_r}|/48\ge\sigma L/(48\log3)$ points of $B_{M_r}$ are detected.
+  - The bands $B_{M_r}\subseteq T_M$ are disjoint, so $D\ge c_3L\log L$. This contradicts the assumption on $D$ when $\varepsilon<c_3$.
+
+**Choosing the constants.** Take $\varepsilon=\frac12\min(c_2,c_3)$ and $c\le\varepsilon$. Then, whenever item 4 fails, Case A and B3-with-large-$M\theta$ are impossible. So item 1, 2 or 3 holds.
+
+**The final claim.** Under item 1 or 2, $\mu^\star_M$ detects at least $\frac14\cdot cL/(L/\log 2+1)$. Under item 3 it detects at least $1/192$. Under item 4 it detects at least $\frac14\cdot cL\log L/|T_M|\gg\log L/L$. $\square$
+
+*What this gives.*
+- **A better rate (Corollary 11).** Rerun the proof of Theorem 1 at the single scale $N$, as in Proposition 6, with $\mu_M=\mu^\star_M$ and $\rho=1/12$. By Proposition 10 the constant becomes $c\asymp\log\log N/\log N$, so:
+  - $c_1\asymp\log\log N/\log N$;
+  - $K\asymp_\alpha\log N/\log\log N$;
+  - $\sigma_0M\asymp_\alpha N\log\log N/\log N$.
+- **Hypothesis (D) at every scale.** The proof needs (D) at $M=\lfloor N/K\rfloor$, where $K$ itself depends on $c$. Take $c=c'\log\log N/\log N$. Since $\log\log x/\log x$ decreases for $x\ge e^e$ and $M\le N$, Proposition 10 gives (D) with this $c$ at every $M\in[M_0,N]$.\n- **Step 2** uses the greedy chain of powers of $2$ from Proposition 6. It needs $r=O_\alpha(\log\log N)$ steps, which is negligible next to $8/c_1$.
+- **Step 3** then gives a contradiction as soon as $(8/c_1+r+1)\,\eta\le\alpha(1-\alpha)/100$. Hence:
+
+**Corollary 11.** There is $c_4>0$, depending only on $\mu$, such that every $A$ with $\sigma(A)=\alpha\in(0,1)$ satisfies, for $N\ge N_0(\alpha)$,
+$$\frac{S(N)}N-\alpha\ \ge\ c_4\,\alpha(1-\alpha)\,\frac{\log\log N}{\log N}.$$
+
+- **Comparison with Proposition 6.** That proposition gives $1/\log N$ and holds for every set containing the powers of $2$, including the non-essential set $\{2^k\}$. Corollary 11 uses the full set $H$.
+- **Where the gain comes from.** All of it comes from two sources:
+  - frequencies near rationals $k/2^a3^b$ with large $a$ or $b$, through 2-adic and 3-adic periodicity;
+  - small $\theta$, through Proposition 3′.
+- **What it does not touch.** It says nothing about the middle digits of Section 8′. A positive proportion, which would settle the problem by Theorem 1, still needs them.
+
+*Numerics (d).* `code/prop10.py` evaluates the four counts exactly, for rational $\theta$, at $M=2^{40},2^{80},2^{160},2^{320}$. The test frequencies are:
+- dyadic and triadic $1/2^k$, $1/3^j$;
+- random $k/2^a3^b$;
+- $c/M$;
+- numbers with one to three nonzero digits in base $2$ or base $3$;
+- generic rationals.
+
+The minimum of $\mu^\star_M$-proportion $\times\log M/\log\log M$ over them was $2.24$, $3.21$, $4.87$, $8.11$, and the $\mu^\star_M$-proportion itself stayed above $0.19$. A finite list of frequencies is not an adversary.
 
 ## 9. Formal verification in Lean 4
 
