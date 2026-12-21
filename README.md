@@ -18,6 +18,7 @@ This note proves the following. All of it is elementary and unconditional.
 8. **Proposition 8 (reduction for $\theta\ge M^{-1/2}$).** The Fourier hypothesis, even restricted to the frequencies $2^{-k}\ge M^{-1/2}$, implies that infinitely many powers $3^b$ have $\gg b$ of their $\approx b\log_23$ binary positions "non-constant", and hence $\gg b$ nonzero binary digits. The best individual lower bound we know is $s_2(3^b)>\log b/(2\log\log b)$, from Stewart's theorem; on average over $b$ we prove only $\gg\log b$, both for these positions and for $s_2(3^b)$ (Lemma 9). Likewise, infinitely many $2^a$ would need $\gg a$ nonzero ternary digits.
 9. **Proposition 10 and Corollary 11 (Section 8″).** For the fixed measure $\mu^\star_M$, every $\theta$ with $\|\theta\|\ge1/M$ is detected with proportion $\gg\log\log M/\log M$. The proof uses the triangle lemma, 2-adic and 3-adic periodicity, and Proposition 3′. Consequently, in any counterexample $S(N)/N-\alpha\gg\alpha(1-\alpha)\log\log N/\log N$, which improves Proposition 6. The improvement uses all of $H$; Proposition 6 holds already for the powers of $2$.
 10. **Theorem 12 and Corollary 13 (Section 8‴, `notes/beyond_loglog.md`).** The bound is improved to $\log\log M\,\log\log\log M/\log M$ using a band-run lemma and short 2-adic and 3-adic exponential sums. An exact computation of the true minimum at $M\le2^{52}$ stays near $0.24$.
+11. **Theorem 19 and Corollary 20 (Section 8⁗, `notes/korobov_range.md`).** With Korobov's method and Ford's explicit Vinogradov mean value theorem, the bound becomes $(\log\log M)^{3/2}/\log M$ for detection, and $(\log\log N)^{3/2}/\log N$ for the rate of any counterexample.
 
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
@@ -503,6 +504,22 @@ The full text, with proofs, is in [`notes/beyond_loglog.md`](notes/beyond_loglog
 - **Numerics (d).** An exact branch and bound over all real $\theta\in[1/M,1/2]$ gives the true minimum of the $\mu^\star_M$-proportion for $M=2^{12},\dots,2^{52}$. It is $0.336\to0.237$. It does not decay like $\log\log M/\log M$, and it is consistent with a limit $3/16$, attained at $\theta=k/16$.
 
 **Verification.** These results were checked line by line in two separate passes, one by an independent automated referee and one by the author of Section 8″. No error was found. They are not formalized, and no human mathematician has checked them.
+
+## 8⁗. The Korobov range (a, given one cited theorem)
+
+The full text is in [`notes/korobov_range.md`](notes/korobov_range.md), and the scripts are in `code/korobov/`.
+- It proves hypothesis K(W) of Section 8‴ with $W(T)=\lfloor(\log T)^{3/2}/600\rfloor$ for $T\ge T_0=\exp(2.2\cdot10^{10})$, for both $p=2$ and $p=3$, uniformly in the numerator.
+- The method is Korobov's:
+  - a binomial expansion of $g^{t+qxy}$ modulo $p^j$, with exact $p$-adic valuations of the coefficients and no $p$-adic exponential, so $p=2$ causes no trouble;
+  - Korobov's double-sum inequality, re-proved with explicit constants;
+  - Ford's explicit Vinogradov mean value theorem (Proc. LMS 2002, Theorem 3, second part), cited and not re-proved.
+- Consequences:
+  - **Theorem 19.** $\mu^\star_M$ detects every $\|\theta\|\ge1/M$ with proportion $\ge c\,(\log\log M)^{3/2}/\log M$.
+  - **Corollary 20.** In any counterexample $S(N)/N-\alpha\gg\alpha(1-\alpha)(\log\log N)^{3/2}/\log N$.
+  - **Corollary 21.** $\sum_{b<B}N_\rho(3^b)\gg B(\log B)^{3/2}$.
+- The thresholds are astronomically large but effective.
+- The exponent $3/2$ is the limit of the Vinogradov–Korobov method. A positive proportion would need levels $j\asymp T$, which is the middle-digit problem.
+- **Verification.** One independent automated referee, and the author of Section 8″, who re-checked the lemmas and the citation of Ford against the arXiv PDF. Not formalized, and not checked by a human mathematician.
 
 ## 9. Formal verification in Lean 4
 
