@@ -21,6 +21,7 @@ We **do not** prove the Fourier hypothesis of Theorem 1.
 
 - **Numerics (Section 7).** They are consistent with it, but they are equally consistent with a slow decay to $0$.
 - **The obstruction (Section 8).** Proving the hypothesis amounts to a quantitative "positive proportion" version of Furstenberg's $\times2\times3$ phenomenon, of two-bases-digit type. Proposition 8 makes this precise in the range $\theta\ge M^{-1/2}$.
+- **Formal verification (Section 9).** Lemma 1, Proposition 7, the block lemma of Proposition 3′, the core of Proposition 8 and the 2-adic input of Lemma 9 are proved in Lean 4 with Mathlib, without `sorry`.
 
 Labels:
 - **(a)** proved here from the definitions;
@@ -322,11 +323,13 @@ This section shows what the conjecture of Section 8 costs in the range $\|\theta
 **Proposition 7.** Let $0<\rho\le1/6$, $M\ge1$ and $\|\theta\|\ge1/M$. Then
 $$\#\{h\in T_M:\|h\theta\|\ge\rho\}\ \ge\ \frac{\log M}{2\log3}.$$
 
-*Proof.*
-- *Rows.* Fix $b$ with $3^b\le M$ and let $A_b=\lfloor\log_2(M/3^b)\rfloor$. Suppose $\|2^a3^b\theta\|<\rho$ for all $0\le a\le A_b$. Write $y_a$ for the signed distance from $2^a3^b\theta$ to the nearest integer. Since $|2y_a|<2\rho<1/2$, we get $y_{a+1}=2y_a$, so $|y_0|<\rho2^{-A_b}<2\rho\,3^b/M$. Call such a row *empty*. For an empty row, $|\theta-n_b/3^b|<1/(2M)$ for some integer $n_b$.
-- If rows $b<b'$ are both empty and $n_b/3^b\ne n_{b'}/3^{b'}$, these fractions differ by at least $3^{-b'}\ge1/M$, but by the previous item they differ by less than $1/M$. So all empty rows give the same rational $r=n_0/3^{c_0}$ in lowest terms, every empty row has $b\ge c_0$, and the $c_0$ rows $b<c_0$ each contain a detected point.
-- *Columns.* The same argument with $\times3$ (using $|3y|<3\rho\le1/2$) shows: all empty columns $a$ give one rational $r'=m_0/2^{a_0}$ with $|\theta-r'|<1/(2M)$, and the $a_0$ columns $a<a_0$ each contain a detected point.
-- If no row is empty, there are $\lfloor\log_3M\rfloor+1$ detected points, one per row; similarly if no column is empty. Otherwise $|r-r'|<1/M$. If $r=r'$, then $r$ is an integer (coprime denominators), so $\|\theta\|<1/(2M)$, which is excluded. So $r\ne r'$, hence $|r-r'|\ge1/(2^{a_0}3^{c_0})$ and $2^{a_0}3^{c_0}>M$. Then $c_0\log3>\frac12\log M$ or $a_0\log2>\frac12\log M$, and the number of detected points is at least $\max(a_0,c_0)\ge\log M/(2\log3)$. $\square$
+*Proof.* (Formalized in Lean: `Erdos1146.prop7`; see Section 9.)
+- *Rows.* Fix $b$ with $3^b\le M$ and let $A_b=\lfloor\log_2(M/3^b)\rfloor$. Call row $b$ *empty* if $\|2^a3^b\theta\|<\rho$ for all $0\le a\le A_b$. Write $y_a$ for the signed distance from $2^a3^b\theta$ to the nearest integer. Since $|2y_a|<2\rho<1/2$, we get $y_{a+1}=2y_a$, so $|y_0|<\rho2^{-A_b}<2\rho\,3^b/M$. Thus, for an empty row, $|3^b\theta-n_b|<2\rho\,3^b/M$ for some integer $n_b$.
+- *Columns.* The same argument with $\times3$ (using $|3y|<3\rho\le1/2$): for an empty column $a$ (all $b$ with $2^a3^b\le M$ undetected), $|2^a\theta-m_a|<3\rho\,2^a/M$ for some integer $m_a$.
+- If no row is empty, the $\lfloor\log_3M\rfloor+1>\log M/\log3$ rows each contain a detected point; similarly if no column is empty. Otherwise let $b_1$ be the first empty row and $a_1$ the first empty column. The rows $b<b_1$ and the columns $a<a_1$ each contain a detected point, so there are at least $\max(a_1,b_1)$ detected points.
+- The integer $k=n_{b_1}2^{a_1}-m_{a_1}3^{b_1}$ equals $3^{b_1}(2^{a_1}\theta-m_{a_1})-2^{a_1}(3^{b_1}\theta-n_{b_1})$, so $|k|\,M<5\rho\,2^{a_1}3^{b_1}\le\frac56\,2^{a_1}3^{b_1}$.
+- If $2^{a_1}3^{b_1}\le M$, then $|k|<1$, so $k=0$ and $3^{b_1}\mid n_{b_1}$ (coprimality). Then $\theta$ lies within $2\rho/M<1/M$ of the integer $n_{b_1}/3^{b_1}$, which contradicts $\|\theta\|\ge1/M$.
+- Hence $2^{a_1}3^{b_1}>M$, so $\log M<a_1\log2+b_1\log3\le2\max(a_1,b_1)\log3$. $\square$
 
 Since $|T_M|\asymp(\log M)^2$, this is a proportion $\gg1/\log M$ only. The next result explains why going further in this range needs new ideas.
 
@@ -358,7 +361,32 @@ So a proof of the conjecture of Section 8 in the range $\theta\ge M^{-1/2}$, for
 
 *Numerics (d).* `code/digits3.py` computes $N_{1/9}(3^b)/\log_2(3^b)$ exactly for $20\le b\le3000$: the minimum is $0.672$ (at $b=46$), the mean is $0.781$, close to the random-digit value $7/9$. The uniform detected proportion of $\theta=2^{-k}=M^{-1/2}$, with $M=4^k$, is $0.452$, $0.416$, $0.398$, $0.397$, $0.393$ for $k=20,40,80,160,320$, close to $7/18$. `code/axes_bb.py` minimises, by exact branch and bound over $\theta\in[M^{-1/2},1/2]$, the detected proportion on the two axes $\{2^a\}\cup\{3^b\}$ alone (sum of the two proportions): $0.594$, $0.546$, $0.485$, $0.421$ for $M=2^{16},2^{20},2^{24},2^{28}$, attained at $\theta=2^{-8},\ 5\cdot2^{-12},\ 5\cdot2^{-14},\ 3^{-8}$ respectively, all within a factor $1.25$ of $M^{-1/2}$, in line with the heuristic limit $7/18$. These are consistent with the conjecture and prove nothing.
 
-## 9. Reproducing
+## 9. Formal verification in Lean 4
+
+The directory `lean/` is a Lean 4 project (Lean `v4.37.1`, Mathlib `v4.37.1`). Every theorem listed below is proved without `sorry`, and `#print axioms` reports only the standard axioms `propext`, `Classical.choice` and `Quot.sound` (`lean/Axioms.lean`).
+
+| Paper | Lean | What is formalized |
+|---|---|---|
+| Lemma 1 | `lemma1`, `lemma1_strict`, `lemma1_sumset`, `lemma1_strict_sumset` | $m_h(N)\le2(S(N)-\alpha N)$ in an abstract form ($A\subseteq S$, $a+h\in S$ for $a\in A$, $\alpha n\le A(n)$ for all $n$), and specialised to the paper's objects: $S=A+H$ with $0$ adjoined, $\alpha=\sigma(A)$ defined as $\inf_{n\ge1}A(n)/n$, $h\in H\cap[1,N]$, $0\notin A$. Also $S(N)>\sigma(A)N$ when $0<\sigma(A)<1$. |
+| Proof of Prop. 7, Cor. 4 | `orbit_small` | If $\|q^ax\|<\rho$ for $a\le A$ and $q\rho\le1/2$, then $\|x\|\,q^A<\rho$. |
+| Proposition 7 | `prop7`, `card_detected_eq` | The full statement ($M$ an integer). `card_detected_eq` shows that counting exponent pairs equals counting elements $h\in H\cap[1,M]$, via injectivity of $(a,b)\mapsto2^a3^b$. |
+| Block lemma (Prop. 3′) | `block_lemma` | For coprime $p,q$ with $\lvert\beta-p/q\rvert q^2\le1$, the points $x_0-j\beta$, $j<q$, meet every closed interval $[s,t]$ of length $\le1$ modulo $1$ at least $q(t-s)-2$ times. `convergent_hyp`: the convergent condition $\lvert\beta-p/q\rvert<1/(qq')$, $q\le q'$, implies the hypothesis. |
+| Proposition 8, item 1 | `prop8`, `prop8_infinite` | The averaging and shifting argument (finite form), and the conclusion: for every $B$ some $b\ge B$ has at least $c\,(b\log_23/2-1)$ detected binary positions $j\le K$, where $3^b\le2^K$. |
+| Lemma 9 (2-adic input) | `orderOf_three`, `three_pow_periodic`, `three_pow_injective` | $3$ has order $2^{m}$ modulo $2^{m+2}$; periodicity; distinctness of $3^i$, $i<2^m$. |
+
+`Erdos1146/Instances.lean` also checks that the hypotheses of `prop7` and `prop8` can be met. An independent audit compared every formal statement with the paper: no statement is vacuous or weaker than claimed.
+
+Not formalized: the remaining claims of Lemma 1 ($A(N)\le(\alpha+\eta/2)N$ and $\eta(N_j)\to0$), Theorem 1 and Corollary 2 (Fourier analysis), Propositions 3 and 6, the counting step of Proposition 3′ (from the block lemma to the proportion $1/48$), Corollary 4, Lemma 5, the counting step of Lemma 9, Proposition 8 items 2–3 and the digit inequalities $N_\rho\le(L-1)(\kappa_2+2)\le L(2s_2+1)$.
+
+Build:
+```
+cd lean
+lake exe cache get
+lake build
+lake env lean Axioms.lean
+```
+
+## 10. Reproducing
 
 Requires Python 3 with `numpy` and `scipy`.
 
