@@ -1,0 +1,4 @@
+A2 carry identity, exhaustive K=1..6: violations = 0
+A1 two-point inequality: tests = 133437  min(lhs-rhs) = 0.000e+00
+A3 Lemma C, K=1..5: tests = 2002  min(lhs-rhs) = -1.110e-16  min(lhs/rhs) = 1.000000
+A3' inequality (1.1), all 255x255 set pairs in Z/8, 5 values of beta: violations = 0  min ratio = 1.0000

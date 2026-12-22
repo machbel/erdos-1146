@@ -1,0 +1,38 @@
+== C1 Lemma 3.1 (existence, size)
+  16/eta^2 = 197530.9 (< 2e5: True)
+  k*=1..199: ln(failure) <= -10-k*-ln(l)-r ln(k*+1): violations = 0 (min slack 8.2 nats); sum_k e^{-10-k} = 2.64e-05 < 1
+  size: max_{K<120} [sum_{k*<=K} l (k*+1)^r L] / 2^{3K} = 2.853e+07 (a finite constant C); 2^K <= (log2 M+4)/4
+  r(k) non-decreasing for k<10^5: True
+== C2 supports under carries (real radix l_k = 4,8,16,32), and binomial bound
+  #nonzero block digits <= #nonzero coefficients e_k (0<=e_k<=q_{k+1}): cases 22401, violations 0
+  C(m,[m/2]) 2^-m <= sqrt(2/(pi m)) for 1<=m<=3000 (exact, with 355/113>pi): True
+== C3 the claim |F(n+h)-F(n)| <= 2|supp(h) cap W| for n not in E (true addition, real radix, blocks 0..4)
+  cases 59911, violations 0 (max jump seen 6)
+== C4 Lemma 3.2 (kernel)
+  1/(8 sin(pi/16)) = 0.64073 (<=0.641); n sin(pi/2n) increasing for 8<=n<5000: True
+  max |D_n(y)| over 8<=n<130, ||y||>=1/(2n) (grid): 0.64073
+== C5 Lemma 3.3 (visibility), exact rational theta, block structure s_k=2^(k+2)-4
+  cases 5982, violations 0, largest min_k |D| found 0.5627 (bound 0.641)
+== C6 Lemma 3.4 (two discs)
+  arcsin 0.65 = 40.542 deg, arcsin 0.641 = 39.866 deg, cos(80.5 deg) = 0.16505, 0.165*0.35/1.641 = 0.03519
+  min Re((1-z)conj(1-D))/|1-D|^2 on boundary grids: 0.1414 (claimed >= 0.0351; note says true min about 0.141)
+== C7 constants of Steps 0-6
+  sqrt(1e-10/(2 pi)) = 3.9894e-06 (>= 3.9e-6)
+  1/0.35^2 = 8.1633 (8.17 used);  8.2e-10 * 1e9 = 0.82 < 1 so m' >= 1/8.2e-10 - 1 = 1.2195e+09 >= 1e9
+  sqrt(8.2e-10) = 2.864e-05 (<= 3e-5 < phi(0) = 0.3989)
+  2*1.641^2/0.359^2 = 41.789 (<= 41.8);  41.8*1e-5 = 4.18e-04 (<= 4.2e-4)
+  0.0351*0.1795*(1-1e-9) - 4.2e-4 = 0.005880 (>= 0.0058)
+  kappa~(k*) at k* = 1e9, 1e9+1, 2e9, 1e10, 1e12, 1e15, 1e30, 1e100, 1e300: ['0.4773', '0.4773', '0.4781', '0.4796', '0.4831', '0.4865', '0.4933', '0.4980', '0.4993']
+  lower bound for kappa~ without the ceiling: (1/2)sqrt(ln(k/2pi)/ln(k+2)) at 1e9 = 0.4773, increasing in k; 0.0058*0.47 = 0.002726 (>= 0.0027)
+  F''(p) formula vs finite differences (80 digits), F''<0 and F increasing on p<=1e-9, A in {2pi,1,1e-3}: violations = 0
+  Lambda = ln(1/(A p)) at A=2pi, p=1e-9: 18.885 (> sqrt3 = 1.732)
+  Mills Phibar(t) <= phi(t)/t for t in (0,12]: True
+  E[Z | Z>t] = phi(t)/Phibar(t): t=1: 1.525135 vs 1.525135 ; t=3: 3.283099 vs 3.283099
+  x -> sqrt(x)/sqrt(ln(x/2pi)) increasing for x >= 2 pi e = 17.08: True
+== C8 rate of the bounded rounding (part 1): (r+1)/sqrt(m), m = K/2-2
+  K = 1e2: r = 5.000e+00, (r+1)/sqrt(m) = 0.8660, sqrt(2/ln K) = 0.6590
+  K = 1e4: r = 3.300e+01, (r+1)/sqrt(m) = 0.4809, sqrt(2/ln K) = 0.4660
+  K = 1e8: r = 2.330e+03, (r+1)/sqrt(m) = 0.3297, sqrt(2/ln K) = 0.3295
+  K = 1e16: r = 1.648e+07, (r+1)/sqrt(m) = 0.2330, sqrt(2/ln K) = 0.2330
+  K = 1e32: r = 1.165e+15, (r+1)/sqrt(m) = 0.1648, sqrt(2/ln K) = 0.1648
+  K = 1e64: r = 8.238e+30, (r+1)/sqrt(m) = 0.1165, sqrt(2/ln K) = 0.1165

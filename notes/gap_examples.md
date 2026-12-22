@@ -8,6 +8,8 @@
 > 5. **Theorem B for general φ.** What is needed is that the block lengths ℓ_k → ∞, which follows from fast growth of s_k. Moreover, Γ → 0 for H‴ holds for all N, not only for N = 2^{s_K}, because h = c·2^{s_K} is a multiple of every 2^{s_j}, j ≤ K.
 > 6. **Section 7.3.** For the sparse-digit model only the upper bound λ_{H′} ≤ 42(ε_K+1/K) is proved, so the threshold should be read in terms of ε_K ln K. The case where ε_K ln K stays bounded is open.
 > 7. **Minor.** In Corollary A1 replace ψ by max(ψ,1) for small M. The probability bound in Lemma S is vacuous for K = 1, which is harmless since it is used only for k ≥ k₀.
+> 8. **Lemma P, size step.** The sum of the Chernoff failure probabilities over all dyadic $x=2^i\ge n_1$ is $<1/4$ because each dyadic block adds at least $C_0\ln(2^i+2)/2$ to the mean, so the failure probabilities decay geometrically in $i$; the uniform bound $E\ge n_1-1$ alone would not suffice. Theorem B is unaffected.
+> 9. **Corollary A1.** $\varepsilon_k$ is defined for $k\ge3$; set $\varepsilon_1=\varepsilon_2=\varepsilon_3$ in (4.1).
 >
 > **Status.** Not formalised, and not checked by a human mathematician.
 
@@ -15,7 +17,7 @@
 
 Labels: **(a)** proved here from the definitions, the results of the README and the note, and one cited inequality (read in the source, see References); **(c)** heuristic; **(d)** computational only.
 
-**Verification status.** Written by one automated author, who re-derived each proof twice and ran the numerical checks of Section 8. No independent referee has read it. Nothing is formalised, and no human mathematician has checked it. Section 9 lists the points a referee should attack first.
+**Verification status.** Written by one automated author, who re-derived each proof twice and ran the numerical checks of Section 8. An independent referee then re-derived every result labelled (a); see the corrections above. A later pass decomposed Theorems A and B into lemmas A1–A13 and B1–B8, each with a check (`notes/gap_examples_lemmas.md`). Nothing is formalised, and no human mathematician has checked it. Section 9 lists the points a referee should attack first.
 
 ## Summary
 

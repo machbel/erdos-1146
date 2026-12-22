@@ -22,7 +22,7 @@
 
 Labels: **(a)** proved here from the definitions and the results quoted; **(c)** heuristic; **(d)** computational only.
 
-**Verification status.** Written by one automated author, who re-derived each proof and ran the numerical checks of Section 7. Section 3 (the main result) was then re-derived by one independent automated referee, who found no fatal error and three repairable points, corrected here (Section 8, item 8). The other sections were not refereed. Nothing is formalised, and no human mathematician has checked it.
+**Verification status.** Written by one automated author, who re-derived each proof and ran the numerical checks of Section 7. Section 3 (the main result) was then re-derived by one independent automated referee, who found no fatal error and three repairable points, corrected here (Section 8, item 8). The other sections were not refereed. A later pass decomposed Theorem C into lemmas C1–C14, each with a check (`notes/gamma_converse_lemmas.md`), and found no error. Nothing is formalised, and no human mathematician has checked it.
 
 ## 0. Summary
 
@@ -254,7 +254,7 @@ For the other direction ("not essential $\Rightarrow\Gamma^{\rm St}\to0$") nothi
 - $\liminf\lambda>0$ $\Rightarrow$ essential $\Rightarrow$ $\liminf\Gamma>0$ $\Rightarrow$ $\liminf\lambda\log|T|>0$, and
 - none of the three implications can be reversed ($H'$; $G_C$; and $H'''$, for which $\Gamma\to0$ while $\lambda\log|T|\to\infty$).
 
-So for $H$, a lower bound for $\Gamma_H$ would not settle #1146 by any argument valid in $\mathcal C$. The certified numerics of the README (Section 8⁗‴: $\lambda(2^K,1)\approx0.68+5.7/K$ for $K\le36$) concern $\lambda$, which is the right target: $\liminf\lambda>0$ suffices.
+So for $H$, a lower bound for $\Gamma_H$ would not settle #1146 by any argument valid in $\mathcal C$. The certified numerics of the README (Sections 8⁗‴ and 8⁗⁗′; the earlier reading $\lambda\approx0.68+5.7/K$ is withdrawn there) concern $\lambda$, which is the right target: $\liminf\lambda>0$ suffices.
 
 **5.2 The digit barrier in entropy form (a).** Let $M=2^K$, $K_1=\lfloor K/2\rfloor$ and $\nu$ uniform on $\{2^{-k}:k\le K_1\}$. By Lemma Q of the note, for every integer $n\ge1$, $\sigma_n^2\le7\kappa_2^+(n)/K_1$.
 

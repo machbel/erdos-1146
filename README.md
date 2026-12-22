@@ -6,7 +6,7 @@ Erdős problem #1146 ([erdosproblems.com/1146](https://www.erdosproblems.com/114
 
 > Is $H=\{2^m3^n : m,n\ge 0\}$ an *essential component*? That is, does $\sigma(A+H)>\sigma(A)$ hold for every $A\subseteq\mathbb N$ with $0<\sigma(A)<1$, where $\sigma$ is Schnirelmann density?
 
-This note proves the following. All of it is elementary and unconditional.
+This note proves the following. What is proved here, what rests on a cited theorem, and what is only computational is listed after the items and, in full, in [`PROVENANCE.md`](PROVENANCE.md).
 
 1. **Theorem 1 (criterion).** A positive answer follows from a *single-scale, positive-proportion* Fourier property of the 3-smooth numbers. Only the frequencies $\|\theta\|\ge\omega/M$ need Fourier input; the low frequencies are handled by the Schnirelmann condition itself.
 2. **Corollary 2.** By contraposition, if $H$ is **not** an essential component, then for every fixed family of weightings there are arbitrarily large $M$ and frequencies $\theta\in[\omega/M,1/2]$ whose $\times2\times3$ orbit segment $\{2^a3^b\theta\}_{2^a3^b\le M}$ lies within $\rho$ of the integers, outside a weighted $\varepsilon$-proportion.
@@ -26,6 +26,15 @@ This note proves the following. All of it is elementary and unconditional.
 16. **Certified numerics up to K = 64 (Section 8⁗⁗′, `notes/lambda_numerics2.md`).** Two-sided certified intervals within 2% reach K = 44, with certified lower bounds up to K = 64 (λ(2^64,1) ∈ [0.6314, 0.7538]) and better upper bounds up to K = 96. The model 0.68 + 5.7/K is refuted; the data fit a positive limit and limit 0 equally well, so they do not decide whether liminf λ > 0.
 17. **Theorems J2 and J3 (Section 8⁗⁗″, `notes/arithmetic_routes.md`).** Unconditionally, limsup λ(M,ω) ≤ 2/3 for every ω, by an explicit dual measure built from two-frequency Bohr products. A three-corner inequality from Evertse's S-unit theorem is the first place where the ×2/×3 arithmetic enters non-trivially. Both the iterated Theorem 3 route and a Furstenberg-type route are blocked at a single missing uniform transversality statement (Q).
 
+**What is proved here and what is cited.** A table of every numbered result, with its status and how it was checked, is in [`PROVENANCE.md`](PROVENANCE.md). In short:
+- **Proved here from the definitions, with textbook tools only:** Lemma 1, Theorem 1, Corollary 2, Lemma 5, Propositions 6–8, Lemma 9; Theorem 12 and Corollaries 13–14; Theorems 2–3 and Corollaries 4–5 of `notes/near_converse.md`; Theorem B; Theorem C; Theorem J2. Of these, Lemma 1, Proposition 7 and the core of Proposition 8 are also formalised in Lean.
+- **Proved here from one cited theorem that we do not re-prove:** Propositions 3, 3′, 10 and Corollary 11 (Weyl's theorem; the finite irrationality measure of $\log_23$, Feldman 1968 and Baker 1972); Theorem 19 and Corollary 20 (Ford 2002, Theorem 3, an explicit Vinogradov mean value theorem); Theorem A (Mossel–O'Donnell–Regev–Steif–Sudakov 2006, Corollary 3.3); Theorem J3 (Evertse 1984, Corollary 1, which is ineffective).
+- **Known results that we re-prove for explicit constants, with no claim of novelty:** Lemma K (the range of Vandehey's differencing method) and Korobov's double-sum lemma. Theorem 1 may be contained in Ruzsa (1987), which we could not read.
+- **Only cited:** the digit results of Senge–Straus, Stewart, Bugeaud and Bugeaud–Kaneko, and the results of Furstenberg and Bourgain–Lindenstrauss–Michel–Venkatesh. They are context; no proof here uses them.
+- **Computational:** items 14 and 16 and every paragraph marked (d). Certified values are certificates produced by programs that are not formally verified.
+
+The theorems of items 13 and 15 are existence statements obtained by the probabilistic method; the sets $H'$, $H'''$ and $G_C$ are not explicit. Nothing in this repository has been checked by a human mathematician.
+
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
 - **Numerics (Section 7).** They are consistent with it, but they are equally consistent with a slow decay to $0$.
@@ -34,6 +43,7 @@ We **do not** prove the Fourier hypothesis of Theorem 1.
 
 Labels:
 - **(a)** proved here from the definitions;
+- **(a\*)** proved here from one cited theorem, named where it is used;
 - **(c)** heuristic;
 - **(d)** computational only.
 
@@ -133,7 +143,7 @@ Hence $\eta(N)>\kappa$ for all $N\ge N_0$. $\square$
 
 *Remark (relation to known work).* Ruzsa's study of essential components (Proc. LMS 1987), including his construction of essential components with $O((\log x)^{1+\varepsilon})$ elements, is Fourier-analytic. We were not able to read that paper. Theorem 1, or something equivalent or stronger, may well appear there or follow easily from it. We present Theorem 1 as a self-contained proof of a criterion that may be known, and we claim no novelty for it.
 
-## 3. What a counterexample must look like (a)
+## 3. What a counterexample must look like (a\*)
 
 **Corollary 2.** Suppose $H$ is not an essential component. Fix $\rho\in(0,1/2)$, $\omega\ge1$, $\varepsilon>0$, and probability measures $\mu_M$ on $T_M$. Then there are arbitrarily large $M$ and $\theta\in[\omega/M,1/2]$ with $\mu_M\{h:\|h\theta\|\ge\rho\}<\varepsilon$.
 
@@ -370,7 +380,7 @@ So a proof of the conjecture of Section 8 in the range $\theta\ge M^{-1/2}$, for
 
 *Numerics (d).* `code/digits3.py` computes $N_{1/9}(3^b)/\log_2(3^b)$ exactly for $20\le b\le3000$: the minimum is $0.672$ (at $b=46$), the mean is $0.781$, close to the random-digit value $7/9$. The uniform detected proportion of $\theta=2^{-k}=M^{-1/2}$, with $M=4^k$, is $0.452$, $0.416$, $0.398$, $0.397$, $0.393$ for $k=20,40,80,160,320$, close to $7/18$. `code/axes_bb.py` minimises, by exact branch and bound over $\theta\in[M^{-1/2},1/2]$, the detected proportion on the two axes $\{2^a\}\cup\{3^b\}$ alone (sum of the two proportions): $0.594$, $0.546$, $0.485$, $0.421$ for $M=2^{16},2^{20},2^{24},2^{28}$, attained at $\theta=2^{-8},\ 5\cdot2^{-12},\ 5\cdot2^{-14},\ 3^{-8}$ respectively, all within a factor $1.25$ of $M^{-1/2}$, in line with the heuristic limit $7/18$. These are consistent with the conjecture and prove nothing.
 
-## 8″. A $\log\log M/\log M$ detection bound for every frequency (a)
+## 8″. A $\log\log M/\log M$ detection bound for every frequency (a\*)
 
 Proposition 7 gives every frequency a detected proportion $\gg1/\log M$. That is no better than the powers of $2$ alone, which is all Proposition 6 uses. This section gains a factor $\log\log M$ for the measure $\mu^\star_M$ of Section 3, and the gain needs all of $H$. The proof combines the triangle lemma (Lemma 5) with 2-adic and 3-adic periodicity, together with Proposition 3′.
 
@@ -470,7 +480,8 @@ for an absolute $c_1>0$.
   - $c_1\asymp\log\log N/\log N$;
   - $K\asymp_\alpha\log N/\log\log N$;
   - $\sigma_0M\asymp_\alpha N\log\log N/\log N$.
-- **Hypothesis (D) at every scale.** The proof needs (D) at $M=\lfloor N/K\rfloor$, where $K$ itself depends on $c$. Take $c=c'\log\log N/\log N$. Since $\log\log x/\log x$ decreases for $x\ge e^e$ and $M\le N$, Proposition 10 gives (D) with this $c$ at every $M\in[M_0,N]$.\n- **Step 2** uses the greedy chain of powers of $2$ from Proposition 6. It needs $r=O_\alpha(\log\log N)$ steps, which is negligible next to $8/c_1$.
+- **Hypothesis (D) at every scale.** The proof needs (D) at $M=\lfloor N/K\rfloor$, where $K$ itself depends on $c$. Take $c=c'\log\log N/\log N$. Since $\log\log x/\log x$ decreases for $x\ge e^e$ and $M\le N$, Proposition 10 gives (D) with this $c$ at every $M\in[M_0,N]$.
+- **Step 2** uses the greedy chain of powers of $2$ from Proposition 6. It needs $r=O_\alpha(\log\log N)$ steps, which is negligible next to $8/c_1$.
 - **Step 3** then gives a contradiction as soon as $(8/c_1+r+1)\,\eta\le\alpha(1-\alpha)/100$. Hence:
 
 **Corollary 11.** There is $c_4>0$, depending only on $\mu$, such that every $A$ with $\sigma(A)=\alpha\in(0,1)$ satisfies, for $N\ge N_0(\alpha)$,
@@ -536,7 +547,7 @@ Full text in [`notes/near_converse.md`](notes/near_converse.md); scripts in `cod
 - **Corollary 5.** If, along some sequence, every $3^b$ with $b\le B$ has $o(B/\log B)$ binary digit changes, then $H$ is not essential.
 - **Verification.** Two independent automated referees (the second re-derived Theorems 2–3 and Corollaries 4–5 and found no error), plus a reading of Theorem 3 by the author of this README. Not formalized; not checked by a human mathematician.
 
-## 8⁗″. The log log gap cannot be closed in general (a)
+## 8⁗″. The log log gap cannot be closed in general (a\*)
 
 Full text in [`notes/gap_examples.md`](notes/gap_examples.md); scripts in `code/gap/`. Let 𝒞 be the class of $G\subseteq\mathbb N$ that contain all powers of 2 and have $|G\cap[1,M]|\le C(\log M)^4$. Theorems 1′ and 3 of Section 8⁗′ hold throughout 𝒞.
 - **Theorem A.** There is an essential component $H'\in\mathcal C$ with $\lambda_{H'}(M,\omega)\le\psi(M)/\log\log M$, for any $\psi\to\infty$. So the factor $\log\log M$ in Theorem 3 cannot be removed in 𝒞.
@@ -554,7 +565,7 @@ Full text in [`notes/gap_examples.md`](notes/gap_examples.md); scripts in `code/
 Full text in [`notes/lambda_numerics.md`](notes/lambda_numerics.md); scripts, certificates and logs in `code/lambda/`.
 - **Method.** Column generation for the LP defining λ. Upper bounds come from an explicit dual measure ν with exact rational atoms and interval evaluation. Lower bounds come from an explicit μ, with the minimum over the continuum of θ certified by branch and bound.
 - **Results, ω = 1.** λ is pinned within 0.6% for every even K ≤ 32, e.g. λ(2^32,1) ∈ [0.8585, 0.8611], and within 1% at K = 36. Upper bounds go up to K = 96: λ(2^96,1) ≤ 0.7457.
-- **Trend (corrected in Section 8⁗⁗′).** On this range the old upper bounds looked like λ ≈ 0.68 + 5.7/K. With the better upper bounds of Section 8⁗⁗′ this model fails, and the evidence for liminf λ > 0 stated in the rest of this bullet is withdrawn. The product λ·ln K increases (certified two-sided from 2.75 to at least 2.97 between K = 6 and 36), so the decay is **not** of the 1/log log M type of Theorem 3. This is evidence that liminf λ > 0, i.e. that the hypothesis of Theorem 1′ holds and $H$ is essential. It is not a proof: models with limit 0 still fit the two-sided range K ≤ 36.
+- **Trend (corrected in Section 8⁗⁗′).** On this range the old upper bounds looked like λ ≈ 0.68 + 5.7/K. With the better upper bounds of Section 8⁗⁗′ this model fails, and the evidence for liminf λ > 0 stated in the rest of this bullet is withdrawn. The product λ·ln K increases (certified two-sided from 2.75 to at least 2.97 between K = 6 and 36), so the decay is **not** of the 1/log log M type of Theorem 3.
 - **Structure of the optimizers.**
   - The optimal ν sits on 2-adic and 3-adic rationals; mixed denominators $2^i3^j$ carry essentially nothing.
   - The optimal μ satisfies μ{2^a} = λ/3 and μ{3^b} = λ/4 exactly, because the constraints at θ = 1/3 and θ = 1/2 are tight.
@@ -597,7 +608,7 @@ Full text in [`notes/lambda_numerics2.md`](notes/lambda_numerics2.md); programs,
   - Upper bounds were recomputed by three separate scripts.
   - The programs are not formalized and have not been checked by a human.
 
-## 8⁗⁗″. Arithmetic routes: limsup λ ≤ 2/3 and a three-corner inequality (a)
+## 8⁗⁗″. Arithmetic routes: limsup λ ≤ 2/3 and a three-corner inequality (a\*)
 
 Full text in [`notes/arithmetic_routes.md`](notes/arithmetic_routes.md); scripts in `code/arith/`.
 
@@ -606,7 +617,7 @@ Full text in [`notes/arithmetic_routes.md`](notes/arithmetic_routes.md); scripts
   - Consequence for the numerics: K(U_K − 2/3) falls from 6.3 to 4.9 over K = 40…96. The apparent K^{-0.2} decay is therefore a finite-size effect and is evidence for neither limit 0 nor limit 2/3.
 - **Theorem J3 (three-corner inequality, from Evertse 1984, Corollary 1; ineffective).** If |θ| ≤ ρ/H_0, |θ − a/2^i| ≤ ρ/H_a and |θ − b/3^j| ≤ ρ/H_b with a odd and 3 ∤ b, then [(1/H_0+1/H_a)(1/H_0+1/H_b)]^κ(1/H_a+1/H_b) ≥ c(κ,ρ)·N^{−2κ}, where N = 2^i3^j and κ > 1/2. For equal reaches this gives H ≤ C_ε N^{1/2+ε}, against the trivial N^{3/4}.
 - **Where the routes stop.** All three routes need the same missing input (Q): there are ε > 0 and μ_M such that F_{μ_M}(θ) ≥ ε for every θ with ‖θ‖ ≥ C/M. This is a uniform, finite-scale ×2×3 transversality statement. It is not known even with ε = 1/log log M. S-unit methods handle only a bounded number of "triangles", while the hard regime needs about log M of them.
-- **Verification.** I re-read the proofs line by line and checked Evertse's statement in the published paper. Not formalized; not checked by a human mathematician.
+- **Verification.** The author of the README re-read the proofs line by line and checked Evertse's statement in the published paper. No independent referee has read Theorems J2 and J3. Not formalized; not checked by a human mathematician.
 
 ## 9. Formal verification in Lean 4
 

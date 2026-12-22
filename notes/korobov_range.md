@@ -24,7 +24,7 @@ $$W(T)=\begin{cases}1,&T<T_0,\\ \lfloor(\log T)^{3/2}/600\rfloor,&T\ge T_0.\end{
 $$\mu^\star_M\{h:\|h\theta\|\ge\tfrac1{12}\}\ \ge\ c\,\frac{(\log\log M)^{3/2}}{\log M}.$$
 6. **Corollary 20 (a\*).** In any counterexample ($\sigma(A)=\alpha\in(0,1)$, $S(N)=\max\{|A\cap[1,N]|,\dots\}$ as in the README), $S(N)/N-\alpha\ge c\,\alpha(1-\alpha)(\log\log N)^{3/2}/\log N$ for $N\ge N_0(\alpha)$.
 7. **Corollary 21 (a\*).** $\sum_{b<B}N_\rho(3^b)\ge\frac B5\lfloor(\log B)^{3/2}/600\rfloor$ for $\rho\le1/8$ and $B\ge T_0$; the same for the ternary digits of $2^a$.
-8. **Gaps.** (i) Ford's theorem is cited, not re-proved; we read its statement in an HTML rendering of the arXiv version and cross-checked it against the restatement in Kerr–Mérai–Shparlinski, not against the journal pages. (ii) $T_0$ and $M_0$ are effective but astronomically large ($M_0\ge\exp(9T_0^2)$); the result says nothing at any computable scale. (iii) No independent human check, no formalisation. (iv) The exponent $3/2$ is the limit of the method (Section 6).
+8. **Gaps.** (i) Ford's theorem is cited, not re-proved; its statement was checked against the PDF of the arXiv version (arXiv:1910.08209, Theorem 3, second part) and against the restatement in Kerr–Mérai–Shparlinski, not against the journal pages. (ii) $T_0$ and $M_0$ are effective but astronomically large ($M_0\ge\exp(9T_0^2)$); the result says nothing at any computable scale. (iii) No independent human check, no formalisation. (iv) The exponent $3/2$ is the limit of the method (Section 6).
 
 **What is new compared with the note.** The note proved level $j\asymp\log T\log\log T$ by Weyl–van der Corput differencing (cost $2^{\text{degree}}$) and stated the level $(\log T)^{3/2-\varepsilon}$ conditionally. Here the differencing is replaced by Vinogradov's method (cost $\text{degree}^2$) with explicit constants; the degree may then grow like $\sqrt{\log T}$, which gives level $(\log T)^{3/2}$.
 
@@ -257,7 +257,7 @@ python -I code/korobov/check_columns.py        # 1 min
 - **(c)** Section 6.
 - **(d)** Section 7.
 - **Not proved:** hypothesis (D); any level beyond $(\log T)^{3/2}$; anything at computable scales.
-- **Review status.** Written and re-derived by one automated author. One independent automated referee then re-derived Sections 1–5 (Lemma E, Lemmas B and D, Corollary F, Theorem V, Proposition S, Corollary V, the bookkeeping of Theorem 19, Corollary 21) and found no fatal or fixable error; its corrections of wording are incorporated. It did not re-check Corollary 20 (which defers to Corollary 13 of the note and Theorem 1 of the README) nor the cited Theorem F. Not formalised; no human has checked it. The cited theorem was read in HTML renderings (see 2.3).
+- **Review status.** Written and re-derived by one automated author. One independent automated referee then re-derived Sections 1–5 (Lemma E, Lemmas B and D, Corollary F, Theorem V, Proposition S, Corollary V, the bookkeeping of Theorem 19, Corollary 21) and found no fatal or fixable error; its corrections of wording are incorporated. It did not re-check Corollary 20 (which defers to Corollary 13 of the note and Theorem 1 of the README) nor the cited Theorem F. Not formalised; no human has checked it. The cited theorem was checked against the arXiv PDF (see 2.3).
 
 ## References (in addition to those of the README and the note)
 

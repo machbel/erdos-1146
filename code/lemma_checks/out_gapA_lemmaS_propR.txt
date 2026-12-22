@@ -1,0 +1,32 @@
+== A4 Hoeffding bookkeeping
+  K=  1  2Q*2e^{-2K} = 1.082682e+00   4(2/e^2)^K = 1.082682e+00   (<1: False)
+  K=  2  2Q*2e^{-2K} = 2.930502e-01   4(2/e^2)^K = 2.930502e-01   (<1: True)
+  K=  3  2Q*2e^{-2K} = 7.932007e-02   4(2/e^2)^K = 7.932007e-02   (<1: True)
+  K=  5  2Q*2e^{-2K} = 5.811191e-03   4(2/e^2)^K = 5.811191e-03   (<1: True)
+  K= 10  2Q*2e^{-2K} = 8.442485e-06   4(2/e^2)^K = 8.442485e-06   (<1: True)
+  K= 20  2Q*2e^{-2K} = 1.781889e-11   4(2/e^2)^K = 1.781889e-11   (<1: True)
+  K= 50  2Q*2e^{-2K} = 1.675373e-28   4(2/e^2)^K = 1.675373e-28   (<1: True)
+  note: the bound is >= 1 (vacuous) exactly for K=1: True
+== A5 transfer identity and (2.1), exhaustive over X in Z/16 (Y = largest set with no edge)
+  max |direct - Fourier| = 5.53e-16 ; (2.1) cases = 389056, violations = 0, max ab/Delta^eps = 0.2844
+  min over eps of 1/(1/eps-1/2) - eps = 5.002501250624385e-07
+== A6-A8 Proposition R: constants on a grid of alpha, and the block inclusions on random instances
+  grid alpha=0.001..0.999: all constant identities hold; min (1-a-3d-tau-3kappa)/(1-a) = 0.4376 (>0)
+  random instances = 300, violations of A_j <= A_{j+1} u D_{j+1} or (A_j+u') <= A_{j+2} u D_{j+1} u D_{j+2}: 0
+== A9 size of H'
+  K0=    10  sum(1+k^3) = 3.0360e+03  (K0+1)^4 = 1.4641e+04  ratio to (ln 2^K0)^4 = 1.3152
+  K0=   100  sum(1+k^3) = 2.5503e+07  (K0+1)^4 = 1.0406e+08  ratio to (ln 2^K0)^4 = 1.1048
+  K0=  1000  sum(1+k^3) = 2.5050e+11  (K0+1)^4 = 1.0040e+12  ratio to (ln 2^K0)^4 = 1.0852
+  K0=100000  sum(1+k^3) = 2.5001e+19  (K0+1)^4 = 1.0000e+20  ratio to (ln 2^K0)^4 = 1.0830
+== A10 Lemma Q constant and brute force; |J| >= K0/3
+  sum_{d>=1} 4 sin^2(pi 2^-d) = 6.789300 (<7)
+  max Q(n)/kappa2+(n), n<2^13: 6.7890 (<=7)
+  |J| >= K0/3 and J subset [1,..] whenever K0 >= 6(log2 omega + 2): violations = 0
+  7*(2+2 eps K0)/(K0/3) = 42(1/K0+eps): check eps=0.1,K0=50: 5.04 5.04
+== A11 existence of T'_k for the example eps_k = ln(k+2)^(-1/2): P(F fails)+P(W fails) < 1
+  least k0 such that the union bound is <1 for all k0<=k<5000: 228
+== A12 how large K must be for (CE):  (sqrt8/K)^{eps_K} < alpha*tau/2
+  alpha=0.50: target=3.125e-02, need ln K > about 14.0, i.e. K > e^14.0, N > 2^K
+  alpha=0.10: target=2.500e-03, need ln K > about 37.9, i.e. K > e^37.9, N > 2^K
+  alpha=0.01: target=2.500e-05, need ln K > about 114.4, i.e. K > e^114.4, N > 2^K
+== Corollary A1: 42/90 = 0.4667 < ln 2 = 0.6931 (so the constant 90 works for log base e or 2)
