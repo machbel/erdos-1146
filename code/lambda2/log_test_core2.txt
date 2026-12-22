@@ -1,0 +1,6 @@
+(1) cs2pi: max abs error on 42290 points = 6.86e-16  (budget 1e-15)
+(2,3) K=20: max |point_value - exact| = 1.33e-15;  min(sampled min - LB) = -1.332e-15 (must be >= -1e-9), max = 1.215
+(2,3) K=40: max |point_value - exact| = 1.33e-15;  min(sampled min - LB) = 0.000e+00 (must be >= -1e-9), max = 0.998
+(2,3) K=64: max |point_value - exact| = 1.33e-15;  min(sampled min - LB) = 0.000e+00 (must be >= -1e-9), max = 0.924
+(2,3) K=100: max |point_value - exact| = 8.88e-16;  min(sampled min - LB) = 0.000e+00 (must be >= -1e-9), max = 0.629
+ALL OK

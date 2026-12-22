@@ -1,0 +1,13 @@
+K=64 plain LP on 1292 cuts: 0.76469
+K=64 D=23 Qmax=1 (1 centres, m=39, 2418 rows): LP=0.63357  [15s]
+K=64 D=27 Qmax=1 (1 centres, m=39, 2418 rows): LP=0.68661  [15s]
+K=64 D=31 Qmax=1 (1 centres, m=39, 2418 rows): LP=0.71459  [15s]
+K=64 D=35 Qmax=1 (1 centres, m=39, 2418 rows): LP=0.73147  [17s]
+K=64 D=23 Qmax=6 (5 centres, m=7, 3427 rows): LP=0.65814  [56s]
+K=64 D=27 Qmax=6 (5 centres, m=7, 3427 rows): LP=0.70971  [59s]
+K=64 D=31 Qmax=6 (5 centres, m=7, 3427 rows): LP=0.72790  [58s]
+K=64 D=35 Qmax=6 (5 centres, m=7, 3427 rows): LP=0.74159  [59s]
+K=64 D=23 Qmax=12 (12 centres, m=3, 4012 rows): LP=0.67956  [62s]
+K=64 D=27 Qmax=12 (12 centres, m=3, 4012 rows): LP=0.72063  [63s]
+K=64 D=31 Qmax=12 (12 centres, m=3, 4012 rows): LP=0.73542  [61s]
+K=64 D=35 Qmax=12 (12 centres, m=3, 4012 rows): LP=0.74766  [72s]

@@ -1,0 +1,13 @@
+  profile LP: D=27, 5 centres (denominators <= 6), 3914 truncated rows, caps 31..64
+      profile LP=0.707353; fresh truncated samples below 0.97t: 0.021, below 0.9t: 0.008; min over the plain cuts 0.707353
+  K=64 D=p27q6m8 heur it=1 rows=2660 LP=0.707353 supp=343 viol=1551 (arith, p-adic (112, 115)) minF=0.59869 = 0.8464 LP [108s]
+      profile LP=0.703948; fresh truncated samples below 0.97t: 0.021, below 0.9t: 0.008; min over the plain cuts 0.703948
+  K=64 D=p27q6m8 heur it=2 rows=3553 LP=0.703948 supp=389 viol=281 (arith, p-adic (16, 47)) minF=0.63935 = 0.9082 LP [182s]
+      profile LP=0.703200; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.009; min over the plain cuts 0.703200
+  K=64 D=p27q6m8 heur it=3 rows=3780 LP=0.703200 supp=410 viol=88 (arith, p-adic (3, 10)) minF=0.68609 = 0.9757 LP [258s]
+      profile LP=0.703129; fresh truncated samples below 0.97t: 0.020, below 0.9t: 0.009; min over the plain cuts 0.703129
+  K=64 D=p27q6m8 heur it=4 rows=3855 LP=0.703129 supp=413 viol=9 (arith, p-adic (0, 0)) minF=0.69883 = 0.9939 LP [335s]
+      profile LP=0.703116; fresh truncated samples below 0.97t: 0.020, below 0.9t: 0.009; min over the plain cuts 0.703116
+  K=64 D=p27q6m8 heur it=5 rows=3864 LP=0.703116 supp=416 viol=1 (arith, p-adic (0, 0)) minF=0.70165 = 0.9979 LP [412s]
+      profile LP=0.703114; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.009; min over the plain cuts 0.703114
+  K=64 D=p27q6m8 heur it=6 rows=3865 LP=0.703114 supp=412 viol=0 (arith, p-adic (0, 0)) minF=0.70176 = 0.9981 LP [491s]

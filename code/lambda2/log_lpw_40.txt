@@ -1,0 +1,5 @@
+RESULT windowed LP K=40 D=16: LP~0.59849 beam-min=0.59680
+RESULT windowed LP K=40 D=20: LP~0.64534 beam-min=0.64341
+RESULT windowed LP K=40 D=24: LP~0.67935 beam-min=0.67751
+RESULT windowed LP K=40 D=28: LP~0.71299 beam-min=0.70822
+RESULT windowed LP K=40 D=40: LP~0.83031 beam-min=0.82820

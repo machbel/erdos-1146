@@ -1,0 +1,26 @@
+  K=44 D=full beam it=1 rows=1109 LP=0.813402 supp=241 viol=4 minF=0.76075 [14s]
+  K=44 D=full beam it=2 rows=1113 LP=0.813268 supp=233 viol=21 minF=0.75318 [26s]
+  K=44 D=full beam it=3 rows=1134 LP=0.813037 supp=235 viol=24 minF=0.78222 [38s]
+  K=44 D=full beam it=4 rows=1158 LP=0.812950 supp=237 viol=16 minF=0.79134 [52s]
+  K=44 D=full beam it=5 rows=1174 LP=0.812909 supp=239 viol=2 minF=0.79999 [65s]
+  K=44 D=full beam it=6 rows=1176 LP=0.812905 supp=243 viol=1 minF=0.81127 [79s]
+  K=44 D=full beam it=7 rows=1177 LP=0.812905 supp=242 viol=0 minF=0.81164 [93s]
+  K=44 D=full bnb c=0.9 avg=1 L=0.731615 LP=0.812905 nodes=5.645e+08 viol=10 minF=0.73159 certified=False  [210s]
+      violators in octaves [1, 2, 3, 4, 5, 6, 7, 11]; polished min 0.62653 = 0.7707 t
+  K=44 D=full bnb c=0.9 avg=1 L=0.728978 LP=0.809976 nodes=1.273e+09 viol=4 minF=0.72894 certified=False  [455s]
+      violators in octaves [1, 2, 4, 5]; polished min 0.68307 = 0.8433 t
+  K=44 D=full bnb c=0.9 avg=1 L=0.727983 LP=0.808870 nodes=9.512e+08 viol=4 minF=0.72798 certified=False  [632s]
+      violators in octaves [1, 2, 4, 5]; polished min 0.66101 = 0.8172 t
+  K=44 D=full bnb c=0.9 avg=1 L=0.727041 LP=0.807823 nodes=7.864e+08 viol=3 minF=0.72703 certified=False  [778s]
+      violators in octaves [1, 2, 3]; polished min 0.70481 = 0.8725 t
+  K=44 D=full bnb c=0.9 avg=1 L=0.726656 LP=0.807396 nodes=1.260e+09 viol=0 minF=nan certified=True  [976s]
+  K=44 D=full bnb c=0.95 avg=1 L=0.767026 LP=0.807396 nodes=1.365e+09 viol=8 minF=0.76700 certified=False  [1175s]
+      violators in octaves [1, 2, 4, 12, 14, 16]; polished min 0.73593 = 0.9115 t
+  K=44 D=full bnb c=0.95 avg=1 L=0.766512 LP=0.806854 nodes=1.575e+09 viol=5 minF=0.76649 certified=False  [1418s]
+      violators in octaves [1, 2, 12, 13]; polished min 0.74877 = 0.9280 t
+  K=44 D=full bnb c=0.95 avg=1 L=0.766234 LP=0.806562 nodes=1.505e+09 viol=4 minF=0.76621 certified=False  [1657s]
+      violators in octaves [1, 2, 25]; polished min 0.74511 = 0.9238 t
+  K=44 D=full bnb c=0.95 avg=1 L=0.766071 LP=0.806390 nodes=1.447e+09 viol=1 minF=0.76607 certified=False octave 2: budget/unresolved (unres=229, bad=1, roots 768/2048) [1891s]
+      violators in octaves [31]; polished min 0.75353 = 0.9344 t
+  K=44 D=full bnb c=0.95 avg=1 L=0.765989 LP=0.806304 nodes=2.015e+09 viol=3 minF=0.76597 certified=False  [2259s]
+      violators in octaves [1, 2, 7]; polished min 0.73951 = 0.9172 t

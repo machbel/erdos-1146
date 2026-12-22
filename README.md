@@ -21,8 +21,9 @@ This note proves the following. All of it is elementary and unconditional.
 11. **Theorem 19 and Corollary 20 (Section 8⁗, `notes/korobov_range.md`).** With Korobov's method and Ford's explicit Vinogradov mean value theorem, the bound becomes $(\log\log M)^{3/2}/\log M$ for detection, and $(\log\log N)^{3/2}/\log N$ for the rate of any counterexample.
 12. **Theorems 2–3 and Corollary 4 (Section 8⁗′, `notes/near_converse.md`).** The problem is equivalent to the Fourier hypothesis of Theorem 1 up to a factor $\log\log M$; consequently any proof must show that $3^b$ has $\gg b/\log b$ binary digit changes infinitely often.
 13. **Theorems A and B (Section 8⁗″, `notes/gap_examples.md`).** In the class of polylogarithmically sparse sets containing the powers of 2, both an essential component with $\lambda\to0$ and a non-essential set with $\lambda\log\log M\to\infty$ exist, so the $\log\log M$ gap cannot be closed without using more structure of $H$.
-14. **Certified numerics (Section 8⁗‴, `notes/lambda_numerics.md`).** $\lambda(2^K,1)$ is computed with two-sided certificates for $K\le36$ and upper bounds up to $K=96$. It behaves like $0.68+5.7/K$, which is evidence (not proof) that the hypothesis of Theorem 1′ holds.
+14. **Certified numerics (Section 8⁗‴, `notes/lambda_numerics.md`).** $\lambda(2^K,1)$ is computed with two-sided certificates for $K\le36$ and upper bounds up to $K=96$. (The trend $0.68+5.7/K$ first read from these data is withdrawn by item 16.)
 15. **Theorem C (Section 8⁗⁗, `notes/gamma_converse.md`).** The Gaussian quantity Γ does not characterise essential components in 𝒞 either. In 𝒞: λ bounded below ⇒ essential ⇒ Γ bounded below ⇒ λ·log|T| bounded below, and no arrow reverses.
+16. **Certified numerics up to K = 64 (Section 8⁗⁗′, `notes/lambda_numerics2.md`).** Two-sided certified intervals within 2% reach K = 44, with certified lower bounds up to K = 64 (λ(2^64,1) ∈ [0.6314, 0.7538]) and better upper bounds up to K = 96. The model 0.68 + 5.7/K is refuted; the data fit a positive limit and limit 0 equally well, so they do not decide whether liminf λ > 0.
 
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
@@ -552,7 +553,7 @@ Full text in [`notes/gap_examples.md`](notes/gap_examples.md); scripts in `code/
 Full text in [`notes/lambda_numerics.md`](notes/lambda_numerics.md); scripts, certificates and logs in `code/lambda/`.
 - **Method.** Column generation for the LP defining λ. Upper bounds come from an explicit dual measure ν with exact rational atoms and interval evaluation. Lower bounds come from an explicit μ, with the minimum over the continuum of θ certified by branch and bound.
 - **Results, ω = 1.** λ is pinned within 0.6% for every even K ≤ 32, e.g. λ(2^32,1) ∈ [0.8585, 0.8611], and within 1% at K = 36. Upper bounds go up to K = 96: λ(2^96,1) ≤ 0.7457.
-- **Trend.** On this range λ ≈ 0.68 + 5.7/K, with rms error 0.0036. The product λ·ln K increases (certified two-sided from 2.75 to at least 2.97 between K = 6 and 36), so the decay is **not** of the 1/log log M type of Theorem 3. This is evidence that liminf λ > 0, i.e. that the hypothesis of Theorem 1′ holds and $H$ is essential. It is not a proof: models with limit 0 still fit the two-sided range K ≤ 36.
+- **Trend (corrected in Section 8⁗⁗′).** On this range the old upper bounds looked like λ ≈ 0.68 + 5.7/K. With the better upper bounds of Section 8⁗⁗′ this model fails, and the evidence for liminf λ > 0 stated in the rest of this bullet is withdrawn. The product λ·ln K increases (certified two-sided from 2.75 to at least 2.97 between K = 6 and 36), so the decay is **not** of the 1/log log M type of Theorem 3. This is evidence that liminf λ > 0, i.e. that the hypothesis of Theorem 1′ holds and $H$ is essential. It is not a proof: models with limit 0 still fit the two-sided range K ≤ 36.
 - **Structure of the optimizers.**
   - The optimal ν sits on 2-adic and 3-adic rationals; mixed denominators $2^i3^j$ carry essentially nothing.
   - The optimal μ satisfies μ{2^a} = λ/3 and μ{3^b} = λ/4 exactly, because the constraints at θ = 1/3 and θ = 1/2 are tight.
@@ -568,6 +569,32 @@ Full text in [`notes/gamma_converse.md`](notes/gamma_converse.md); scripts in `c
 - **Smaller results.** An exact coarea identity for Γ, the four boundaries of a Gaussian level set, and an entropy form of the digit barrier (Corollary 4′).
 - **For $H=\{2^a3^b\}$** nothing new. The natural target remains liminf $\lambda_H>0$.
 - **Verification.** Two independent automated referees found no fatal error; the corrections are listed at the top of the note. Not formalized; not checked by a human mathematician.
+
+## 8⁗⁗′. Certified λ(2^K, 1) up to K = 64, and a correction (d)
+
+Full text in [`notes/lambda_numerics2.md`](notes/lambda_numerics2.md); programs, certificates, logs and the referee's tests in `code/lambda2/`.
+
+- **Method.** A new branch-and-bound kernel (global quadratic minorants inherited by children, exact 128-bit reduction of hθ mod 1, error budget below 2·10⁻¹¹ against a closing margin of 2·10⁻⁹), 15–25× faster than before. New separation oracles (all k/2^i, k/3^j up to large denominators, and a p-adic beam search) give better dual measures ν. For K ≥ 48 the certified μ comes from a "profile LP" chosen so that the tree stays small; it is sub-optimal on purpose.
+- **Results, ω = 1.**
+
+| K | certified [L, U] | L/U |
+|---|---|---|
+| 40 | [0.8088, 0.8252] | 0.980 |
+| 44 | [0.7894, 0.8057] | 0.980 |
+| 48 | [0.7403, 0.7943] | 0.932 |
+| 56 | [0.6765, 0.7749] | 0.873 |
+| 64 | [0.6314, 0.7538] | 0.838 |
+| 80 | U = 0.7332 | |
+| 96 | U = 0.7176 (search not converged) | |
+
+- **Correction.** The previous upper bounds for K ≥ 40 were valid but loose (by 0.7% at K = 40 up to 3.8% at K = 96). With the new ones the model a + b/K, fitted on the tight range 20 ≤ K ≤ 44 (0.664 + 6.13/K), predicts values at K = 64, 80, 96 that lie above the certified upper bounds. The reading "limit ≈ 0.68" is withdrawn.
+- **What the data say.** a + b/ln K, a + b/√K and C·K^(−0.24) (limit 0) fit equally well and are consistent with all certified intervals. The data do not discriminate liminf λ > 0 from liminf λ = 0. λ·ln K still increases, so the decay is not of the 1/log log M type of Theorem 3.
+- **Γ (Monte Carlo, no certificate).** For the λ-optimal ν, Γ_ν grows with K and stays at 80–83% of the value for independent Gaussians.
+- **Verification.**
+  - Every lower bound was certified by at least two complete runs with different root partitions (three for K = 40, 48, 56, 64).
+  - An adversarial referee audited the kernel and found no fatal or serious defect. Planted-zero tests and tight-minimum tests never gave a false certificate. The errata are at the top of the note.
+  - Upper bounds were recomputed by three separate scripts.
+  - The programs are not formalized and have not been checked by a human.
 
 ## 9. Formal verification in Lean 4
 

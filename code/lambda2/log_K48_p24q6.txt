@@ -1,0 +1,19 @@
+  profile LP: D=24, 5 centres (denominators <= 6), 3613 truncated rows, caps 28..48
+      profile LP=0.764853; fresh truncated samples below 0.97t: 0.009, below 0.9t: 0.002; min over the plain cuts 0.764853
+  K=48 D=p24q6m10 heur it=1 rows=1562 LP=0.764853 supp=242 viol=174 (arith, p-adic (28, 59)) minF=0.62872 = 0.8220 LP [58s]
+      profile LP=0.763561; fresh truncated samples below 0.97t: 0.012, below 0.9t: 0.003; min over the plain cuts 0.763561
+  K=48 D=p24q6m10 heur it=2 rows=1689 LP=0.763561 supp=251 viol=38 (arith, p-adic (6, 13)) minF=0.73457 = 0.9620 LP [117s]
+      profile LP=0.763418; fresh truncated samples below 0.97t: 0.011, below 0.9t: 0.003; min over the plain cuts 0.763418
+  K=48 D=p24q6m10 heur it=3 rows=1717 LP=0.763418 supp=263 viol=2 (arith, p-adic (1, 0)) minF=0.75830 = 0.9933 LP [176s]
+      profile LP=0.763416; fresh truncated samples below 0.97t: 0.011, below 0.9t: 0.003; min over the plain cuts 0.763416
+  K=48 D=p24q6m10 heur it=4 rows=1719 LP=0.763416 supp=265 viol=2 (arith, p-adic (1, 0)) minF=0.76110 = 0.9970 LP [237s]
+      profile LP=0.763416; fresh truncated samples below 0.97t: 0.011, below 0.9t: 0.003; min over the plain cuts 0.763416
+  K=48 D=p24q6m10 heur it=5 rows=1721 LP=0.763416 supp=265 viol=0 (arith, p-adic (0, 0)) minF=1000000000.00000 = 1309901370.4864 LP [297s]
+  K=48 D=p24q6m10 bnb c=0.95 avg=1 L=0.725245 LP=0.763416 nodes=1.309e+09 viol=4 minF=0.72524 certified=False  [566s]
+      violators in octaves [29, 31, 34, 36]; polished min 0.71556 = 0.9373 t
+      profile LP=0.763204; fresh truncated samples below 0.97t: 0.007, below 0.9t: 0.002; min over the plain cuts 0.763204
+      profile LP=0.763204; fresh truncated samples below 0.97t: 0.008, below 0.9t: 0.003; min over the plain cuts 0.763204
+      arith oracle: (1, 2) points, minF=0.75875; LP=0.763204
+  K=48 D=p24q6m10 bnb c=0.95 avg=1 L=0.725044 LP=0.763204 nodes=1.273e+09 viol=0 minF=nan certified=True  [931s]
+  K=48 D=p24q6m10 bnb c=0.97 avg=1 L=0.740308 LP=0.763204 nodes=1.875e+09 viol=0 minF=nan certified=True  [1300s]
+RESULT K=48 D=p24q6m10: L=0.740308 (c=0.97, 1.875e+09 nodes) LP=0.763204 rows=1733 time=1300s 

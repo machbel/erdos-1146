@@ -1,0 +1,15 @@
+  K=44 D=full heur it=1 rows=1219 LP=0.807396 supp=227 viol=364 (arith, p-adic (85, 97)) minF=0.73131 = 0.9058 LP [40s]
+  K=44 D=full heur it=2 rows=1441 LP=0.805895 supp=251 viol=66 (arith, p-adic (12, 21)) minF=0.76548 = 0.9498 LP [84s]
+  K=44 D=full heur it=3 rows=1481 LP=0.805766 supp=254 viol=10 (arith, p-adic (0, 5)) minF=0.78948 = 0.9798 LP [124s]
+  K=44 D=full heur it=4 rows=1487 LP=0.805749 supp=257 viol=0 (arith, p-adic (0, 0)) minF=1000000000.00000 = 1241081704.3462 LP [166s]
+  K=44 D=full bnb c=0.95 avg=1 L=0.765461 LP=0.805749 nodes=2.247e+09 viol=0 minF=nan certified=True  [607s]
+  K=44 D=full bnb c=0.97 avg=1 L=0.781576 LP=0.805749 nodes=3.154e+09 viol=2 minF=0.78157 certified=False  [1251s]
+      violators in octaves [3, 12]; polished min 0.77871 = 0.9664 t
+      arith oracle: (2, 1) points, minF=0.78841; LP=0.805633
+      arith oracle: (1, 1) points, minF=0.79482; LP=0.805630
+  K=44 D=full bnb c=0.97 avg=1 L=0.781461 LP=0.805630 nodes=3.107e+09 viol=0 minF=nan certified=True  [1979s]
+  K=44 D=full bnb c=0.98 avg=1 L=0.789517 LP=0.805630 nodes=3.661e+09 viol=1 minF=0.78951 certified=False  [2767s]
+      violators in octaves [15]; polished min 0.78304 = 0.9720 t
+  K=44 D=full bnb c=0.98 avg=1 L=0.789510 LP=0.805622 nodes=3.530e+09 viol=2 minF=0.78950 certified=False  [3542s]
+      violators in octaves [9, 33]; polished min 0.78447 = 0.9737 t
+  K=44 D=full bnb c=0.98 avg=1 L=0.789492 LP=0.805604 nodes=3.562e+09 viol=0 minF=nan certified=True  [4253s]

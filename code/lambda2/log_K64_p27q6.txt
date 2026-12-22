@@ -1,0 +1,21 @@
+  profile LP: D=27, 5 centres (denominators <= 6), 3914 truncated rows, caps 31..64
+      profile LP=0.710828; fresh truncated samples below 0.97t: 0.021, below 0.9t: 0.007; min over the plain cuts 0.710828
+  K=64 D=p27q6m8 beam it=1 rows=1292 LP=0.710828 supp=315 viol=1526 minF=0.56297 [66s]
+      profile LP=0.706522; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.009; min over the plain cuts 0.706522
+  K=64 D=p27q6m8 beam it=2 rows=2092 LP=0.706522 supp=351 viol=232 minF=0.61825 [146s]
+      profile LP=0.705171; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.009; min over the plain cuts 0.705171
+  K=64 D=p27q6m8 beam it=3 rows=2324 LP=0.705171 supp=384 viol=84 minF=0.66401 [248s]
+      profile LP=0.704910; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.009; min over the plain cuts 0.704910
+  K=64 D=p27q6m8 beam it=4 rows=2408 LP=0.704910 supp=390 viol=26 minF=0.67847 [341s]
+      profile LP=0.704853; fresh truncated samples below 0.97t: 0.020, below 0.9t: 0.009; min over the plain cuts 0.704853
+  K=64 D=p27q6m8 beam it=5 rows=2434 LP=0.704853 supp=391 viol=5 minF=0.69218 [437s]
+      profile LP=0.704845; fresh truncated samples below 0.97t: 0.018, below 0.9t: 0.009; min over the plain cuts 0.704845
+  K=64 D=p27q6m8 beam it=6 rows=2439 LP=0.704845 supp=390 viol=3 minF=0.70307 [535s]
+      profile LP=0.704844; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.009; min over the plain cuts 0.704844
+  K=64 D=p27q6m8 beam it=7 rows=2442 LP=0.704844 supp=393 viol=4 minF=0.70303 [630s]
+      profile LP=0.704841; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.009; min over the plain cuts 0.704841
+  K=64 D=p27q6m8 beam it=8 rows=2446 LP=0.704841 supp=390 viol=1 minF=0.70312 [728s]
+      profile LP=0.704841; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.009; min over the plain cuts 0.704841
+  K=64 D=p27q6m8 beam it=9 rows=2447 LP=0.704841 supp=390 viol=1 minF=0.70305 [824s]
+      profile LP=0.704841; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.009; min over the plain cuts 0.704841
+  K=64 D=p27q6m8 beam it=10 rows=2448 LP=0.704841 supp=391 viol=0 minF=0.70395 [919s]

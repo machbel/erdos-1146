@@ -1,0 +1,17 @@
+  profile LP: D=20, 1 centres (denominators <= 1), 114 truncated rows, caps 22..40
+      profile LP=0.818300; fresh truncated samples below 0.97t: 0.101, below 0.9t: 0.037; min over the plain cuts 0.818300
+  K=40 D=p20q1 beam it=1 rows=885 LP=0.818300 supp=180 viol=240 minF=0.66589 [10s]
+      profile LP=0.814872; fresh truncated samples below 0.97t: 0.106, below 0.9t: 0.042; min over the plain cuts 0.814872
+  K=40 D=p20q1 beam it=2 rows=1125 LP=0.814872 supp=201 viol=70 minF=0.73898 [20s]
+      profile LP=0.814371; fresh truncated samples below 0.97t: 0.107, below 0.9t: 0.034; min over the plain cuts 0.814371
+  K=40 D=p20q1 beam it=3 rows=1195 LP=0.814371 supp=202 viol=13 minF=0.76433 [32s]
+      profile LP=0.814246; fresh truncated samples below 0.97t: 0.102, below 0.9t: 0.038; min over the plain cuts 0.814246
+  K=40 D=p20q1 beam it=4 rows=1208 LP=0.814246 supp=207 viol=10 minF=0.80610 [43s]
+      profile LP=0.814231; fresh truncated samples below 0.97t: 0.099, below 0.9t: 0.038; min over the plain cuts 0.814231
+  K=40 D=p20q1 beam it=5 rows=1218 LP=0.814231 supp=207 viol=0 minF=0.81262 [55s]
+  K=40 D=p20q1 bnb c=0.9 avg=1 L=0.732808 LP=0.814231 nodes=1.180e+08 viol=1 minF=0.73281 certified=False  [81s]
+      violators in octaves [1]; polished min 0.72968 = 0.8962 t
+      profile LP=0.814094; fresh truncated samples below 0.97t: 0.099, below 0.9t: 0.039; min over the plain cuts 0.814094
+  K=40 D=p20q1 bnb c=0.9 avg=1 L=0.732685 LP=0.814094 nodes=1.288e+08 viol=0 minF=nan certified=True  [113s]
+  K=40 D=p20q1 bnb c=0.95 avg=1 L=0.773390 LP=0.814094 nodes=2.866e+08 viol=0 minF=nan certified=False octave 1: budget/unresolved (unres=182, bad=1, roots 1792/2048) [177s]
+RESULT K=40 D=p20q1: L=0.732685 (c=0.9, 1.288e+08 nodes) LP=0.814094 rows=1220 time=177s c=0.95: octave 1: budget/unresolved (unres=182, bad=1, roots 1792/2048)

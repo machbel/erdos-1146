@@ -1,0 +1,8 @@
+ub_K48_v2.json: K=48 atoms=277 |T|=767 U=0.794236502 (stored float U 0.794236503)
+ub_K56_v2.json: K=56 atoms=340 |T|=1036 U=0.774839264 (stored float U 0.774839265)
+ub_K64_v2.json: K=64 atoms=396 |T|=1345 U=0.753764443 (stored float U 0.753764444)
+ub_K80_v2.json: K=80 atoms=543 |T|=2085 U=0.733503789 (stored float U 0.733503790)
+c2_K40_Dfull_c98.json: K=40 atoms=224 |T|=538 U=0.825117110 (stored float U 0.825117111)
+c2_K44_Dfull_c98.json: K=44 atoms=254 |T|=647 U=0.805603994 (stored float U 0.805603995)
+ub_K80_v3.json: K=80 atoms=538 |T|=2085 U=0.733164162 (stored float U 0.733164163)
+ub_K96_v3.json: K=96 atoms=640 |T|=2986 U=0.717562216 (stored float U 0.717562217)

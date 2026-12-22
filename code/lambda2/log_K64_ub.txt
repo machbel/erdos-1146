@@ -1,0 +1,6 @@
+  K=64 D=full heur it=1 rows=1292 LP=0.764686 supp=348 viol=900 (arith 780) minF=0.60291 = 0.7884 LP [44s]
+  K=64 D=full heur it=2 rows=2192 LP=0.757692 supp=334 viol=132 (arith 66) minF=0.69486 = 0.9171 LP [99s]
+  K=64 D=full heur it=3 rows=2324 LP=0.757061 supp=354 viol=18 (arith 9) minF=0.73810 = 0.9750 LP [155s]
+  K=64 D=full heur it=4 rows=2342 LP=0.757038 supp=352 viol=2 (arith 1) minF=0.74946 = 0.9900 LP [205s]
+  K=64 D=full heur it=5 rows=2344 LP=0.757035 supp=354 viol=0 (arith 0) minF=1000000000.00000 = 1320942310.2759 LP [256s]
+RESULT K=64 D=full: L=None LP=0.757035 rows=2344 time=256s 

@@ -1,0 +1,19 @@
+{"file": "ub_K48_v2.json", "K": 48, "D": null, "L": null, "profile": null, "U_iv": 0.7942365022653032}
+{"file": "ub_K56_v2.json", "K": 56, "D": null, "L": null, "profile": null, "U_iv": 0.7748392640557922}
+{"file": "ub_K64_v2.json", "K": 64, "D": null, "L": null, "profile": null, "U_iv": 0.7537644434930831}
+{"file": "c2_K40_Dfull_run1.json", "K": 40, "D": null, "L": 0.8088232197661399, "profile": null, "U_iv": 0.8251171104832763}
+{"file": "c2_K40_Dfull_c98.json", "K": 40, "D": null, "L": 0.8088232197661399, "profile": null, "rerun_core2": true, "rerun_nodes": 851952826, "U_iv": 0.8251171104832763}
+{"file": "c2_K48_Dp24q6m10_final.json", "K": 48, "D": null, "L": 0.7403075997195605, "profile": [24, 6, 10], "rerun_core2": true, "rerun_nodes": 1875508778}
+{"file": "c2_K44_Dfull_c98.json", "K": 44, "D": null, "L": 0.7894919139277278, "profile": null, "rerun_core2": true, "rerun_nodes": 3562005966, "U_iv": 0.8056039938585973}
+{"file": "c2_K64_Dp24q6m10_final.json", "K": 64, "D": null, "L": 0.6314198593831081, "profile": [24, 6, 10], "rerun_core2": true, "rerun_nodes": 6849436134}
+{"file": "c2_K40_Dp20q1m100.json", "K": 40, "D": null, "L": 0.7376757460483141, "profile": [20, 1, 100], "rerun_core2": true, "rerun_nodes": 43718676, "old_kernel": true, "old_kernel_jmin": 1, "old_nodes": 42093856}
+{"file": "c2_K56_Dp25q6m10_rescue.json", "K": 56, "D": null, "L": 0.6576155312695605, "profile": [25, 6, 10], "rerun_core2": true, "rerun_nodes": 1802287940}
+{"file": "c2_K40_Dp20q6m16.json", "K": 40, "D": null, "L": 0.7551709174237408, "profile": [20, 6, 16], "rerun_core2": true, "rerun_nodes": 99057922, "old_kernel": true, "old_kernel_jmin": 1, "old_nodes": 95491838}
+{"file": "ub_K80_v2.json", "K": 80, "D": null, "L": null, "profile": null, "U_iv": 0.7335037886568957}
+{"file": "ub_K48_v2.json", "K": 48, "D": null, "L": null, "profile": null, "U_iv": 0.7942365022653032}
+{"file": "ub_K56_v2.json", "K": 56, "D": null, "L": null, "profile": null, "U_iv": 0.7748392640557922}
+{"file": "ub_K64_v2.json", "K": 64, "D": null, "L": null, "profile": null, "U_iv": 0.7537644434930831}
+{"file": "c2_K56_Dp25q6m10_rescue2.json", "K": 56, "D": null, "L": 0.6765084343855471, "profile": [25, 6, 10], "rerun_core2": true, "rerun_nodes": 3540173902}
+{"file": "ub_K80_v3.json", "K": 80, "D": null, "L": null, "profile": null, "U_iv": 0.7331641615523062}
+{"file": "ub_K96_v3.json", "K": 96, "D": null, "L": null, "profile": null, "U_iv": 0.717562216092513}
+{"file": "c2_K40_Dfull_c98.json", "K": 40, "D": null, "L": 0.8088232197661399, "profile": null, "rerun_core2": true, "rerun_nodes": 851952826}

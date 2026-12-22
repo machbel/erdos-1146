@@ -1,0 +1,1 @@
+c2_K56_Dp25q6m10_rescue.json: K=56 D=None L=0.657615531; core2 re-run (s=9): certified=True nodes=1.802e+09  [384s]

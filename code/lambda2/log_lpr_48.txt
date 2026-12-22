@@ -1,0 +1,5 @@
+K=48 B13: nT=535 LP~0.61983 beam-min=0.61831
+K=48 B13+H30: nT=561 LP~0.64687 beam-min=0.64556
+K=48 B13+A20: nT=755 LP~0.79856 beam-min=0.79710
+K=48 B17: nT=631 LP~0.68935 beam-min=0.68774
+K=48 full: nT=767 LP~0.80072 beam-min=0.79855

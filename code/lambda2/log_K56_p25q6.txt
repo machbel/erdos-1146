@@ -1,0 +1,33 @@
+  profile LP: D=25, 5 centres (denominators <= 6), 4255 truncated rows, caps 29..56
+      profile LP=0.731603; fresh truncated samples below 0.97t: 0.017, below 0.9t: 0.006; min over the plain cuts 0.731603
+  K=56 D=p25q6m10 heur it=1 rows=2062 LP=0.731603 supp=290 viol=236 (arith, p-adic (50, 68)) minF=0.62035 = 0.8479 LP [85s]
+      profile LP=0.729651; fresh truncated samples below 0.97t: 0.017, below 0.9t: 0.007; min over the plain cuts 0.729651
+  K=56 D=p25q6m10 heur it=2 rows=2248 LP=0.729651 supp=306 viol=80 (arith, p-adic (3, 37)) minF=0.63703 = 0.8731 LP [172s]
+      profile LP=0.729169; fresh truncated samples below 0.97t: 0.016, below 0.9t: 0.005; min over the plain cuts 0.729169
+  K=56 D=p25q6m10 heur it=3 rows=2304 LP=0.729169 supp=312 viol=20 (arith, p-adic (0, 10)) minF=0.68322 = 0.9370 LP [256s]
+      profile LP=0.729101; fresh truncated samples below 0.97t: 0.015, below 0.9t: 0.007; min over the plain cuts 0.729101
+  K=56 D=p25q6m10 heur it=4 rows=2316 LP=0.729101 supp=314 viol=22 (arith, p-adic (2, 9)) minF=0.66734 = 0.9153 LP [343s]
+      profile LP=0.728993; fresh truncated samples below 0.97t: 0.018, below 0.9t: 0.006; min over the plain cuts 0.728993
+  K=56 D=p25q6m10 heur it=5 rows=2332 LP=0.728993 supp=316 viol=8 (arith, p-adic (0, 4)) minF=0.68739 = 0.9429 LP [432s]
+      profile LP=0.728945; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.007; min over the plain cuts 0.728945
+  K=56 D=p25q6m10 heur it=6 rows=2338 LP=0.728945 supp=314 viol=18 (arith, p-adic (0, 9)) minF=0.69661 = 0.9556 LP [519s]
+      profile LP=0.728883; fresh truncated samples below 0.97t: 0.017, below 0.9t: 0.007; min over the plain cuts 0.728883
+  K=56 D=p25q6m10 heur it=7 rows=2348 LP=0.728883 supp=316 viol=6 (arith, p-adic (0, 3)) minF=0.71855 = 0.9858 LP [608s]
+      profile LP=0.728881; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.007; min over the plain cuts 0.728881
+  K=56 D=p25q6m10 heur it=8 rows=2352 LP=0.728881 supp=319 viol=0 (arith, p-adic (0, 0)) minF=1000000000.00000 = 1371965513.8625 LP [698s]
+  K=56 D=p25q6m10 bnb c=0.95 avg=1 L=0.692437 LP=0.728881 nodes=4.843e+09 viol=6 minF=0.69242 certified=False  [1738s]
+      violators in octaves [30, 35, 37, 39, 40, 41]; polished min 0.65959 = 0.9049 t
+      rescue at Lr=0.657616 = 0.9022 t on the violator octaves: certified=True (3.247e+07 nodes)
+      profile LP=0.728575; fresh truncated samples below 0.97t: 0.017, below 0.9t: 0.007; min over the plain cuts 0.728575
+      profile LP=0.728569; fresh truncated samples below 0.97t: 0.018, below 0.9t: 0.007; min over the plain cuts 0.728569
+      arith oracle: (0, 3) points, minF=0.71399; LP=0.728569
+      profile LP=0.728568; fresh truncated samples below 0.97t: 0.017, below 0.9t: 0.007; min over the plain cuts 0.728568
+      arith oracle: (0, 3) points, minF=0.71875; LP=0.728568
+  K=56 D=p25q6m10 bnb c=0.95 avg=1 L=0.692140 LP=0.728568 nodes=5.597e+09 viol=4 minF=0.69213 certified=False  [3183s]
+      violators in octaves [31, 35, 38, 40]; polished min 0.67854 = 0.9313 t
+      rescue at Lr=0.676508 = 0.9285 t on the violator octaves: certified=True (2.112e+07 nodes)
+      profile LP=0.728439; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.006; min over the plain cuts 0.728439
+      profile LP=0.728431; fresh truncated samples below 0.97t: 0.018, below 0.9t: 0.006; min over the plain cuts 0.728431
+      arith oracle: (0, 1) points, minF=0.71598; LP=0.728431
+      profile LP=0.728407; fresh truncated samples below 0.97t: 0.019, below 0.9t: 0.007; min over the plain cuts 0.728407
+      arith oracle: (1, 1) points, minF=0.70124; LP=0.728407

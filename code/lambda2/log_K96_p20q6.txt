@@ -1,0 +1,7 @@
+  profile LP: D=20, 5 centres (denominators <= 6), 7453 truncated rows, caps 24..96
+      profile LP=0.468031; fresh truncated samples below 0.97t: 0.039, below 0.9t: 0.012; min over the plain cuts 0.468031
+  K=96 D=p20q6m10 heur it=1 rows=1686 LP=0.468031 supp=523 viol=136 (arith, p-adic (7, 61)) minF=0.29832 = 0.6374 LP [412s]
+      profile LP=0.465964; fresh truncated samples below 0.97t: 0.038, below 0.9t: 0.011; min over the plain cuts 0.465964
+  K=96 D=p20q6m10 heur it=2 rows=1788 LP=0.465964 supp=547 viol=140 (arith, p-adic (0, 70)) minF=0.34902 = 0.7490 LP [853s]
+  K=96 D=p20q6m10 bnb c=0.93 avg=1 L=0.433346 LP=0.465964 nodes=3.742e+05 viol=361 minF=0.39337 certified=False  [853s]
+      violators in octaves [77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89]; polished min 0.36837 = 0.7906 t

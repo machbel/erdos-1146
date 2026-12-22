@@ -1,0 +1,11 @@
+  profile LP: D=20, 5 centres (denominators <= 6), 4759 truncated rows, caps 24..40
+      profile LP=0.799283; fresh truncated samples below 0.97t: 0.005, below 0.9t: 0.003; min over the plain cuts 0.799283
+  K=40 D=p20q6m16 beam it=1 rows=885 LP=0.799283 supp=192 viol=239 minF=0.62135 [33s]
+      profile LP=0.795322; fresh truncated samples below 0.97t: 0.007, below 0.9t: 0.002; min over the plain cuts 0.795322
+  K=40 D=p20q6m16 beam it=2 rows=1124 LP=0.795322 supp=207 viol=63 minF=0.76320 [65s]
+      profile LP=0.794956; fresh truncated samples below 0.97t: 0.008, below 0.9t: 0.002; min over the plain cuts 0.794956
+  K=40 D=p20q6m16 beam it=3 rows=1187 LP=0.794956 supp=211 viol=7 minF=0.79052 [98s]
+      profile LP=0.794917; fresh truncated samples below 0.97t: 0.008, below 0.9t: 0.002; min over the plain cuts 0.794917
+  K=40 D=p20q6m16 beam it=4 rows=1194 LP=0.794917 supp=211 viol=0 minF=0.79341 [132s]
+  K=40 D=p20q6m16 bnb c=0.95 avg=1 L=0.755171 LP=0.794917 nodes=9.911e+07 viol=0 minF=nan certified=True  [195s]
+RESULT K=40 D=p20q6m16: L=0.755171 (c=0.95, 9.911e+07 nodes) LP=0.794917 rows=1194 time=195s 

@@ -1,0 +1,5 @@
+table entries 5121 max abs err 6.463598774629463e-16
+c2_K64_Dp24q6m10_final.json L 0.6314198593831081 cuts in domain 2500 min exact F over cuts 0.6646524835611657 min-L 0.03323262417805761 theta 0.04054260021338211
+  nodes tested 536 (closed 141); max |kernel LB - independent LB| = 1.188e-15; min(true F at sampled pts - kernel LB) = 1.585e-06
+c2_K56_Dp25q6m10_rescue2.json L 0.6765084343855471 cuts in domain 2374 min exact F over cuts 0.7285683703491388 min-L 0.05205993596359171 theta 0.0004196138423644393
+  nodes tested 538 (closed 179); max |kernel LB - independent LB| = 1.903e-15; min(true F at sampled pts - kernel LB) = 1.797e-06

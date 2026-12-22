@@ -1,0 +1,6 @@
+  K=80 D=full heur it=1 rows=2964 LP=0.733504 supp=543 viol=32 (arith, p-adic (0, 16)) minF=0.67709 = 0.9231 LP [139s]
+  K=80 D=full heur it=2 rows=2984 LP=0.733323 supp=528 viol=52 (arith, p-adic (4, 22)) minF=0.69888 = 0.9530 LP [284s]
+  K=80 D=full heur it=3 rows=3022 LP=0.733225 supp=536 viol=46 (arith, p-adic (1, 22)) minF=0.71148 = 0.9703 LP [419s]
+  K=80 D=full heur it=4 rows=3050 LP=0.733188 supp=544 viol=10 (arith, p-adic (2, 3)) minF=0.70347 = 0.9595 LP [560s]
+  K=80 D=full heur it=5 rows=3058 LP=0.733164 supp=538 viol=8 (arith, p-adic (0, 4)) minF=0.72717 = 0.9918 LP [695s]
+RESULT K=80 D=full: L=None LP=0.733164 rows=3058 time=695s 
