@@ -24,6 +24,7 @@ This note proves the following. All of it is elementary and unconditional.
 14. **Certified numerics (Section 8⁗‴, `notes/lambda_numerics.md`).** $\lambda(2^K,1)$ is computed with two-sided certificates for $K\le36$ and upper bounds up to $K=96$. (The trend $0.68+5.7/K$ first read from these data is withdrawn by item 16.)
 15. **Theorem C (Section 8⁗⁗, `notes/gamma_converse.md`).** The Gaussian quantity Γ does not characterise essential components in 𝒞 either. In 𝒞: λ bounded below ⇒ essential ⇒ Γ bounded below ⇒ λ·log|T| bounded below, and no arrow reverses.
 16. **Certified numerics up to K = 64 (Section 8⁗⁗′, `notes/lambda_numerics2.md`).** Two-sided certified intervals within 2% reach K = 44, with certified lower bounds up to K = 64 (λ(2^64,1) ∈ [0.6314, 0.7538]) and better upper bounds up to K = 96. The model 0.68 + 5.7/K is refuted; the data fit a positive limit and limit 0 equally well, so they do not decide whether liminf λ > 0.
+17. **Theorems J2 and J3 (Section 8⁗⁗″, `notes/arithmetic_routes.md`).** Unconditionally, limsup λ(M,ω) ≤ 2/3 for every ω, by an explicit dual measure built from two-frequency Bohr products. A three-corner inequality from Evertse's S-unit theorem is the first place where the ×2/×3 arithmetic enters non-trivially. Both the iterated Theorem 3 route and a Furstenberg-type route are blocked at a single missing uniform transversality statement (Q).
 
 We **do not** prove the Fourier hypothesis of Theorem 1.
 
@@ -595,6 +596,17 @@ Full text in [`notes/lambda_numerics2.md`](notes/lambda_numerics2.md); programs,
   - An adversarial referee audited the kernel and found no fatal or serious defect. Planted-zero tests and tight-minimum tests never gave a false certificate. The errata are at the top of the note.
   - Upper bounds were recomputed by three separate scripts.
   - The programs are not formalized and have not been checked by a human.
+
+## 8⁗⁗″. Arithmetic routes: limsup λ ≤ 2/3 and a three-corner inequality (a)
+
+Full text in [`notes/arithmetic_routes.md`](notes/arithmetic_routes.md); scripts in `code/arith/`.
+
+- **Lemma B (Bohr products).** For W(θ) = Π_t φ_{δ_t}(g_tθ) with triangle bumps φ_δ, the normalised measure ν_W has density ≤ 1/Πδ_t, all Fourier coefficients in [0,1] (so ∫f_h dν_W ≤ 2 for every h), and f_h ≤ (2πuδ_t)² on its support when h = g_t·u.
+- **Theorem J2.** λ(M,ω) ≤ 2/3 + C·log(ωL)/L with L = log₂ M; in particular limsup λ(M,ω) ≤ 2/3 for every ω. The dual measure is an equal mixture of Bohr products with frequency pairs (2^i, 3^j) where 2^i3^j ≈ DM, (1, 2^i) and (1, 3^j). A given h is missed by each family with probabilities 1−t, t·(log 3 share), t·(log 2 share) at height t = log h / log M; these sum to 1, which gives 2·(1/3).
+  - Consequence for the numerics: K(U_K − 2/3) falls from 6.3 to 4.9 over K = 40…96. The apparent K^{-0.2} decay is therefore a finite-size effect and is evidence for neither limit 0 nor limit 2/3.
+- **Theorem J3 (three-corner inequality, from Evertse 1984, Corollary 1; ineffective).** If |θ| ≤ ρ/H_0, |θ − a/2^i| ≤ ρ/H_a and |θ − b/3^j| ≤ ρ/H_b with a odd and 3 ∤ b, then [(1/H_0+1/H_a)(1/H_0+1/H_b)]^κ(1/H_a+1/H_b) ≥ c(κ,ρ)·N^{−2κ}, where N = 2^i3^j and κ > 1/2. For equal reaches this gives H ≤ C_ε N^{1/2+ε}, against the trivial N^{3/4}.
+- **Where the routes stop.** All three routes need the same missing input (Q): there are ε > 0 and μ_M such that F_{μ_M}(θ) ≥ ε for every θ with ‖θ‖ ≥ C/M. This is a uniform, finite-scale ×2×3 transversality statement. It is not known even with ε = 1/log log M. S-unit methods handle only a bounded number of "triangles", while the hard regime needs about log M of them.
+- **Verification.** I re-read the proofs line by line and checked Evertse's statement in the published paper. Not formalized; not checked by a human mathematician.
 
 ## 9. Formal verification in Lean 4
 

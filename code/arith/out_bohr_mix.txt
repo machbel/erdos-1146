@@ -1,0 +1,8 @@
+# bohr_mix.py K eta D p nsample  ->  max_h E f under the Theorem J2 mixture, and after dividing by (1-eps)
+K=48   eta=0.20 D=64    all points : 0.874 -> 0.948
+K=96   eta=0.20 D=64    sample 300 : 0.837 -> 0.908
+K=96   eta=0.10 D=128   sample 300 : 0.7713 -> 0.8367
+K=192  eta=0.07 D=256   sample 200 : 0.7248 -> 0.7676
+K=384  eta=0.05 D=512   sample 120 : 0.6985 -> 0.7269
+K=768  eta=0.03 D=2048  sample 60  : 0.6867 -> 0.6980
+(K=1536 run stopped before finishing)

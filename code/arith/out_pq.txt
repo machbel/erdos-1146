@@ -1,0 +1,1 @@
+I,J 200 126 largest partial quotient (262164, 141, 95)  largest log2(a)/(i+j log2 3) for size>=40 bits: (0.19029849207083818, 418, 22, 15)

@@ -1,0 +1,2 @@
+64 mu_lp mass: a-axis 0.251 b-axis 0.183 top-band 0.071 interior 0.494
+96 mu_lp mass: a-axis 0.239 b-axis 0.175 top-band 0.076 interior 0.510
