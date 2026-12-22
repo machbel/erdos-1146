@@ -2,6 +2,8 @@
 
 > Programs and outputs: `code/cyclic_reformulation/`; referee scripts in `code/cyclic_reformulation/referee/`.
 
+> **Caveat (added later):** P23 = {2^a} ∪ {3^b} is provably not an essential component (it has O(log x) elements; Ruzsa's counting theorem as restated by Ge–Lê 2021, pp. 1–2), yet the same search gives a flat 0.36–0.38 for it at k = 10…18. So flat values at k ≤ 20 carry no weight for liminf g(2^k) > 0.
+>
 > **Errata from an independent referee (`notes/referee/cyclic_reformulation.md`): no fatal or serious error.**
 > 1. Proposition O4(2) is wrong as stated (off by one; counterexample $q=16$, $\delta=1/2$, $L=1$). Replace $\lceil(1-2\delta)/c\rceil$ by $\lfloor(1-2\delta)/c\rfloor+1$; Corollary O4b holds with $R=\lfloor(1-2\delta)/c\rfloor+1$; O4a is unaffected.
 > 2. Theorem O1, "2 ⇒ 3" and the sentence on $g$: apply Corollary O2′ with target $1/2+2^J\varepsilon$, as in "4 ⇒ 1" (trimming works only from above).
