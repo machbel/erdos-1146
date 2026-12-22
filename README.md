@@ -31,6 +31,17 @@ This note proves the following. What is proved here, what rests on a cited theor
 21. **A cyclic reformulation (Section 8⁗⁗⁗′, `notes/cyclic_reformulation.md`).** H is essential if and only if half-density subsets of Z/2^k keep a vertex boundary bounded below under the shifts 2^a3^b (Theorem O1; probably known). Searches up to k = 20 find boundary about 0.45 for H and no trend.
 22. **K2 at intermediate and bounded scales (Section 8⁗⁗⁗′, `notes/k2_wraps.md`, `notes/k2_conditional.md`).** K2 is equivalent to a statement about balanced ternary digits of r/2^j and to a linear bound for S-unit equations with a growing number of terms. Proved: an effective proportion ≫ (log T/j)^2 (Theorem A), and an ineffective bound for any fixed number of runs (Theorem B, from Evertse). The abc conjecture gives only a factor 2 over the trivial bound. K2 itself is not proved.
 
+**Related work and priority (added 2026-12-23).** We did not know of the following when we wrote most of this repository, and several of our results overlap with it. Nothing in it has been independently reviewed, and we have not checked its proofs except where stated.
+- A public research log, GitHub repository `1337isnot1337/solved-conjectures`, issue 73 and the files `docs/erdos-essential-component-research.md` and `results/erdos-1146-expansion/` (first version 2026-11-20, a month before our first commit on 2026-12-20). It contains:
+  - the equivalence of #1146 with uniform vertex expansion at half density modulo 2^k (our Theorem O1, item 21, and Proposition 3.1 of the erdosproblemaday working report);
+  - a Fourier criterion in both directions with a Gaussian converse (compare Theorems 1′ and 3 of `notes/near_converse.md`);
+  - the Korobov-range bound (log k)^{3/2}/k (compare Theorem 19);
+  - the necessary condition of ≫ k/log k binary digit changes of some 3^n (compare Corollary 5 of `notes/near_converse.md` and Proposition N3);
+  - a projection lemma (compare Proposition O5′).
+  For these items the priority is theirs. Our versions were found independently and differ in details (for example N3 is uniform in the odd multiplier).
+- The same log announces, on 2026-12-11, results stronger than ours: from the S-adic Subspace Theorem, expansion g(2^k) ≫_ε k^{−ε} at half density and a Schnirelmann prefix gain ≫_ε (log N)^{−ε}, plus density-one statements on binary digit changes of a·3^j. These are ineffective and would supersede Theorem B of item 22 and every decaying rate in this repository. We have not yet verified them. They leave the same gap as ours: a gain bounded below uniformly as ε → 0.
+- The site erdosproblemaday.com has a working report on #1146 (2026-07-29) with the boundary-zero reformulation, the exclusion of eventually periodic competitors and exact values at N ≤ 60.
+
 **Quick independent check.** `python quickcheck/quickcheck.py` (pure Python, standard library only, about 2 minutes on a laptop) re-proves with exact integer arithmetic: λ(2^40,1) ≤ 0.8252 from the published dual measure; λ(2^40,1) ≥ 0.6781 from a measure with a small tree (the published 0.8088 needs about 10^9 nodes and is not re-proved there); and both sides of the published intervals at K = 12, 16, 24. It exits with a non-zero code if any check fails. Details and error analysis in `quickcheck/README.md`.
 
 **What is proved here and what is cited.** A table of every numbered result, with its status and how it was checked, is in [`PROVENANCE.md`](PROVENANCE.md). In short:
