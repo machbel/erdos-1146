@@ -1,0 +1,1 @@
+{'large': 780, 'lf': 454, 'bf': 334, 'corner': 318, 'thetas': 298, 'overlap_lf': 17, 'nonsel_lf': 17, 'multi_corner': 40, 'min_corner_ratio': 6.851977097091922, 'overlap_bf': 5, 'nonsel_bf': 5}

@@ -1,0 +1,9 @@
+H k=10 | pos: eta in [0.3814,0.3832] l1=1.00 l2=0.213 | real: eta in [0.3537,0.3554] l1=1.24 l2=0.228 | complex: eta in [0.3537,0.3554] l1=1.24 l2=0.228 | |G|=41
+Traceback (most recent call last):
+  File "peak_poly.py", line 66, in <module>
+    lo, sup, a, G = solve(kind, k, mode)
+                    ~~~~~^^^^^^^^^^^^^^^
+  File "peak_poly.py", line 48, in solve
+    assert r.status == 0, r.message
+           ^^^^^^^^^^^^^
+AssertionError: (HiGHS Status 0: Not Set)

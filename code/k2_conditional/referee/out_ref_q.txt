@@ -1,0 +1,8 @@
+Q1/Q2 passed (3618 orbits), Q4 arithmetic skeleton passed (145599 pairs)
+   edge cases with rho_j+1 <= 0 (Lemma Q2 formula undefined/vacuous): [(2, 3, '1/27', 1, -3), (2, 3, '1/27', 2, -1), (2, 3, '1/9', 1, -1), (3, 2, '1/27', 1, -2), (3, 2, '1/27', 2, -1), (3, 2, '1/27', 3, -1)] ... 8
+Q3 and the Q6 skeleton passed, 1650 cases
+Q7 converse count, base 3 (c in {+-1,+-2}, |r|<2^(j+1)): cases=15025 worst ratio=0.833
+Q7 converse count, base 2 (c = +-1, |r|<3^j):            cases=30339 worst ratio=0.778
+Q7 part 2 forward passed, 1139 cases
+Q10 passed, 20 moduli
+Q8 passed: 6000 cases, 48553 links, 3029 with >=2 clusters; Q9 identities on 18470 pairs

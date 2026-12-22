@@ -233,6 +233,20 @@ This table covers the 17 items of the introduction of `README.md`, the sections 
 | Existence of the listed low points of $F_\mu$ | §3 | d | – | exact residues in `mpmath`; the lowest points at $K=56,80,96,112$ by two scripts |
 | Nothing lower exists; fit; positive limit | §§3, 4, 6 | c | – | – |
 
+### Items 20–22. Digit reduction, cyclic reformulation, K2 (`notes/digit_reduction.md`, `notes/cyclic_reformulation.md`, `notes/k2_wraps.md`, `notes/k2_conditional.md`)
+
+| result | where | status | cited input | checked by |
+|---|---|---|---|---|
+| Proposition N1, Remark 1.3 | digit_reduction §1.2 | a | – | one independent referee |
+| Theorem N2 (D ⇔ K2 ∧ K3 ∧ B for μ⋆) | digit_reduction §2 | a | – | one independent referee; lattice steps tested in exact arithmetic |
+| Proposition N3 | digit_reduction §2.4 | a | – | one independent referee |
+| Theorem O1, Lemma O2, Propositions O4–O7, Theorem O6 | cyclic_reformulation | a (O6 uses Ruzsa's expansion lemma, re-derived) | Theorem 2 of `notes/near_converse.md` | one independent referee; O4(2) corrected |
+| Theorem A | k2_wraps §3 | a | – | one independent referee |
+| Theorem B | k2_wraps §2 | a\* (ineffective) | Evertse (1984), Corollary 1 | one independent referee; statement read in the PDF |
+| Propositions Q4–Q6, Q9 | k2_conditional | cond (abc; n-term abc; Lang–Waldschmidt) | conjecture statements as quoted | one independent referee |
+| Theorem Q7, Lemma Q8, Proposition Q10 | k2_conditional | a | – | one independent referee |
+| K2, K3, B; positive limit of λ | – | open | – | – |
+
 ### Formal verification (README Section 9)
 
 | what | status | checked by |
@@ -246,7 +260,7 @@ This table covers the 17 items of the introduction of `README.md`, the sections 
 - **Depend on one cited theorem (a\*):** Propositions 3, 3′, 10 and Corollaries 4 (in part), 11 (Weyl; Feldman–Baker); Theorem 19 and Corollaries 20, 21 (Ford); Lemma C, Lemma S, Theorem A, Corollaries A1, A2, AB (Mossel–O'Donnell–Regev–Steif–Sudakov); Theorem J3 (Evertse; ineffective).
 - **Known results re-proved here:** Lemma K (range of Vandehey's method), Lemma D of `korobov_range.md` (Korobov's Lemma 3). Possibly known: Theorem 1 (Ruzsa 1987 was not read), Theorem 2 of `near_converse.md` (folklore).
 - **Only cited:** Ford's Theorem 3; MORS Corollary 3.3; Evertse's Corollary 1; Feldman–Baker; Stewart, Senge–Straus, Bugeaud, Bugeaud–Kaneko; Furstenberg, BLMV; Ruzsa.
-- **Computational (d):** README Section 7 and all "Numerics" paragraphs; items 14, 16, 18 and 19; the simulation sections of every note.
+- **Computational (d):** README Section 7 and all "Numerics" paragraphs; items 14, 16, 18, 19, the numerics of items 21–22; the simulation sections of every note.
 
 ---
 

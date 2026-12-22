@@ -1,0 +1,23 @@
+k=3: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=4: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=5: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=6: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=7: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=8: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=9: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=10: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=11: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=12: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+k=13: max |D(x+2^a)-D(x)| = 2 (claim <= 2); |D(x+2^a3^b)-D(x)| <= 4 beta(3^b): True
+|H mod 2^j| = 2^(j-1)+2 for 3 <= j <= 14: True
+k=4: lambda_cyc=1.9898  eta_+ in [0.2612,0.2625]  eta_C in [0.2612,0.2625]  lam/8=0.2487 <= 1-eta_+ (0.7375..0.7388) <= lam/2=0.9949;  lam <= 8(1-eta_C)=5.9003
+k=5: lambda_cyc=1.8536  eta_+ in [0.2975,0.2990]  eta_C in [0.2975,0.2990]  lam/8=0.2317 <= 1-eta_+ (0.7010..0.7025) <= lam/2=0.9268;  lam <= 8(1-eta_C)=5.6082
+k=6: lambda_cyc=1.6513  eta_+ in [0.2816,0.2828]  eta_C in [0.2816,0.2828]  lam/8=0.2064 <= 1-eta_+ (0.7172..0.7184) <= lam/2=0.8256;  lam <= 8(1-eta_C)=5.7374
+k=7: lambda_cyc=1.5605  eta_+ in [0.3173,0.3189]  eta_C in [0.3158,0.3173]  lam/8=0.1951 <= 1-eta_+ (0.6811..0.6827) <= lam/2=0.7802;  lam <= 8(1-eta_C)=5.4613
+k=8: lambda_cyc=1.4763  eta_+ in [0.3223,0.3238]  eta_C in [0.3134,0.3149]  lam/8=0.1845 <= 1-eta_+ (0.6762..0.6777) <= lam/2=0.7381;  lam <= 8(1-eta_C)=5.4807
+k=9: lambda_cyc=1.3624  eta_+ in [0.3693,0.3711]  eta_C in [0.3402,0.3418]  lam/8=0.1703 <= 1-eta_+ (0.6289..0.6307) <= lam/2=0.6812;  lam <= 8(1-eta_C)=5.2654
+ALL CHECKS PASSED
+
+real	0m7.306s
+user	0m0.031s
+sys	0m0.031s

@@ -1,0 +1,59 @@
+kind=H K=12 N=2^12 |T_N|=56
+r=1 |ball|=56 ball/N=0.013672 sphere/N=0.013672 t=0s
+r=2 |ball|=962 ball/N=0.234863 sphere/N=0.221191 t=0s
+r=3 |ball|=3727 ball/N=0.909912 sphere/N=0.675049 t=0s
+r=4 |ball|=4096 ball/N=1.000000 sphere/N=0.090088 t=0s
+ball test (density of B_r, relative size of its boundary = sphere r+1):
+  r=1: density 0.0137, boundary 0.2212
+  r=2: density 0.2349, boundary 0.6750
+  r=3: density 0.9099, boundary 0.0901
+kind=H K=16 N=2^16 |T_N|=95
+r=1 |ball|=95 ball/N=0.001450 sphere/N=0.001450 t=0s
+r=2 |ball|=3247 ball/N=0.049545 sphere/N=0.048096 t=0s
+r=3 |ball|=35210 ball/N=0.537262 sphere/N=0.487717 t=0s
+r=4 |ball|=65440 ball/N=0.998535 sphere/N=0.461273 t=0s
+r=5 |ball|=65536 ball/N=1.000000 sphere/N=0.001465 t=0s
+ball test (density of B_r, relative size of its boundary = sphere r+1):
+  r=1: density 0.0014, boundary 0.0481
+  r=2: density 0.0495, boundary 0.4877
+  r=3: density 0.5373, boundary 0.4613
+  r=4: density 0.9985, boundary 0.0015
+kind=H K=24 N=2^24 |T_N|=202
+r=1 |ball|=202 ball/N=0.000012 sphere/N=0.000012 t=0s
+r=2 |ball|=17168 ball/N=0.001023 sphere/N=0.001011 t=1s
+r=3 |ball|=704812 ball/N=0.042010 sphere/N=0.040987 t=1s
+r=4 |ball|=9287341 ball/N=0.553569 sphere/N=0.511559 t=2s
+r=5 |ball|=16772738 ball/N=0.999733 sphere/N=0.446164 t=2s
+r=6 |ball|=16777216 ball/N=1.000000 sphere/N=0.000267 t=2s
+ball test (density of B_r, relative size of its boundary = sphere r+1):
+  r=1: density 0.0000, boundary 0.0010
+  r=2: density 0.0010, boundary 0.0410
+  r=3: density 0.0420, boundary 0.5116
+  r=4: density 0.5536, boundary 0.4462
+  r=5: density 0.9997, boundary 0.0003
+kind=H K=27 N=2^27 |T_N|=253
+r=1 |ball|=253 ball/N=0.000002 sphere/N=0.000002 t=0s
+r=2 |ball|=27743 ball/N=0.000207 sphere/N=0.000205 t=5s
+r=3 |ball|=1583044 ball/N=0.011795 sphere/N=0.011588 t=11s
+r=4 |ball|=36877194 ball/N=0.274757 sphere/N=0.262962 t=16s
+r=5 |ball|=131481489 ball/N=0.979613 sphere/N=0.704857 t=22s
+r=6 |ball|=134217728 ball/N=1.000000 sphere/N=0.020387 t=27s
+ball test (density of B_r, relative size of its boundary = sphere r+1):
+  r=1: density 0.0000, boundary 0.0002
+  r=2: density 0.0002, boundary 0.0116
+  r=3: density 0.0118, boundary 0.2630
+  r=4: density 0.2748, boundary 0.7049
+  r=5: density 0.9796, boundary 0.0204
+kind=H K=30 N=2^30 |T_N|=309
+r=1 |ball|=309 ball/N=0.000000 sphere/N=0.000000 t=4s
+r=2 |ball|=42378 ball/N=0.000039 sphere/N=0.000039 t=55s
+r=3 |ball|=3189069 ball/N=0.002970 sphere/N=0.002931 t=98s
+r=4 |ball|=115939723 ball/N=0.107977 sphere/N=0.105007 t=136s
+r=5 |ball|=908455131 ball/N=0.846065 sphere/N=0.738087 t=174s
+r=6 |ball|=1073741824 ball/N=1.000000 sphere/N=0.153935 t=228s
+ball test (density of B_r, relative size of its boundary = sphere r+1):
+  r=1: density 0.0000, boundary 0.0000
+  r=2: density 0.0000, boundary 0.0029
+  r=3: density 0.0030, boundary 0.1050
+  r=4: density 0.1080, boundary 0.7381
+  r=5: density 0.8461, boundary 0.1539

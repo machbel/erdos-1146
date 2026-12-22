@@ -1,0 +1,10 @@
+AX k=10 |G|=16 seed=1 safe=119 B=393 g_ub=0.3838 (1/2-safe/q=0.3838) t=1s
+AX k=10 |G|=16 seed=2 safe=120 B=392 g_ub=0.3828 (1/2-safe/q=0.3828) t=1s
+AX k=12 |G|=19 seed=1 safe=552 B=1496 g_ub=0.3652 (1/2-safe/q=0.3652) t=2s
+AX k=12 |G|=19 seed=2 safe=547 B=1501 g_ub=0.3665 (1/2-safe/q=0.3665) t=1s
+AX k=14 |G|=22 seed=1 safe=2270 B=5922 g_ub=0.3615 (1/2-safe/q=0.3615) t=6s
+AX k=14 |G|=22 seed=2 safe=2281 B=5911 g_ub=0.3608 (1/2-safe/q=0.3608) t=5s
+AX k=16 |G|=26 seed=1 safe=8674 B=24094 g_ub=0.3676 (1/2-safe/q=0.3676) t=22s
+AX k=16 |G|=26 seed=2 safe=8694 B=24074 g_ub=0.3673 (1/2-safe/q=0.3673) t=21s
+AX k=18 |G|=29 seed=1 safe=36760 B=94258 g_ub=0.3596 (1/2-safe/q=0.3598) t=87s
+AX k=18 |G|=29 seed=2 safe=36696 B=94346 g_ub=0.3599 (1/2-safe/q=0.3600) t=86s
