@@ -1,0 +1,1 @@
+lb_K56_c0.965_prof.json: K=56 D=None L=0.715464437; core2 re-run (s=9): certified=True nodes=2.478e+10  [1739s]

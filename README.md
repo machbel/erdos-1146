@@ -25,7 +25,8 @@ This note proves the following. What is proved here, what rests on a cited theor
 15. **Theorem C (Section 8⁗⁗, `notes/gamma_converse.md`).** The Gaussian quantity Γ does not characterise essential components in 𝒞 either. In 𝒞: λ bounded below ⇒ essential ⇒ Γ bounded below ⇒ λ·log|T| bounded below, and no arrow reverses.
 16. **Certified numerics up to K = 64 (Section 8⁗⁗′, `notes/lambda_numerics2.md`).** Two-sided certified intervals within 2% reach K = 44, with certified lower bounds up to K = 64 (λ(2^64,1) ∈ [0.6314, 0.7538]) and better upper bounds up to K = 96. The model 0.68 + 5.7/K is refuted; the data fit a positive limit and limit 0 equally well, so they do not decide whether liminf λ > 0.
 17. **Theorems J2 and J3 (Section 8⁗⁗″, `notes/arithmetic_routes.md`).** Unconditionally, limsup λ(M,ω) ≤ 2/3 for every ω, by an explicit dual measure built from two-frequency Bohr products. A three-corner inequality from Evertse's S-unit theorem is the first place where the ×2/×3 arithmetic enters non-trivially. Both the iterated Theorem 3 route and a Furstenberg-type route are blocked at a single missing uniform transversality statement (Q).
-18. **The shape of the decay (Section 8⁗⁗‴, `notes/lambda_numerics3.md`).** Certified two-sided values within 1% reach K = 48, and converged upper bounds reach K = 192 (λ(2^160,1) ≤ 0.6867). The upper bounds fit 0.64 + 7.1/K, which is consistent with a positive limit just below the 2/3 of Theorem J2. This is evidence, not proof: λ ≈ U is certified only up to K = 48.
+18. **The shape of the decay (Section 8⁗⁗‴, `notes/lambda_numerics3.md`).** Certified two-sided values within 1% reach K = 48, and certified upper bounds reach K = 192 (λ(2^160,1) ≤ 0.6867). The upper bounds fit 0.64 + 7.1/K, which is consistent with a positive limit just below the 2/3 of Theorem J2. This is evidence, not proof: λ ≈ U is certified only up to K = 48.
+19. **Hard θ that the oracles missed (Section 8⁗⁗⁗, `notes/lambda_numerics4.md`).** Wider searches at K = 56–128 found narrow valleys that item 18's oracles had missed, so its convergence claim is corrected. Adding them lowers the upper bounds by at most 0.0006, and the fit 0.64 + 7.1/K survives. A new certified interval is λ(2^56,1) ∈ [0.7154, 0.7739].
 
 **Quick independent check.** `python quickcheck/quickcheck.py` (pure Python, standard library only, about 2 minutes on a laptop) re-proves with exact integer arithmetic: λ(2^40,1) ≤ 0.8252 from the published dual measure; λ(2^40,1) ≥ 0.6781 from a measure with a small tree (the published 0.8088 needs about 10^9 nodes and is not re-proved there); and both sides of the published intervals at K = 12, 16, 24. It exits with a non-zero code if any check fails. Details and error analysis in `quickcheck/README.md`.
 
@@ -34,7 +35,7 @@ This note proves the following. What is proved here, what rests on a cited theor
 - **Proved here from one cited theorem that we do not re-prove:** Propositions 3, 3′, 10 and Corollary 11 (Weyl's theorem; the finite irrationality measure of $\log_23$, Feldman 1968 and Baker 1972); Theorem 19 and Corollary 20 (Ford 2002, Theorem 3, an explicit Vinogradov mean value theorem); Theorem A (Mossel–O'Donnell–Regev–Steif–Sudakov 2006, Corollary 3.3); Theorem J3 (Evertse 1984, Corollary 1, which is ineffective).
 - **Known results that we re-prove for explicit constants, with no claim of novelty:** Lemma K (the range of Vandehey's differencing method) and Korobov's double-sum lemma. Theorem 1 may be contained in Ruzsa (1987), which we could not read.
 - **Only cited:** the digit results of Senge–Straus, Stewart, Bugeaud and Bugeaud–Kaneko, and the results of Furstenberg and Bourgain–Lindenstrauss–Michel–Venkatesh. They are context; no proof here uses them.
-- **Computational:** items 14 and 16 and every paragraph marked (d). Certified values are certificates produced by programs that are not formally verified.
+- **Computational:** items 14, 16, 18 and 19 and every paragraph marked (d). Certified values are certificates produced by programs that are not formally verified.
 
 The theorems of items 13 and 15 are existence statements obtained by the probabilistic method; the sets $H'$, $H'''$ and $G_C$ are not explicit. Nothing in this repository has been checked by a human mathematician.
 
@@ -632,7 +633,7 @@ Full text in [`notes/lambda_numerics3.md`](notes/lambda_numerics3.md); programs,
 | λ(2^K,1) ≤ | 0.8370 | 0.8242 | 0.8049 | 0.7932 | 0.7526 | 0.7305 | 0.7140 | 0.7037 | 0.6959 | 0.6867 | 0.6791 |
 
 - **Lower bounds.** These are new complete branch-and-bound certificates at 0.99–0.995 of the LP value. The K = 64 lower bound is the old one from Section 8⁗⁗′.
-- **Upper bounds.** They come from a cutting-plane LP with arithmetic separation oracles, converged to an oracle ratio ≥ 0.999 for K ≤ 160. K = 192 is not converged.
+- **Upper bounds.** They come from a cutting-plane LP with arithmetic separation oracles, with an oracle ratio ≥ 0.999 for K ≤ 160. K = 192 is not converged. **Correction:** Section 8⁗⁗⁗ shows that for K ≥ 56 this ratio only reflects what these oracles could find; it gives slightly better bounds for K = 56–128.
 - **Shape.** On 64 ≤ K ≤ 160 the upper bounds fit 0.641 + 7.14/K with rms 0.0009. The local exponent d ln U/d ln K shrinks from −0.19 to −0.06, so a power law K^(−γ) or (ln K)^(−β) fits 3–5 times worse.
   - This is consistent with Theorem J2 (limsup ≤ 2/3).
   - It suggests (c) a limit near 0.64 > 0, which by Theorem 1′ would make H essential.
@@ -643,6 +644,23 @@ Full text in [`notes/lambda_numerics3.md`](notes/lambda_numerics3.md); programs,
   - Upper bounds: interval arithmetic and two separate scripts, one of them by the author of the README.
   - Lower bounds: re-certified by a separate complete run.
   - Not formalized; no human has checked the programs.
+
+## 8⁗⁗⁗. Hard θ that the oracles missed (d)
+
+Full text in [`notes/lambda_numerics4.md`](notes/lambda_numerics4.md); programs, certificates and logs in `code/lambda4/`.
+
+| K | 56 | 64 | 80 | 96 | 112 | 128 |
+|---|---|---|---|---|---|---|
+| λ(2^K,1) ≥ | 0.7154 | 0.6314 | | | | |
+| λ(2^K,1) ≤ | 0.7739 | 0.7526 | 0.7305 | 0.7136 | 0.7031 | 0.6956 |
+| lowest F_μ/LP found | 0.9727 | 0.9923 | 0.9725 | 0.9068 | 0.8979 | 0.9345 |
+
+- **Hard θ exist.** For the LP-optimal μ, wider beams and an interval beam found points θ where F_μ is up to about 10% below the LP value. They are valleys about 0.1/M wide: a short 2-adic head, a long gap, then a short tail. The convergence claim of Section 8⁗⁗‴ is therefore false for K = 56, 80, 96, 112 and 128 (at K = 64 the lowest ratio found is 0.9923).
+- **They cost little.** Added as new constraints, they lower the upper bounds by 0.00004 to 0.0006. The search is converged against all current oracles for K = 56, 64, 80, and not for K = 96, 112, 128, where the last pass still found points at 0.970–0.976 of the LP value.
+- **The fit survives (d).** On 64 ≤ K ≤ 160 it moves from 0.6407 + 7.137/K to 0.6403 + 7.154/K. K = 160 was not redone.
+- **New lower bound at K = 56.** A complete branch and bound (2.5·10^10 nodes) gives λ(2^56,1) ≥ 0.715464, up from 0.6765. This is 0.9245 of the upper bound. It uses a regularised μ, because the LP-optimal μ has the deep valleys above.
+- **What is not known.** The octaves nearest 1/2 were not searched completely for the LP-optimal μ at any K ≥ 56. A positive limit remains an extrapolation, not a theorem.
+- **Verification.** Upper bounds: interval arithmetic and two separate scripts, one of them by the author of the README. Lower bound: two further complete runs with a different root depth, one of them on another machine; all runs share the same node-step routine. Not formalized; no human has checked the programs.
 
 ## 9. Formal verification in Lean 4
 

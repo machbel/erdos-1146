@@ -2,6 +2,11 @@
 
 > **Independent checks (added on publication).** The author of the README recomputed the upper bounds for K = 64, 80, 96, 112, 128, 160, 192 from the stored atoms with a separate script (`checks/ub_mine2.py`: exact residues, argmax re-evaluated at 30 digits); all agree to 9 decimals. The four new lower bounds (K = 36, 40, 44, 48) were certified again by a separate complete run (`logs/independent_rerun_lb.txt`: 1.7·10^8, 1.0·10^9, 4.6·10^9, 1.7·10^10 nodes, all certified). The heuristic model of Section 7 is not a proof. Not formalized; no human has checked the programs.
 
+> **Errata (added later; details in `lambda_numerics4.md`).** Wider searches found points that the oracles of this note missed.
+> - The "conv. ratio ≥ 0.999" of §§1–3 only says what those oracles found. For the stored μ the true ratio min F_μ/LP is at most 0.9727 (K = 56), 0.9725 (K = 80), 0.9189 (K = 96) and 0.8979 (K = 112). "Converged" should be read as "converged for the oracles of this note" for K ≥ 56.
+> - The upper bounds stay valid, but adding the new points lowers them slightly: 0.773862 (K = 56), 0.752505 (64), 0.730406 (80), 0.713575 (96), 0.703100 (112), 0.695574 (128). The last three are still not converged; K = 160 was not redone and very likely has the same defect.
+> - The fit for 64 ≤ K ≤ 160 changes from 0.6407 + 7.137/K to 0.6403 + 7.154/K.
+
 
 Labels used throughout: **(a)** proved (elementary, proof indicated), **(c)** heuristic, **(d)** computational
 (floating point search, then re-verified as stated). Evidence and proof are kept apart: no statement about the

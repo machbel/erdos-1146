@@ -215,6 +215,24 @@ This table covers the 17 items of the introduction of `README.md`, the sections 
 | Sublevel-set form of the criterion | §5 | a (a reformulation) | – | author only |
 | Budget law; the missing statement (Q) | §§4, 6, 7 | d / c / open | – | – |
 
+### Item 18. Shape of the decay (`notes/lambda_numerics3.md`)
+
+| result | where | status | cited input | checked by |
+|---|---|---|---|---|
+| Lower bounds at $K=36,40,44,48$ | README §8⁗⁗‴ | d (certified) | – | two complete runs each |
+| Upper bounds for $64\le K\le192$ | README §8⁗⁗‴ | d (certified) | – | interval arithmetic and two separate scripts |
+| Convergence for $K\ge56$ | errata block | corrected by item 19 | – | – |
+| Fit $0.64+7.1/K$; positive limit | §§6–7 | d + c | – | – |
+
+### Item 19. Hard θ missed by the oracles (`notes/lambda_numerics4.md`)
+
+| result | where | status | cited input | checked by |
+|---|---|---|---|---|
+| Six upper bounds, $56\le K\le128$ | §4 | d (certified) | – | interval arithmetic and two separate scripts |
+| $\lambda(2^{56},1)\ge0.715464$ | §5 | d (certified) | – | three complete runs on two machines (shared node-step routine) |
+| Existence of the listed low points of $F_\mu$ | §3 | d | – | exact residues in `mpmath`; the lowest points at $K=56,80,96,112$ by two scripts |
+| Nothing lower exists; fit; positive limit | §§3, 4, 6 | c | – | – |
+
 ### Formal verification (README Section 9)
 
 | what | status | checked by |
@@ -228,7 +246,7 @@ This table covers the 17 items of the introduction of `README.md`, the sections 
 - **Depend on one cited theorem (a\*):** Propositions 3, 3′, 10 and Corollaries 4 (in part), 11 (Weyl; Feldman–Baker); Theorem 19 and Corollaries 20, 21 (Ford); Lemma C, Lemma S, Theorem A, Corollaries A1, A2, AB (Mossel–O'Donnell–Regev–Steif–Sudakov); Theorem J3 (Evertse; ineffective).
 - **Known results re-proved here:** Lemma K (range of Vandehey's method), Lemma D of `korobov_range.md` (Korobov's Lemma 3). Possibly known: Theorem 1 (Ruzsa 1987 was not read), Theorem 2 of `near_converse.md` (folklore).
 - **Only cited:** Ford's Theorem 3; MORS Corollary 3.3; Evertse's Corollary 1; Feldman–Baker; Stewart, Senge–Straus, Bugeaud, Bugeaud–Kaneko; Furstenberg, BLMV; Ruzsa.
-- **Computational (d):** README Section 7 and all "Numerics" paragraphs; items 14 and 16; the simulation sections of every note.
+- **Computational (d):** README Section 7 and all "Numerics" paragraphs; items 14, 16, 18 and 19; the simulation sections of every note.
 
 ---
 
