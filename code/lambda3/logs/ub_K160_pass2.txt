@@ -1,0 +1,12 @@
+K=160 P=224 |T|=8207 bmax=100 B=32768 mixed=True
+  warm start from ub_K160_pass1.json (K=160): 5000 points, 2160 columns
+      lp round 1: rows 3776 cols 2160 t=0.686652 U=0.686652 badc=0 badr=0 [13s]
+  it=1 rows=6175/4022 cols=2240 LP=0.686652 U=0.686652 supp(mu)=1364 supp(nu)=1463 minF=0.68024 ratio=0.9907 viol=23 beams/LP=0.9923 sunit/LP=0.9959 inc2=138 inc3=89 [lp 12s(1) 2adic 73s 3adic 45s mix 69s low 7s su 180s pol 20s; total 406s]
+      lp round 1: rows 4045 cols 2240 t=0.686647 U=0.686647 badc=0 badr=0 [422s]
+  it=2 rows=6198/4036 cols=2231 LP=0.686647 U=0.686647 supp(mu)=1365 supp(nu)=1393 minF=0.68480 ratio=0.9973 viol=8 beams/LP=0.9987 sunit/LP=0.9987 inc2=138 inc3=89 [lp 16s(1) 2adic 74s 3adic 46s mix 69s low 6s su 176s pol 21s; total 814s]
+      lp round 1: rows 4044 cols 2231 t=0.686647 U=0.686647 badc=0 badr=0 [829s]
+  it=3 rows=6206/4042 cols=2238 LP=0.686647 U=0.686647 supp(mu)=1370 supp(nu)=1427 minF=0.68592 ratio=0.9989 viol=2 beams/LP=0.9990 sunit/LP=0.9990 inc2=138 inc3=89 [lp 15s(1) 2adic 74s 3adic 46s mix 69s low 6s su 177s pol 21s; total 1221s]
+      lp round 1: rows 4044 cols 2238 t=0.686647 U=0.686647 badc=0 badr=0 [1237s]
+  it=4 rows=6208/4048 cols=2240 LP=0.686647 U=0.686647 supp(mu)=1371 supp(nu)=1395 minF=0.68618 ratio=0.9993 viol=1 beams/LP=0.9993 sunit/LP=0.9993 inc2=138 inc3=89 [lp 15s(1) 2adic 74s 3adic 46s mix 69s low 6s su 176s pol 20s; total 1627s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=160: LP=0.686647 U_float=0.686647 ratio=0.9993 rows=6208 time=1627s -> ub_K160.json

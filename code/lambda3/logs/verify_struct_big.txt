@@ -1,0 +1,3 @@
+struct_K160.json: K=160 atoms=1523 |T|=8207 U_iv<=0.693917595 (float U of the search 0.693917596; LP 0.693917521; ratio 0.9999)  [39s]
+struct_K192.json: K=192 atoms=1707 |T|=11786 U_iv<=0.685917174 (float U of the search 0.685917175; LP 0.685917129; ratio 0.9999)  [54s]
+struct_K256.json: K=256 atoms=1573 |T|=20883 U_iv<=0.678862854 (float U of the search 0.678862855; LP 0.678862836; ratio 0.9101)  [59s]

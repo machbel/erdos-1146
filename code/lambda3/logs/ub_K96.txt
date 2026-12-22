@@ -1,0 +1,6 @@
+K=96 P=160 |T|=2986 bmax=60 B=32768 mixed=True
+  warm start from struct_K96.json (K=96): 757 points, 1018 columns
+  warm start from ub_K96_first.json (K=96): 1643 points, 1203 columns
+      lp round 1: rows 3368 cols 1203 t=0.714394 U=0.733833 badc=21 badr=0 [4s]
+      lp round 2: rows 3368 cols 1224 t=0.714414 U=0.719971 badc=1 badr=0 [7s]
+      lp round 3: rows 3368 cols 1225 t=0.714414 U=0.714414 badc=0 badr=0 [10s]

@@ -1,0 +1,7 @@
+K=64 P=128 |T|=1345 bmax=40 B=32768 mixed=True
+  warm start from struct_K64.json (K=64): 441 points, 607 columns
+  warm start from ub_K64_v3.json (K=64): 1752 points, 691 columns
+      lp round 1: rows 2688 cols 1345 t=0.752574 U=0.752574 badc=0 badr=0 [5s]
+  it=1 rows=2688/1415 cols=527 LP=0.752574 U=0.752574 supp(mu)=416 supp(nu)=480 minF=0.75223 ratio=0.9995 viol=0 beams/LP=0.9999 sunit/LP=0.9995 inc2=42 inc3=28 [lp 4s(1) 2adic 6s 3adic 4s mix 5s low 3s su 9s pol 1s; total 32s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=64: LP=0.752574 U_float=0.752574 ratio=0.9995 rows=2688 time=32s -> ub_K64.json

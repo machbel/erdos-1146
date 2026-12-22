@@ -1,0 +1,16 @@
+K=56 P=128 |T|=1036 bmax=35 B=32768 mixed=True
+  warm start from struct_K56.json (K=56): 384 points, 520 columns
+  warm start from ub_K56_v2.json (K=56): 1788 points, 588 columns
+      lp round 1: rows 2234 cols 1036 t=0.774661 U=0.774661 badc=0 badr=0 [2s]
+  it=1 rows=2234/984 cols=419 LP=0.774661 U=0.774661 supp(mu)=336 supp(nu)=356 minF=0.73764 ratio=0.9522 viol=131 beams/LP=0.9738 sunit/LP=0.9738 inc2=34 inc3=23 [lp 2s(1) 2adic 4s 3adic 3s mix 3s low 2s su 7s pol 1s; total 22s]
+      lp round 1: rows 1115 cols 419 t=0.774010 U=0.781312 badc=1 badr=0 [22s]
+      lp round 2: rows 1115 cols 420 t=0.774012 U=0.774012 badc=0 badr=0 [23s]
+  it=2 rows=2365/1103 cols=429 LP=0.774012 U=0.774012 supp(mu)=343 supp(nu)=373 minF=0.76281 ratio=0.9855 viol=58 beams/LP=0.9892 sunit/LP=0.9892 inc2=34 inc3=23 [lp 1s(2) 2adic 4s 3adic 4s mix 4s low 2s su 7s pol 1s; total 44s]
+      lp round 1: rows 1161 cols 429 t=0.773931 U=0.773931 badc=0 badr=0 [44s]
+  it=3 rows=2423/1160 cols=438 LP=0.773931 U=0.773931 supp(mu)=344 supp(nu)=356 minF=0.76821 ratio=0.9926 viol=9 beams/LP=0.9966 sunit/LP=0.9966 inc2=34 inc3=23 [lp 0s(1) 2adic 4s 3adic 4s mix 4s low 2s su 7s pol 1s; total 66s]
+      lp round 1: rows 1169 cols 438 t=0.773923 U=0.773923 badc=0 badr=0 [66s]
+  it=4 rows=2432/1170 cols=433 LP=0.773923 U=0.773923 supp(mu)=345 supp(nu)=356 minF=0.77347 ratio=0.9994 viol=1 beams/LP=0.9998 sunit/LP=0.9994 inc2=34 inc3=23 [lp 0s(1) 2adic 4s 3adic 3s mix 3s low 1s su 6s pol 1s; total 84s]
+      lp round 1: rows 1171 cols 433 t=0.773923 U=0.773923 badc=0 badr=0 [85s]
+  it=5 rows=2433/1170 cols=435 LP=0.773923 U=0.773923 supp(mu)=346 supp(nu)=363 minF=0.77324 ratio=0.9991 viol=1 beams/LP=0.9998 sunit/LP=0.9991 inc2=34 inc3=23 [lp 0s(1) 2adic 4s 3adic 3s mix 3s low 1s su 6s pol 1s; total 103s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=56: LP=0.773923 U_float=0.773923 ratio=0.9991 rows=2433 time=103s -> ub_K56.json

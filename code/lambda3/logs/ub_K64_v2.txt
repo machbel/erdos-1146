@@ -1,0 +1,9 @@
+K=64 P=128 |T|=1345 bmax=40 B=32768 mixed=True
+  warm start from ub_K64.json (K=64): 2935 points
+  it=1 rows=2935/1266 cols=520 LP=0.752610 U=0.752610 supp(mu)=407 supp(nu)=407 minF=0.72690 ratio=0.9658 viol=5 beams/LP=0.9997 sunit/LP=0.9706 inc2=42 inc3=28 [lp 29s(1) 2adic 3s 3adic 2s mix 3s low 1s su 3s pol 1s; total 44s]
+  it=2 rows=2940/1273 cols=528 LP=0.752589 U=0.752589 supp(mu)=406 supp(nu)=406 minF=0.74854 ratio=0.9946 viol=5 beams/LP=0.9997 sunit/LP=0.9986 inc2=42 inc3=28 [lp 2s(1) 2adic 3s 3adic 3s mix 3s low 1s su 2s pol 1s; total 59s]
+  it=3 rows=2945/1273 cols=526 LP=0.752587 U=0.752587 supp(mu)=409 supp(nu)=409 minF=0.75067 ratio=0.9975 viol=3 beams/LP=0.9997 sunit/LP=0.9996 inc2=42 inc3=28 [lp 3s(1) 2adic 4s 3adic 3s mix 3s low 1s su 2s pol 1s; total 74s]
+  it=4 rows=2948/1280 cols=522 LP=0.752587 U=0.752587 supp(mu)=411 supp(nu)=411 minF=0.75197 ratio=0.9992 viol=2 beams/LP=0.9997 sunit/LP=0.9992 inc2=42 inc3=28 [lp 3s(1) 2adic 4s 3adic 3s mix 4s low 1s su 2s pol 1s; total 90s]
+  it=5 rows=2950/1279 cols=522 LP=0.752587 U=0.752587 supp(mu)=412 supp(nu)=412 minF=0.75225 ratio=0.9996 viol=0 beams/LP=0.9997 sunit/LP=0.9996 inc2=42 inc3=28 [lp 2s(1) 2adic 4s 3adic 3s mix 3s low 1s su 2s pol 1s; total 105s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=64: LP=0.752587 U_float=0.752587 ratio=0.9996 rows=2950 time=105s -> ub_K64_v2.json

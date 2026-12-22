@@ -1,0 +1,7 @@
+K=32 P=96 |T|=350 bmax=20 B=32768 mixed=True
+  warm start from ub_K32_pass1.json (K=32): 1518 points, 248 columns
+  warm start from lb_K32_c0.995_j1.json (K=32): 0 points, 248 columns
+      lp round 1: rows 1518 cols 350 t=0.861006 U=0.861006 badc=0 badr=0 [1s]
+  it=1 rows=1518/516 cols=202 LP=0.861006 U=0.861006 supp(mu)=172 supp(nu)=173 minF=0.86078 ratio=0.9997 viol=0 beams/LP=0.9999 sunit/LP=0.9998 inc2=10 inc3=8 [lp 0s(1) 2adic 0s 3adic 1s mix 0s low 2s su 2s pol 2s; total 8s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=32: LP=0.861006 U_float=0.861006 ratio=0.9997 rows=1518 time=8s -> ub_K32.json

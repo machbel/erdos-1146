@@ -1,0 +1,11 @@
+K=160 P=224 |T|=8207 bmax=100 B=32768 mixed=True
+  warm start from ub_K96.json (K=96): 3982 points, 2746 columns
+      lp round 1: rows 3706 cols 2746 t=0.846906 U=0.983595 badc=15 badr=53 [225s]
+      lp round 2: rows 3759 cols 2761 t=0.839171 U=0.888889 badc=6 badr=10 [460s]
+      lp round 3: rows 3769 cols 2767 t=0.839161 U=0.839537 badc=1 badr=1 [696s]
+      lp round 4: rows 3770 cols 2768 t=0.839157 U=0.839157 badc=0 badr=0 [971s]
+  it=1 rows=5722/359 cols=249 LP=0.839157 U=0.839157 supp(mu)=202 supp(nu)=202 minF=0.00159 ratio=0.0019 viol=2896 beams/LP=0.0019 sunit/LP=0.5853 inc2=138 inc3=89 [lp 970s(4) 2adic 30s 3adic 21s mix 24s low 3s su 23s pol 1s; total 1073s]
+      lp round 1: rows 1859 cols 249 t=0.464248 U=2.109324 badc=6991 badr=389 [1075s]
+      lp round 2: rows 2248 cols 1049 t=0.703139 U=1.048308 badc=2000 badr=380 [1099s]
+      lp round 3: rows 2628 cols 1849 t=0.723212 U=0.880364 badc=480 badr=309 [1186s]
+      lp round 4: rows 2937 cols 2329 t=0.729415 U=0.787225 badc=118 badr=107 [1376s]

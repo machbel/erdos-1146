@@ -25,6 +25,7 @@ This note proves the following. What is proved here, what rests on a cited theor
 15. **Theorem C (Section 8⁗⁗, `notes/gamma_converse.md`).** The Gaussian quantity Γ does not characterise essential components in 𝒞 either. In 𝒞: λ bounded below ⇒ essential ⇒ Γ bounded below ⇒ λ·log|T| bounded below, and no arrow reverses.
 16. **Certified numerics up to K = 64 (Section 8⁗⁗′, `notes/lambda_numerics2.md`).** Two-sided certified intervals within 2% reach K = 44, with certified lower bounds up to K = 64 (λ(2^64,1) ∈ [0.6314, 0.7538]) and better upper bounds up to K = 96. The model 0.68 + 5.7/K is refuted; the data fit a positive limit and limit 0 equally well, so they do not decide whether liminf λ > 0.
 17. **Theorems J2 and J3 (Section 8⁗⁗″, `notes/arithmetic_routes.md`).** Unconditionally, limsup λ(M,ω) ≤ 2/3 for every ω, by an explicit dual measure built from two-frequency Bohr products. A three-corner inequality from Evertse's S-unit theorem is the first place where the ×2/×3 arithmetic enters non-trivially. Both the iterated Theorem 3 route and a Furstenberg-type route are blocked at a single missing uniform transversality statement (Q).
+18. **The shape of the decay (Section 8⁗⁗‴, `notes/lambda_numerics3.md`).** Certified two-sided values within 1% reach K = 48, and converged upper bounds reach K = 192 (λ(2^160,1) ≤ 0.6867). The upper bounds fit 0.64 + 7.1/K, which is consistent with a positive limit just below the 2/3 of Theorem J2. This is evidence, not proof: λ ≈ U is certified only up to K = 48.
 
 **What is proved here and what is cited.** A table of every numbered result, with its status and how it was checked, is in [`PROVENANCE.md`](PROVENANCE.md). In short:
 - **Proved here from the definitions, with textbook tools only:** Lemma 1, Theorem 1, Corollary 2, Lemma 5, Propositions 6–8, Lemma 9; Theorem 12 and Corollaries 13–14; Theorems 2–3 and Corollaries 4–5 of `notes/near_converse.md`; Theorem B; Theorem C; Theorem J2. Of these, Lemma 1, Proposition 7 and the core of Proposition 8 are also formalised in Lean.
@@ -618,6 +619,28 @@ Full text in [`notes/arithmetic_routes.md`](notes/arithmetic_routes.md); scripts
 - **Theorem J3 (three-corner inequality, from Evertse 1984, Corollary 1; ineffective).** If |θ| ≤ ρ/H_0, |θ − a/2^i| ≤ ρ/H_a and |θ − b/3^j| ≤ ρ/H_b with a odd and 3 ∤ b, then [(1/H_0+1/H_a)(1/H_0+1/H_b)]^κ(1/H_a+1/H_b) ≥ c(κ,ρ)·N^{−2κ}, where N = 2^i3^j and κ > 1/2. For equal reaches this gives H ≤ C_ε N^{1/2+ε}, against the trivial N^{3/4}.
 - **Where the routes stop.** All three routes need the same missing input (Q): there are ε > 0 and μ_M such that F_{μ_M}(θ) ≥ ε for every θ with ‖θ‖ ≥ C/M. This is a uniform, finite-scale ×2×3 transversality statement. It is not known even with ε = 1/log log M. S-unit methods handle only a bounded number of "triangles", while the hard regime needs about log M of them.
 - **Verification.** The author of the README re-read the proofs line by line and checked Evertse's statement in the published paper. No independent referee has read Theorems J2 and J3. Not formalized; not checked by a human mathematician.
+
+## 8⁗⁗‴. The shape of the decay of λ(2^K, 1) (d)
+
+Full text in [`notes/lambda_numerics3.md`](notes/lambda_numerics3.md); programs, certificates and logs in `code/lambda3/`.
+
+| K | 36 | 40 | 44 | 48 | 64 | 80 | 96 | 112 | 128 | 160 | 192 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| λ(2^K,1) ≥ | 0.8327 | 0.8200 | 0.8008 | 0.7852 | 0.6314 | | | | | | |
+| λ(2^K,1) ≤ | 0.8370 | 0.8242 | 0.8049 | 0.7932 | 0.7526 | 0.7305 | 0.7140 | 0.7037 | 0.6959 | 0.6867 | 0.6791 |
+
+- **Lower bounds.** These are new complete branch-and-bound certificates at 0.99–0.995 of the LP value. The K = 64 lower bound is the old one from Section 8⁗⁗′.
+- **Upper bounds.** They come from a cutting-plane LP with arithmetic separation oracles, converged to an oracle ratio ≥ 0.999 for K ≤ 160. K = 192 is not converged.
+- **Shape.** On 64 ≤ K ≤ 160 the upper bounds fit 0.641 + 7.14/K with rms 0.0009. The local exponent d ln U/d ln K shrinks from −0.19 to −0.06, so a power law K^(−γ) or (ln K)^(−β) fits 3–5 times worse.
+  - This is consistent with Theorem J2 (limsup ≤ 2/3).
+  - It suggests (c) a limit near 0.64 > 0, which by Theorem 1′ would make H essential.
+- **What is not known.**
+  - λ ≈ U is certified only up to K = 48. Complete searches at larger K have repeatedly exposed point classes that the oracles missed, so further misses cannot be excluded.
+  - A fit over a factor 8 in K cannot exclude a very slow decay.
+- **Verification.**
+  - Upper bounds: interval arithmetic and two separate scripts, one of them by the author of the README.
+  - Lower bounds: re-certified by a separate complete run.
+  - Not formalized; no human has checked the programs.
 
 ## 9. Formal verification in Lean 4
 

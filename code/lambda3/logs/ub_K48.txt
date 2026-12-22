@@ -1,0 +1,17 @@
+K=48 P=128 |T|=767 bmax=30 B=32768 mixed=True
+  warm start from struct_K48.json (K=48): 367 points, 393 columns
+  warm start from ub_K48_v2.json (K=48): 1377 points, 436 columns
+      lp round 1: rows 1744 cols 767 t=0.794112 U=0.794112 badc=0 badr=0 [1s]
+  it=1 rows=1744/842 cols=320 LP=0.794112 U=0.794112 supp(mu)=274 supp(nu)=296 minF=0.75627 ratio=0.9523 viol=113 beams/LP=0.9844 sunit/LP=0.9692 inc2=26 inc3=18 [lp 1s(1) 2adic 2s 3adic 2s mix 2s low 2s su 4s pol 1s; total 14s]
+      lp round 1: rows 955 cols 320 t=0.793311 U=0.809608 badc=7 badr=4 [14s]
+      lp round 2: rows 959 cols 327 t=0.793306 U=0.793306 badc=0 badr=0 [15s]
+  it=2 rows=1857/916 cols=339 LP=0.793306 U=0.793306 supp(mu)=278 supp(nu)=293 minF=0.77574 ratio=0.9779 viol=57 beams/LP=0.9798 sunit/LP=0.9798 inc2=26 inc3=18 [lp 0s(2) 2adic 2s 3adic 2s mix 2s low 1s su 4s pol 1s; total 26s]
+      lp round 1: rows 973 cols 339 t=0.793215 U=0.801259 badc=1 badr=0 [27s]
+      lp round 2: rows 973 cols 340 t=0.793216 U=0.793216 badc=0 badr=0 [27s]
+  it=3 rows=1914/971 cols=342 LP=0.793216 U=0.793216 supp(mu)=284 supp(nu)=294 minF=0.78604 ratio=0.9910 viol=11 beams/LP=0.9998 sunit/LP=0.9944 inc2=26 inc3=18 [lp 0s(2) 2adic 2s 3adic 2s mix 2s low 1s su 4s pol 1s; total 39s]
+      lp round 1: rows 982 cols 342 t=0.793205 U=0.793205 badc=0 badr=0 [39s]
+  it=4 rows=1925/984 cols=344 LP=0.793205 U=0.793205 supp(mu)=282 supp(nu)=304 minF=0.79246 ratio=0.9991 viol=4 beams/LP=0.9991 sunit/LP=0.9991 inc2=26 inc3=18 [lp 0s(1) 2adic 2s 3adic 2s mix 2s low 1s su 4s pol 1s; total 51s]
+      lp round 1: rows 988 cols 344 t=0.793201 U=0.793201 badc=0 badr=0 [51s]
+  it=5 rows=1929/986 cols=340 LP=0.793201 U=0.793201 supp(mu)=283 supp(nu)=301 minF=0.79277 ratio=0.9995 viol=1 beams/LP=0.9997 sunit/LP=0.9995 inc2=26 inc3=18 [lp 0s(1) 2adic 3s 3adic 2s mix 2s low 1s su 4s pol 1s; total 65s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=48: LP=0.793201 U_float=0.793201 ratio=0.9995 rows=1929 time=65s -> ub_K48.json

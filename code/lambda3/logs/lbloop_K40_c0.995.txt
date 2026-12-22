@@ -1,0 +1,1 @@
+RESULT K=40: F_mu >= 0.820065 certified on [2^-40, 2^-1]: ALL of Theta: lambda >= L; nodes=1.038e+09 time=159s -> lb_K40_c0.995_j1_r1.json

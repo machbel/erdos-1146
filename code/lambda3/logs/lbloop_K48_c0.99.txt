@@ -1,0 +1,2 @@
+RESULT K=48: F_mu >= 0.785257 certified on [2^-48, 2^-22]: partial range; nodes=8.393e+07 time=13s -> lb_K48_c0.99_j1_r1.json
+RESULT K=48: F_mu >= 0.785247 certified on [2^-48, 2^-1]: ALL of Theta: lambda >= L; nodes=1.728e+10 time=1459s -> lb_K48_c0.99_j1_r2.json

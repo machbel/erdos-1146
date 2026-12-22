@@ -1,0 +1,8 @@
+K=80 P=160 |T|=2085 bmax=50 B=32768 mixed=True
+  warm start from ub_K80_pass1.json (K=80): 3190 points, 875 columns
+      lp round 1: rows 3190 cols 875 t=0.730446 U=0.730446 badc=0 badr=0 [2s]
+  it=1 rows=3190/2071 cols=752 LP=0.730446 U=0.730446 supp(mu)=575 supp(nu)=593 minF=0.72694 ratio=0.9952 viol=5 beams/LP=1.0000 sunit/LP=0.9995 inc2=58 inc3=38 [lp 2s(1) 2adic 12s 3adic 8s mix 10s low 3s su 19s pol 7s; total 61s]
+      lp round 1: rows 2076 cols 752 t=0.730444 U=0.730444 badc=0 badr=0 [62s]
+  it=2 rows=3195/2077 cols=753 LP=0.730444 U=0.730444 supp(mu)=572 supp(nu)=614 minF=0.73009 ratio=0.9995 viol=0 beams/LP=1.0000 sunit/LP=0.9995 inc2=58 inc3=38 [lp 1s(1) 2adic 12s 3adic 8s mix 10s low 2s su 18s pol 7s; total 120s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=80: LP=0.730444 U_float=0.730444 ratio=0.9995 rows=3195 time=120s -> ub_K80.json

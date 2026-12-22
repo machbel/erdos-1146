@@ -1,0 +1,3 @@
+RESULT K=40: F_mu >= 0.822537 certified on [2^-40, 2^-19]: partial range; nodes=4.310e+06 time=2s -> lb_K40_c0.998_j1_r1.json
+RESULT K=40: F_mu >= 0.822535 certified on [2^-40, 2^-19]: partial range; nodes=4.313e+06 time=2s -> lb_K40_c0.998_j1_r2.json
+RESULT K=40: F_mu >= 0.822535 certified on [2^-40, 2^-19]: partial range; nodes=4.313e+06 time=2s -> lb_K40_c0.998_j1_r3.json

@@ -1,0 +1,11 @@
+K=40 P=128 |T|=538 bmax=25 B=32768 mixed=False
+  it=1 rows=733 cols=98 LP=0.934141 U=0.934141 supp(mu)=86 supp(nu)=86 minF=0.08586 ratio=0.0919 viol=348 rawmin/LP=0.1013 inc2=20 inc3=13 [lp 1s(1) 2adic 1s 3adic 1s mix 0s low 1s pol 0s; total 4s]
+  it=2 rows=1081 cols=230 LP=0.839974 U=0.839974 supp(mu)=189 supp(nu)=189 minF=0.58946 ratio=0.7018 viol=270 rawmin/LP=0.1630 inc2=20 inc3=13 [lp 4s(3) 2adic 1s 3adic 1s mix 0s low 0s pol 0s; total 9s]
+  it=3 rows=1351 cols=251 LP=0.827757 U=0.827757 supp(mu)=204 supp(nu)=204 minF=0.71954 ratio=0.8693 viol=136 rawmin/LP=0.1623 inc2=20 inc3=13 [lp 4s(4) 2adic 1s 3adic 1s mix 0s low 0s pol 0s; total 15s]
+  it=4 rows=1487 cols=260 LP=0.824571 U=0.824571 supp(mu)=219 supp(nu)=219 minF=0.79339 ratio=0.9622 viol=34 rawmin/LP=0.1699 inc2=20 inc3=13 [lp 3s(4) 2adic 1s 3adic 1s mix 0s low 0s pol 0s; total 21s]
+  it=5 rows=1521 cols=264 LP=0.824366 U=0.824366 supp(mu)=225 supp(nu)=225 minF=0.80544 ratio=0.9770 viol=13 rawmin/LP=0.1671 inc2=20 inc3=13 [lp 2s(2) 2adic 1s 3adic 1s mix 0s low 0s pol 0s; total 25s]
+  it=6 rows=1534 cols=266 LP=0.824325 U=0.824325 supp(mu)=223 supp(nu)=223 minF=0.82101 ratio=0.9960 viol=5 rawmin/LP=0.1668 inc2=20 inc3=13 [lp 1s(1) 2adic 1s 3adic 1s mix 0s low 0s pol 0s; total 28s]
+  it=7 rows=1539 cols=265 LP=0.824311 U=0.824311 supp(mu)=223 supp(nu)=223 minF=0.82137 ratio=0.9964 viol=2 rawmin/LP=0.1657 inc2=20 inc3=13 [lp 1s(1) 2adic 1s 3adic 1s mix 0s low 0s pol 0s; total 31s]
+  it=8 rows=1541 cols=268 LP=0.824310 U=0.824310 supp(mu)=223 supp(nu)=223 minF=0.82359 ratio=0.9991 viol=0 rawmin/LP=0.1665 inc2=20 inc3=13 [lp 1s(1) 2adic 1s 3adic 1s mix 0s low 0s pol 0s; total 34s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=40: LP=0.824310 U_float=0.824310 ratio=0.9991 rows=1541 time=34s -> ub_K40_test.json

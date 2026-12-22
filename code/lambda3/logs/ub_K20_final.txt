@@ -1,0 +1,6 @@
+K=20 P=96 |T|=143 bmax=12 B=32768 mixed=True
+  warm start from ub_K20_pass1.json (K=20): 740 points, 109 columns
+      lp round 1: rows 740 cols 143 t=0.966441 U=0.966441 badc=0 badr=0 [0s]
+  it=1 rows=740/242 cols=84 LP=0.966441 U=0.966441 supp(mu)=75 supp(nu)=79 minF=0.96618 ratio=0.9997 viol=0 beams/LP=0.9997 sunit/LP=0.9997 inc2=0 inc3=0 [lp 0s(1) 2adic 0s 3adic 0s mix 0s low 1s su 1s pol 1s; total 4s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=20: LP=0.966441 U_float=0.966441 ratio=0.9997 rows=740 time=4s -> ub_K20.json

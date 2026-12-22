@@ -1,0 +1,11 @@
+K=44 P=128 |T|=647 bmax=27 B=32768 mixed=True
+  warm start from ub_K44_pass1.json (K=44): 1705 points, 393 columns
+  warm start from lb_K44_c0.985_j1.json (K=44): 0 points, 393 columns
+      lp round 1: rows 1705 cols 647 t=0.804908 U=0.804908 badc=0 badr=0 [1s]
+  it=1 rows=1705/697 cols=311 LP=0.804908 U=0.804908 supp(mu)=254 supp(nu)=262 minF=0.80113 ratio=0.9953 viol=3 beams/LP=0.9997 sunit/LP=0.9996 inc2=22 inc3=16 [lp 1s(1) 2adic 2s 3adic 2s mix 2s low 2s su 4s pol 3s; total 15s]
+      lp round 1: rows 700 cols 311 t=0.804898 U=0.804898 badc=0 badr=0 [15s]
+  it=2 rows=1708/697 cols=318 LP=0.804898 U=0.804898 supp(mu)=254 supp(nu)=255 minF=0.80393 ratio=0.9988 viol=1 beams/LP=0.9997 sunit/LP=0.9997 inc2=22 inc3=16 [lp 0s(1) 2adic 2s 3adic 2s mix 2s low 1s su 3s pol 3s; total 28s]
+      lp round 1: rows 698 cols 318 t=0.804898 U=0.804898 badc=0 badr=0 [28s]
+  it=3 rows=1709/700 cols=318 LP=0.804898 U=0.804898 supp(mu)=256 supp(nu)=256 minF=0.80458 ratio=0.9996 viol=0 beams/LP=0.9997 sunit/LP=0.9996 inc2=22 inc3=16 [lp 0s(1) 2adic 2s 3adic 2s mix 2s low 1s su 3s pol 3s; total 40s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=44: LP=0.804898 U_float=0.804898 ratio=0.9996 rows=1709 time=40s -> ub_K44.json

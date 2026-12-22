@@ -1,0 +1,5 @@
+{"file": "lb_K32_c0.995_j1.json", "K": 32, "D": null, "L": 0.8567014162728128, "profile": null, "rerun_core2": true, "rerun_nodes": 42516742}
+{"file": "lb_K36_c0.995_j1.json", "K": 36, "D": null, "L": 0.8327505903427546, "profile": null, "rerun_core2": true, "rerun_nodes": 165467690}
+{"file": "lb_K40_c0.995_j1_r1.json", "K": 40, "D": null, "L": 0.8200648859829686, "profile": null, "rerun_core2": true, "rerun_nodes": 1038519222}
+{"file": "lb_K44_c0.995_j1_r1.json", "K": 44, "D": null, "L": 0.800873802499986, "profile": null, "rerun_core2": true, "rerun_nodes": 4574510706}
+{"file": "lb_K48_c0.99_j1_r2.json", "K": 48, "D": null, "L": 0.7852468820532391, "profile": null, "rerun_core2": true, "rerun_nodes": 17279742746}

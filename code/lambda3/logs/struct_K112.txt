@@ -1,0 +1,13 @@
+struct K=112: |T|=4049, family of 415645 atoms (c in (0, 2, 4, 6)) [1s]
+  it=1 rows=1500 cols=596 LP=0.929648 U=0.929648 supp(nu)=395 violators=4000 min/LP=0.17251 [lp rounds 6; 26s]
+  it=2 rows=1943 cols=502 LP=0.782162 U=0.782162 supp(nu)=429 violators=4000 min/LP=0.64807 [lp rounds 5; 42s]
+  it=3 rows=2333 cols=599 LP=0.728388 U=0.728388 supp(nu)=478 violators=4000 min/LP=0.75737 [lp rounds 6; 60s]
+  it=4 rows=2451 cols=800 LP=0.714799 U=0.714799 supp(nu)=580 violators=2202 min/LP=0.83051 [lp rounds 5; 76s]
+  it=5 rows=2714 cols=957 LP=0.710563 U=0.710563 supp(nu)=717 violators=645 min/LP=0.92628 [lp rounds 4; 86s]
+  it=6 rows=2211 cols=1082 LP=0.709522 U=0.709522 supp(nu)=818 violators=268 min/LP=0.96306 [lp rounds 4; 93s]
+  it=7 rows=2055 cols=1108 LP=0.709339 U=0.709339 supp(nu)=846 violators=60 min/LP=0.98039 [lp rounds 2; 99s]
+  it=8 rows=2003 cols=1114 LP=0.709323 U=0.709323 supp(nu)=838 violators=9 min/LP=0.99331 [lp rounds 1; 102s]
+  it=9 rows=1995 cols=1114 LP=0.709322 U=0.709322 supp(nu)=846 violators=2 min/LP=0.99744 [lp rounds 1; 105s]
+  it=10 rows=1992 cols=1118 LP=0.709322 U=0.709322 supp(nu)=978 violators=1 min/LP=0.99959 [lp rounds 1; 108s]
+  it=11 rows=1993 cols=1112 LP=0.709322 U=0.709322 supp(nu)=926 violators=0 min/LP=0.99990 [lp rounds 1; 111s]
+RESULT struct K=112: U*=0.709322 LP=0.709322 exact optimum over the family=True atoms=926 time=111s

@@ -1,0 +1,18 @@
+K=80 P=160 |T|=2085 bmax=50 B=32768 mixed=True
+  warm start from struct_K80.json (K=80): 680 points, 868 columns
+  warm start from ub_K80.json (K=80): 1676 points, 988 columns
+      lp round 1: rows 3113 cols 988 t=0.730740 U=0.736777 badc=4 badr=0 [3s]
+      lp round 2: rows 3113 cols 992 t=0.730742 U=0.730742 badc=0 badr=0 [5s]
+  it=1 rows=3113/2061 cols=742 LP=0.730742 U=0.730742 supp(mu)=561 supp(nu)=587 minF=0.68408 ratio=0.9361 viol=29 beams/LP=0.9997 sunit/LP=0.9531 inc2=58 inc3=38 [lp 5s(2) 2adic 13s 3adic 11s mix 11s low 4s su 21s pol 2s; total 66s]
+      lp round 1: rows 2090 cols 742 t=0.730476 U=0.739961 badc=2 badr=0 [68s]
+      lp round 2: rows 2090 cols 744 t=0.730479 U=0.730479 badc=0 badr=2 [69s]
+      lp round 3: rows 2092 cols 744 t=0.730479 U=0.730479 badc=0 badr=0 [70s]
+  it=2 rows=3142/2011 cols=750 LP=0.730479 U=0.730479 supp(mu)=570 supp(nu)=604 minF=0.71650 ratio=0.9809 viol=40 beams/LP=0.9812 sunit/LP=0.9812 inc2=58 inc3=38 [lp 3s(3) 2adic 13s 3adic 11s mix 11s low 2s su 20s pol 2s; total 129s]
+      lp round 1: rows 2051 cols 750 t=0.730448 U=0.730448 badc=0 badr=0 [130s]
+  it=3 rows=3182/2067 cols=748 LP=0.730448 U=0.730448 supp(mu)=578 supp(nu)=660 minF=0.72598 ratio=0.9939 viol=6 beams/LP=1.0000 sunit/LP=0.9939 inc2=58 inc3=38 [lp 1s(1) 2adic 13s 3adic 11s mix 11s low 2s su 20s pol 2s; total 190s]
+      lp round 1: rows 2073 cols 748 t=0.730447 U=0.730447 badc=0 badr=0 [191s]
+  it=4 rows=3188/2070 cols=755 LP=0.730447 U=0.730447 supp(mu)=572 supp(nu)=597 minF=0.72979 ratio=0.9991 viol=2 beams/LP=1.0000 sunit/LP=0.9995 inc2=58 inc3=38 [lp 1s(1) 2adic 14s 3adic 9s mix 10s low 2s su 21s pol 2s; total 249s]
+      lp round 1: rows 2072 cols 755 t=0.730446 U=0.730446 badc=0 badr=0 [250s]
+  it=5 rows=3190/2073 cols=752 LP=0.730446 U=0.730446 supp(mu)=575 supp(nu)=726 minF=0.73000 ratio=0.9994 viol=1 beams/LP=1.0000 sunit/LP=0.9995 inc2=58 inc3=38 [lp 1s(1) 2adic 13s 3adic 10s mix 10s low 2s su 17s pol 2s; total 305s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=80: LP=0.730446 U_float=0.730446 ratio=0.9994 rows=3190 time=305s -> ub_K80.json

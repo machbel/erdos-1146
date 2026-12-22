@@ -1,0 +1,10 @@
+K=56 P=128 |T|=1036 bmax=35 B=32768 mixed=True
+  warm start from ub_K56_pass1.json (K=56): 2433 points, 526 columns
+      lp round 1: rows 2433 cols 1036 t=0.773923 U=0.773923 badc=0 badr=0 [2s]
+  it=1 rows=2433/1170 cols=435 LP=0.773923 U=0.773923 supp(mu)=346 supp(nu)=359 minF=0.76828 ratio=0.9927 viol=3 beams/LP=0.9998 sunit/LP=0.9991 inc2=34 inc3=23 [lp 2s(1) 2adic 4s 3adic 3s mix 4s low 2s su 7s pol 4s; total 26s]
+      lp round 1: rows 1173 cols 435 t=0.773920 U=0.773920 badc=0 badr=0 [27s]
+  it=2 rows=2436/1175 cols=433 LP=0.773920 U=0.773920 supp(mu)=347 supp(nu)=363 minF=0.77201 ratio=0.9975 viol=3 beams/LP=0.9993 sunit/LP=0.9993 inc2=34 inc3=23 [lp 0s(1) 2adic 4s 3adic 3s mix 4s low 2s su 7s pol 4s; total 49s]
+      lp round 1: rows 1178 cols 433 t=0.773920 U=0.773920 badc=0 badr=0 [50s]
+  it=3 rows=2439/1174 cols=432 LP=0.773920 U=0.773920 supp(mu)=351 supp(nu)=391 minF=0.77364 ratio=0.9996 viol=0 beams/LP=0.9997 sunit/LP=0.9997 inc2=34 inc3=23 [lp 0s(1) 2adic 4s 3adic 3s mix 4s low 1s su 7s pol 4s; total 72s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=56: LP=0.773920 U_float=0.773920 ratio=0.9996 rows=2439 time=72s -> ub_K56.json

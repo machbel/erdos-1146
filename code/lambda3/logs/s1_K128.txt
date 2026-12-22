@@ -1,0 +1,8 @@
+struct K=128: |T|=5273, family of 5272 atoms (c in (0, 2, 4, 6)) [0s]
+  it=1 rows=1500 cols=75 LP=1.100932 U=1.100932 supp(nu)=68 violators=179 min/LP=0.25141 [lp rounds 4; 17s]
+  it=2 rows=259 cols=96 LP=0.942109 U=0.942109 supp(nu)=81 violators=91 min/LP=0.70012 [lp rounds 6; 17s]
+  it=3 rows=195 cols=107 LP=0.925070 U=0.925070 supp(nu)=98 violators=27 min/LP=0.87835 [lp rounds 5; 17s]
+  it=4 rows=153 cols=110 LP=0.924509 U=0.924509 supp(nu)=107 violators=3 min/LP=0.92483 [lp rounds 2; 17s]
+  it=5 rows=122 cols=110 LP=0.924400 U=0.924400 supp(nu)=95 violators=2 min/LP=0.95864 [lp rounds 1; 17s]
+  it=6 rows=120 cols=110 LP=0.924394 U=0.924394 supp(nu)=96 violators=0 min/LP=0.99990 [lp rounds 1; 17s]
+RESULT struct K=128: U*=0.924394 LP=0.924394 exact optimum over the family=True atoms=96 time=17s

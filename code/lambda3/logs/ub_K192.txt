@@ -1,0 +1,26 @@
+K=192 P=256 |T|=11786 bmax=121 B=32768 mixed=True
+  warm start from struct_K192.json (K=192): 1707 points, 2524 columns
+      lp round 1: rows 4083 cols 2524 t=0.685917 U=0.685917 badc=0 badr=0 [18s]
+  it=1 rows=4083/2259 cols=2687 LP=0.685917 U=0.685917 supp(mu)=1546 supp(nu)=1655 minF=0.58191 ratio=0.8484 viol=1816 beams/LP=0.8487 sunit/LP=0.8985 inc2=170 inc3=109 [lp 17s(1) 2adic 109s 3adic 65s mix 106s low 6s su 214s pol 26s; total 545s]
+      lp round 1: rows 3759 cols 2687 t=0.681279 U=0.722801 badc=129 badr=24 [564s]
+      lp round 2: rows 3783 cols 2816 t=0.681490 U=0.690355 badc=11 badr=4 [587s]
+      lp round 3: rows 3787 cols 2827 t=0.681494 U=0.682477 badc=4 badr=2 [608s]
+      lp round 4: rows 3789 cols 2831 t=0.681494 U=0.681494 badc=0 badr=0 [630s]
+  it=2 rows=5583/3050 cols=2403 LP=0.681494 U=0.681494 supp(mu)=1378 supp(nu)=1451 minF=0.60238 ratio=0.8839 viol=289 beams/LP=0.8840 sunit/LP=0.9236 inc2=170 inc3=109 [lp 86s(4) 2adic 109s 3adic 71s mix 94s low 5s su 209s pol 27s; total 1145s]
+      lp round 1: rows 3339 cols 2403 t=0.679948 U=0.715029 badc=54 badr=33 [1159s]
+      lp round 2: rows 3372 cols 2457 t=0.679982 U=0.686615 badc=8 badr=8 [1174s]
+      lp round 3: rows 3380 cols 2465 t=0.679979 U=0.683795 badc=7 badr=1 [1189s]
+      lp round 4: rows 3381 cols 2472 t=0.679979 U=0.679979 badc=0 badr=1 [1204s]
+      lp round 5: rows 3382 cols 2472 t=0.679979 U=0.679979 badc=0 badr=0 [1218s]
+  it=3 rows=5872/3307 cols=2555 LP=0.679979 U=0.679979 supp(mu)=1460 supp(nu)=1547 minF=0.63598 ratio=0.9353 viol=124 beams/LP=0.9356 sunit/LP=0.9384 inc2=170 inc3=109 [lp 73s(5) 2adic 107s 3adic 60s mix 95s low 6s su 211s pol 25s; total 1721s]
+      lp round 1: rows 3431 cols 2555 t=0.679490 U=0.682805 badc=7 badr=0 [1737s]
+      lp round 2: rows 3431 cols 2562 t=0.679490 U=0.679490 badc=0 badr=1 [1752s]
+      lp round 3: rows 3432 cols 2562 t=0.679490 U=0.679501 badc=1 badr=0 [1767s]
+      lp round 4: rows 3432 cols 2563 t=0.679490 U=0.679490 badc=0 badr=0 [1783s]
+  it=4 rows=5996/3356 cols=2613 LP=0.679490 U=0.679490 supp(mu)=1475 supp(nu)=1584 minF=0.62194 ratio=0.9153 viol=224 beams/LP=0.9188 sunit/LP=0.9631 inc2=170 inc3=109 [lp 62s(4) 2adic 103s 3adic 57s mix 96s low 6s su 229s pol 26s; total 2300s]
+      lp round 1: rows 3580 cols 2613 t=0.679076 U=0.682701 badc=2 badr=3 [2318s]
+      lp round 2: rows 3583 cols 2615 t=0.679076 U=0.679076 badc=0 badr=1 [2335s]
+      lp round 3: rows 3584 cols 2615 t=0.679076 U=0.679076 badc=0 badr=0 [2353s]
+  it=5 rows=6220/3539 cols=2752 LP=0.679076 U=0.679076 supp(mu)=1539 supp(nu)=1650 minF=0.64348 ratio=0.9476 viol=152 beams/LP=0.9484 sunit/LP=0.9632 inc2=170 inc3=109 [lp 53s(3) 2adic 117s 3adic 63s mix 88s low 5s su 220s pol 23s; total 2870s]
+  time limit
+RESULT K=192: LP=0.679076 U_float=0.679076 ratio=0.9476 rows=6220 time=2870s -> ub_K192.json

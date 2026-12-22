@@ -1,0 +1,1 @@
+lb_K44_c0.995_j1_r1.json: K=44 D=None L=0.800873802; core2 re-run (s=9): certified=True nodes=4.575e+09  [352s]

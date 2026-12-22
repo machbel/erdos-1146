@@ -1,0 +1,1 @@
+RESULT K=44: F_mu >= 0.800874 certified on [2^-44, 2^-1]: ALL of Theta: lambda >= L; nodes=4.574e+09 time=711s -> lb_K44_c0.995_j1_r1.json

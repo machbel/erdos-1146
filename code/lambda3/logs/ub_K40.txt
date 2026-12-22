@@ -1,0 +1,9 @@
+K=40 P=128 |T|=538 bmax=25 B=32768 mixed=True
+  warm start from struct_K40.json (K=40): 279 points, 352 columns
+  warm start from ub_K40_mixed.json (K=40): 1874 points, 374 columns
+      lp round 1: rows 2153 cols 538 t=0.824196 U=0.824196 badc=0 badr=0 [1s]
+  it=1 rows=2153/792 cols=272 LP=0.824196 U=0.824196 supp(mu)=224 supp(nu)=237 minF=0.82377 ratio=0.9995 viol=1 beams/LP=0.9999 sunit/LP=0.9996 inc2=18 inc3=13 [lp 0s(1) 2adic 1s 3adic 1s mix 1s low 2s su 3s pol 1s; total 10s]
+      lp round 1: rows 793 cols 272 t=0.824190 U=0.824190 badc=0 badr=0 [10s]
+  it=2 rows=2154/796 cols=271 LP=0.824190 U=0.824190 supp(mu)=224 supp(nu)=233 minF=0.82388 ratio=0.9996 viol=0 beams/LP=0.9999 sunit/LP=0.9996 inc2=18 inc3=13 [lp 0s(1) 2adic 1s 3adic 1s mix 1s low 1s su 2s pol 1s; total 17s]
+  converged (oracles find nothing below (1-stop)*LP twice in a row, or no violator)
+RESULT K=40: LP=0.824190 U_float=0.824190 ratio=0.9996 rows=2154 time=17s -> ub_K40.json
