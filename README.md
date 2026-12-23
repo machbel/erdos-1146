@@ -30,6 +30,7 @@ This note proves the following. What is proved here, what rests on a cited theor
 20. **Reduction to three digit statements (Section 8⁗⁗⁗′, `notes/digit_reduction.md`).** For the fixed measure μ⋆, the two-dimensional hypothesis (D) is equivalent to three one-dimensional statements: K2 (binary digits of 3^n in windows of Cj exponents), K3 (2^n mod 3^j) and B (the top band). If H is essential, every window of 0.64j exponents contains some 3^n with ≫ j/log j binary digit changes among its lowest j digits (Proposition N3).
 21. **A cyclic reformulation (Section 8⁗⁗⁗′, `notes/cyclic_reformulation.md`).** H is essential if and only if half-density subsets of Z/2^k keep a vertex boundary bounded below under the shifts 2^a3^b (Theorem O1; probably known). Searches up to k = 20 find boundary about 0.45 for H and no trend. **Caveat (added later):** P23 = {2^a} ∪ {3^b} is provably not an essential component (it has O(log x) elements; Ruzsa's counting theorem as restated by Ge–Lê 2021, pp. 1–2), yet the same search gives a flat 0.36–0.38 for it at k = 10…18. So flat values at k ≤ 20 carry no weight for liminf g(2^k) > 0.
 22. **K2 at intermediate and bounded scales (Section 8⁗⁗⁗′, `notes/k2_wraps.md`, `notes/k2_conditional.md`).** K2 is equivalent to a statement about balanced ternary digits of r/2^j and to a linear bound for S-unit equations with a growing number of terms. Proved: an effective proportion ≫ (log T/j)^2 (Theorem A), and an ineffective bound for any fixed number of runs (Theorem B, from Evertse). The abc conjecture gives only a factor 2 over the trivial bound. K2 itself is not proved.
+23. **A spectral direction: Kazhdan constants of F (Section 8⁗⁗⁗″, `notes/kazhdan.md`).** λ(M,ω) is a localized Kazhdan constant of F, and Kaz(F)² = lim κ(τ) ≥ limsup λ (Theorem K1). So the Fourier conjecture, even with limsup, would answer Question 6.1 of Badea–Grivaux ("is {2^a3^b} a Kazhdan set?"), and a negative answer to that question would close the Fourier route at every scale. For 6-adic rational spectra the squared Kazhdan constant of {2^a} ∪ {3^b}, and of F, is exactly 1 (Theorem K3). For all rational spectra the squared constant is pinned between c*/(1+c*) and min(1,c*), where c* = 2(1−ρ*) and ρ* is the supremum of the Gauss periods of ⟨2,3⟩ mod N. So F is Kazhdan on root-of-unity spectra iff no finite ×2,×3-orbit measures tend to δ₀ (Theorem K5). Numerically ρ* = 0.2114, attained at N = 6553 = 3⁸ − 2³. Nothing here decides #1146.
 
 **Related work and priority (added 2026-12-23).** We did not know of the following when we wrote most of this repository, and several of our results overlap with it. Nothing in it has been independently reviewed, and we have not checked its proofs except where stated.
 - A public research log, GitHub repository `1337isnot1337/solved-conjectures`, issue 73 and the files `docs/erdos-essential-component-research.md` and `results/erdos-1146-expansion/` (first version 2026-11-20, a month before our first commit on 2026-12-20). It contains:
@@ -689,6 +690,19 @@ Full texts in `notes/digit_reduction.md`, `notes/cyclic_reformulation.md`, `note
 - **The obstruction, stated plainly.** To settle #1146 by this route one must exclude relations 3^{Cj}E − 2^jW = E′ with |E|, |E′| < 2^{j−1} and W having at most ηCj non-zero balanced ternary digits. Theorem B does this when ηCj is replaced by a constant.
 - **Verification.** Each note was read by one independent automated referee (no fatal or serious error; the errata are applied). Not formalized; no human has checked them.
 
+## 8⁗⁗⁗″. A spectral direction: Kazhdan constants of the Furstenberg set (a, a*, d)
+
+Full text in `notes/kazhdan.md`; programs in `code/kazhdan/`. Here Φ(σ) = sup_{h∈F} ∫f_h dσ, and Kaz(F)² = inf{Φ(σ): σ{0} = 0} (Lemma 1.1, standard).
+
+- **Theorem K1 (a; minimax part a\* from Kneser–Fan as stated by Sion 1958).** Let κ(τ) = inf{Φ(ν): ν on ‖θ‖ ≥ τ}. Then κ(τ) ↓ Kaz(F)² as τ → 0, and λ(M,ω) ≤ κ(ω/M). Consequences: if limsup λ > 0, F is a Kazhdan set; if F is not Kazhdan, then λ(M,ω_M) → 0 whenever ω_M/M → 0.
+- **Theorem K2 (a, via Theorem 3 of `notes/near_converse.md`).** Suppose some σ_n with σ_n{0} = 0 and Φ(σ_n) → 0 escape to 0 slowly, in the sense Φ(σ_n)·log log(1/τ(σ_n)) → 0, where τ(σ) is the median of ‖θ‖. Then H is not essential.
+- **Theorem K3 (a).** For measures on ℤ[1/6]/ℤ ∖ {0}, inf Φ_{P23} = inf Φ_F = 1. In that class P2 and P3 alone have constant 0.
+- **Proposition K4 (a).** If Kaz(F)² ≥ c, then every continuous ×2,×3-invariant μ has |μ̂(j)| ≤ √(1 − c/2) for j ≠ 0. Badea–Grivaux's Prop. 5.4 states 1 − c/2, but their printed proof gives only the square root.
+- **Theorem K5 (a).** Over rational spectra with denominators coprime to 6, the squared Kazhdan constant equals 2(1 − ρ*). Over all of ℚ/ℤ ∖ {0} it lies between c*/(1+c*) and min(1, c*). The following are equivalent: ρ* < 1; F is Kazhdan for root-of-unity spectra; finite orbit measures do not converge to δ₀; (E_per). This is a strong form of a question of Downarowicz–Huczek (arXiv:1901.01452).
+- **Proposition K5.2.** Unconditionally, 1 − ρ_N ≥ 1/log₂N (a) and 1 − ρ_N ≫ (log log N)^{3/2}/log N (a\*, Theorem 19). Essentiality of H would need 1 − ρ_N ≫ 1/log log N (Corollary K5.1).
+- **Numerics (d).** ρ_N ≤ 0.21141 for all N ≤ 2·10⁵ coprime to 6, and among 10 459 structured moduli up to 3·10⁶; the maximum is at N = 6553. There are rationals simple in both bases: Cesàro means C2 + C3 = 1.154 < 2.
+- **Verification.** Sections 1–5 and Section 5b were each read by one independent automated referee (no fatal error; one serious citation error, fixed; minor errata applied; see `notes/referee/kazhdan.md`). Not formalised; no human has checked them.
+
 ## 9. Formal verification in Lean 4
 
 The directory `lean/` is a Lean 4 project (Lean `v4.37.1`, Mathlib `v4.37.1`). Every theorem listed below is proved without `sorry`, and `#print axioms` reports only the standard axioms `propext`, `Classical.choice` and `Quot.sound` (`lean/Axioms.lean`).
@@ -758,4 +772,8 @@ Errors are still possible; corrections are welcome.
 - C. L. Stewart, On the representation of an integer in two different bases, *J. reine angew. Math.* 319 (1980), 63–72.
 - J. Bourgain, E. Lindenstrauss, Ph. Michel, A. Venkatesh, Some effective results for ×a×b, *Ergodic Theory Dynam. Systems* 29 (2009), 1705–1722.
 - H. Furstenberg, Disjointness in ergodic theory, *Math. Systems Theory* 1 (1967), 1–49.
+- C. Badea, S. Grivaux, Kazhdan constants, continuous probability measures with large Fourier coefficients and rigidity sequences, arXiv:1804.01369.
+- C. Badea, S. Grivaux, É. Matheron, Rigidity sequences, Kazhdan sets and group topologies on the integers, arXiv:1812.09014.
+- M. Sion, On general minimax theorems, *Pacific J. Math.* 8 (1958), 171–176.
+- T. Downarowicz, D. Huczek, Empirical approach to the ×2, ×3 conjecture, arXiv:1901.01452.
 - erdosproblemaday.com, working report on #1146 (boundary-zero criterion, periodic competitors, CP-SAT values).

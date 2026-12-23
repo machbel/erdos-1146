@@ -247,6 +247,22 @@ This table covers the 17 items of the introduction of `README.md`, the sections 
 | Theorem Q7, Lemma Q8, Proposition Q10 | k2_conditional | a | – | one independent referee |
 | K2, K3, B; positive limit of λ | – | open | – | – |
 
+### Item 23. Kazhdan constants (`notes/kazhdan.md`)
+
+| result | where | status | cited input | checked by |
+|---|---|---|---|---|
+| Lemma 1.1 | kazhdan §1 | a (known) | – | one independent referee |
+| Theorem K1 (1), (3); Corollaries K1.1, K1.2 | kazhdan §2 | a | – | one independent referee |
+| Theorem K1 (2) | kazhdan §2 | a\* | Kneser–Fan minimax, Sion (1958) Thm 4.2′ | one independent referee; statement read in the paper |
+| Corollary K1.3 | kazhdan §2 | a\* | Badea–Grivaux, arXiv:1804.01369, Thm 2.2 | one independent referee |
+| Theorem K2, Corollary K2.1 | kazhdan §3 | a | Theorem 3 of `notes/near_converse.md` | one independent referee |
+| Theorem K3 | kazhdan §4 | a | – | one independent referee; part 2 brute-forced in exact arithmetic |
+| Proposition K4 | kazhdan §5 | a | – | one independent referee; BG Prop. 5.4 citation corrected |
+| Theorem K5, Corollary K5.1, Proposition K5.2(1) | kazhdan §5b | a | K3, K2.1 | a second independent referee; K5.2(1) tested for N ≤ 4000 |
+| Proposition K5.2(2) | kazhdan §5b | a\* | Theorem 19 (Ford) | a second independent referee |
+| ρ* = 0.2114; C2 + C3 = 1.154; K3 family values | kazhdan §5b, §7 | d | – | script |
+| Question 6.1 of Badea–Grivaux; ρ* < 1 | – | open | – | – |
+
 ### Formal verification (README Section 9)
 
 | what | status | checked by |

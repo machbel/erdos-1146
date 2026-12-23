@@ -1,0 +1,2 @@
+I0=6 N=96 K=8  max_h cost = 1.1996 at (a,b)=(74, 15)
+pure 3^b, b large: 0.9867 ; pure 2^a, a large: 0.9878
