@@ -18,3 +18,12 @@ Findings and what was done:
 
 A second independent automated referee (no verdict given) re-derived Section 5b. Verdict: **no fatal or serious error.** It checked K5(1)–(3), K5.1 and K5.2 line by line, tested K5.2(1) numerically on all $N\le4000$ and all cosets (minimum of $(1-\mathrm{Re}\,\eta)\log_2N$ is $2.90$, at $N=5$) and reproduced $\max_{N\le3000}\rho_N=0.16419$. Findings, all fixed: (E$_{\rm per}$) as literally written in idea_A is false for non-unit $k$ (now stated for units, with a footnote); the class in K5(3)(ii) described by eigenvectors rather than spectrum; a ceiling in the (i)$\Rightarrow$(iv) step; K5.1 credited to idea_A A2 + Theorem 3 (not new in substance); "converse" changed to "partial converse"; Downarowicz–Huczek's shadow concentrations described as they do; placeholders and cross-references filled.
 
+
+## Third referee (Section 5c)
+
+No fatal error. All table entries were re-run and matched. The residue enumeration (pre-periods included), the symmetrisation and the reported maximum were checked, and one returned measure was verified against all h = 2^a3^b with a, b < 400 in exact residue arithmetic. Three serious findings, all about wording, were fixed:
+- the claim about which moduli were tested;
+- "the constant is decided near the axes", now "the method loses the factor 2 only there";
+- the pointwise vs uniform form of the sufficient condition for P23.
+
+Minor findings, also fixed: the Ruzsa citation; known non-essential Kazhdan sets ({2^k+k}); the S_L count (now S_L^+); the papers searched; the rate in Q; floating point vs certificate; the constants (1−ε)²; v ≥ 1 in 3^{2^v} ≡ 1+2^{v+2}.

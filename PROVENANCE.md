@@ -261,7 +261,9 @@ This table covers the 17 items of the introduction of `README.md`, the sections 
 | Theorem K5, Corollary K5.1, Proposition K5.2(1) | kazhdan §5b | a | K3, K2.1 | a second independent referee; K5.2(1) tested for N ≤ 4000 |
 | Proposition K5.2(2) | kazhdan §5b | a\* | Theorem 19 (Ford) | a second independent referee |
 | ρ* = 0.2114; C2 + C3 = 1.154; K3 family values | kazhdan §5b, §7 | d | – | script |
-| Question 6.1 of Badea–Grivaux; ρ* < 1 | – | open | – | – |
+| Finite Kazhdan LPs (Q ≤ 51840) | kazhdan §5c | d | – | a third independent referee (re-ran all entries; one ν checked in exact residue arithmetic) |
+| BG construction loses 1/2 only on R_φ; P23-Kazhdan ⇒ Question 6.1; inf S > 0 ⇒ P23 Kazhdan; sumset equivalence | kazhdan §5c | a\* (BG Thm 2.4) / a / c | Badea–Grivaux Thm 2.4 | a third independent referee |
+| Question 6.1 of Badea–Grivaux; ρ* < 1; is P23 Kazhdan? | – | open | – | – |
 
 ### Formal verification (README Section 9)
 

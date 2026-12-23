@@ -25,7 +25,7 @@ $$\Phi_Q(\sigma)=\sup_{h\in Q}\int f_h\,d\sigma ,\qquad \Phi=\Phi_F .$$
 
 **Choice.** The previous rounds all stopped at the same missing statement: a positive-proportion, single-scale ("localized") ×2×3 statement, in the form of (D), of the digit statements K2/K3 of `digit_reduction.md`, or of a Subspace-type inequality with linear loss and a growing number of terms. Of the three suggested directions, the 2-adic short-orbit one (3) is a re-run of the Korobov/Weyl range already worked out in `korobov_range.md` and `k2_conditional.md`, and the $\mathbb F_q[t]$ contrast (2) leads, as far as I could see, back to the same digit/carry statement. The spectral direction (1) asks a different question: what happens if the localization $h\le M$ is removed? This is exactly the Kazhdan property, a question with its own literature (Badea–Grivaux 2017, 2018; Badea–Grivaux–Matheron 2019) and its own open problem. It was not examined in any earlier round. I chose it to find out (i) how the two problems are related, and (ii) whether the unlocalized problem is easier and can say anything back about #1146.
 
-**Sources read.** C. Badea, S. Grivaux, *Kazhdan constants, continuous probability measures with large Fourier coefficients and rigidity sequences*, arXiv:1804.01369v2 (read: Def. 1.1, Thm 1.2, Thms 2.1–2.2, Prop. 5.4, Sect. 6.1–6.2, Question 6.1); C. Badea, S. Grivaux, É. Matheron, *Rigidity sequences, Kazhdan sets and group topologies on the integers*, arXiv:1812.09014v2 (Sect. 6: the question is still listed as open there, as Question 6.2); M. Sion, *On general minimax theorems*, Pacific J. Math. 8 (1958) 171–176 (Theorem 4.2′, Kneser–Fan). A web search (2026-12-23) found no later answer to Question 6.1.
+**Sources read.** C. Badea, S. Grivaux, *Kazhdan constants, continuous probability measures with large Fourier coefficients and rigidity sequences*, arXiv:1804.01369v2 (read: Def. 1.1, Thm 1.2, Thms 2.1–2.2, Prop. 5.4, Sect. 6.1–6.2, Question 6.1); C. Badea, S. Grivaux, É. Matheron, *Rigidity sequences, Kazhdan sets and group topologies on the integers*, arXiv:1812.09014v2 (Sect. 6: the question is still listed as open there, as Question 6.2); M. Sion, *On general minimax theorems*, Pacific J. Math. 8 (1958) 171–176 (Theorem 4.2′, Kneser–Fan). Later rounds also read: Badea–Grivaux arXiv:1601.04289 (Examples 7.2–7.3) and arXiv:1804.01363 (searched), and Downarowicz–Huczek arXiv:1901.01452. A web search (2026-12-23) found no later answer to Question 6.1.
 
 **Results.**
 
@@ -219,6 +219,42 @@ So the three regimes are now explicit for periodic orbits:
 - Divisors $N\le3\cdot10^6$ of $2^A\pm3^B$ and $2^A3^B\pm1$ ($A,B\le26$ resp. $\le30$; `rho_family.py`, `rho_family_plus.py`; 10 459 moduli): no value above $0.21141$; the largest new one is $0.17909$ at $N=523265$.
 - So the evidence (d) is $\rho^*=0.2114\ldots$, attained at a small modulus, which would give $c^*\approx1.577$ and, by K5(2), a Kazhdan constant$^2$ for all rational spectra between $0.61$ and $1$. Proposition D2 of idea_D (c, ineffective) explains why large moduli should do worse: an orbit concentrated near $0$ needs unboundedly many triangle apexes.
 
+## 5c. Third round: finite Kazhdan LPs, and where the Badea–Grivaux bound is lost (a, c, d)
+
+**Finite LPs (d).** Fix a modulus $Q$. On $\frac1Q\mathbb Z/\mathbb Z$ the function $f_h$ depends only on $h\bmod Q$, and $\{2^a3^b\bmod Q\}$ is finite (it includes the pre-periods when $2$ or $3$ divides $Q$). So $\min_\nu\max_{h\in F}\int f_h\,d\nu$, over probability measures $\nu$ on $\frac1Q\mathbb Z/\mathbb Z\setminus\{0\}$, is a finite LP. It is computed by `kaz_lp.py`, and by `kaz_lp_p23.py` for $h\in P_{23}$ only. Symmetrising $x\leftrightarrow-x$ loses nothing. The reported value is the maximum over the complete residue list for the returned $\nu$. By Lemma 1.1 it is an upper bound for $\mathrm{Kaz}(F)^2$, attained by an explicit rational measure. The LPs are solved in floating point: a value below $1$ would still need exact or interval re-evaluation to certify $\mathrm{Kaz}(F)^2<1$ (BG give $\le1$).
+
+| $Q$ | type | $F$ | $P_{23}$ |
+|---|---|---|---|
+| $432=2^43^3$ | 6-adic | 1.4175 | 1.3220 |
+| $5184=2^63^4$ | 6-adic | 1.3302 | 1.2241 |
+| $20736=2^83^4$ | 6-adic | 1.2927 | 1.1939 |
+| $8640=2^63^3\cdot5$ | mixed | 1.3114 | 1.2139 |
+| $12096=2^63^3\cdot7$ | mixed | 1.3168 | 1.2009 |
+| $51840=2^73^4\cdot5$ | mixed | 1.2803 | – |
+| $6553$ (prime) | coprime | 1.5772 | 1.5772 |
+
+All moduli run: $2^i3^jN'$ with $N'\in\{1,5,7,13,35\}$ and $Q\le51840$ (outputs `kazlp_6adic.txt`, `kazlp_mixed.txt`, `kazlp_p23.txt`), and $Q=6553$. Primes other than $5,7,13,6553$, and $N'=11$ and others, were not tested.
+
+Reading:
+- For 6-adic $Q$ the values are $\ge1$ by K3(2). K3(3) bounds them above by about $1+O(\log\log Q/\log Q)$, since the number of scales is about $\log Q$. The slow decrease is consistent with this. That the mixed values also tend to $1$ is extrapolation (c): for mixed $Q$ the proved lower bound is only $c^*/(1+c^*)$.
+- At $Q=6553$ the value is exactly $2(1-\rho_{6553})=1.577178$. Since $6553$ is prime, every $\nu$ on $\frac1{6553}\mathbb Z/\mathbb Z\setminus\{0\}$ is a mixture of coset measures, and averaging over $G_{6553}$ gives the value at least the minimum over cosets (K5(1)). The orbit measure attains it.
+- For none of the tested moduli does a measure on $\frac1Q\mathbb Z/\mathbb Z$ give a value below $1$.
+
+**Where the Badea–Grivaux method loses the factor 2 (a\* from BG Theorem 2.4 as read; reading c).** Their Theorem 2.4 holds for every $\varphi$ with $\varphi(k)\to\infty$ and the cone $D_\varphi=\{(k,k'):0\le k'\le\varphi(k)\}$. Its density hypothesis holds for $m_k=2^k$, $n_{k'}=3^{k'}$: for dyadic $\theta$ one has $2^k3^{k'}\theta\equiv0$ for large $k$, uniformly in $k'$. The swapped cone $D'_\varphi$ works the same way with triadic rationals. Take $\varphi(k)\ge k$, so that $D_\varphi\cup D'_\varphi$ covers all pairs, and $|\hat\mu_i-1|<\varepsilon$ on the respective cones. Then $\sigma=\frac12(\mu_1*\tilde\mu_1+\mu_2*\tilde\mu_2)$ satisfies:
+- $\hat\sigma\ge(1-\varepsilon)^2$ on $D_\varphi\cap D'_\varphi$;
+- $\hat\sigma\ge(1-\varepsilon)^2/2$ on the rest, $R_\varphi=\{k'>\varphi(k)\}\cup\{k>\varphi(k')\}$.
+
+For fast $\varphi$, $R_\varphi$ is a pair of thin regions along the axes. So this method loses the factor $1/2$ only on sets like $R_\varphi$, and to improve the constant this way one must handle such sets. $P_{23}$ is their extreme case (c). This does not show that the optimal constant is decided there: a union of non-Kazhdan pieces can be Kazhdan. Two consequences:
+- $P_{23}\subseteq F$, so **a positive answer to "is $\{2^k\}\cup\{3^k\}$ a Kazhdan set?" would answer Question 6.1 positively.** I searched the four Badea–Grivaux(–Matheron) extractions (arXiv:1601.04289, 1804.01369, 1804.01363, 1812.09014) and found this question neither posed nor answered there. The nearest is BGM's Question 6.3, whether $2^k+3^k$ is a rigidity sequence, which is a different question.
+- By K3(1) and Lemma 1.1, $\mathrm{Kaz}(P_{23})^2\ge\frac12\inf_{\theta\ne0}S(\theta)$. So $P_{23}$ is Kazhdan as soon as $\inf_{\theta\ne0}S(\theta)>0$. This is a *uniform* statement: there is $c>0$ such that every non-zero real has, at all large scales $T$, Cesàro mean at least $c$ in base 2 or in base 3, counted from the start. (Knowing only $S(\theta)>0$ for each $\theta$ would not suffice.) No theorem I know gives it. Equidistribution results of Hochman–Shmerkin type need positive dimension, while the obstruction here is $\delta_0$.
+- Remark: $P_{23}$ is not an essential component (Ruzsa, *Proc. LMS* 54 (1987): essential components have $\gg(\log x)^{1+\delta}$ elements up to $x$). That Kazhdan sets need not be essential is already known unconditionally. For example, $\{2^k+k\}$ is Kazhdan (BG, arXiv:1601.04289, Example 7.2) and has $O(\log x)$ elements.
+
+**Sumsets (a, standard).** For unit $x$: $\|U^{a+b}x-x\|\le\|U^ax-x\|+\|U^bx-x\|$. So for each fixed $L$, $F$ is Kazhdan iff the set $S_L^+$ of sums of at most $L$ elements of $F$ is, and $\mathrm{Kaz}(F)\le\mathrm{Kaz}(S_L^+)\le L\,\mathrm{Kaz}(F)$. This does not help. $S_L^+$ has $O((\log x)^{2L})$ elements up to $x$, trivially, so it has density $0$ and density-type Kazhdan criteria do not apply. With signs allowed, density $0$ and the fact that $F$ is not an additive basis of bounded order are in the literature: the nullpotency results quoted in BGM 1812, Section 1.
+
+**The $\mathbb F_2[t]$ contrast (c).** The analogue of #1146 in $\mathbb F_2[t]$ is reported to be negative via Frobenius, in the related-work sources listed in the README; I did not check that proof. A plausible reason is Lucas's theorem: $(t+1)^b$ has only $2^{s_2(b)}$ terms, so the analogue of $3^b$ is sparse for most $b$. In $\mathbb Z$ an analogue of this sparsity holds only 2-adically, in the low binary digits: $3^{2^v}\equiv1+2^{v+2}\pmod{2^{v+3}}$ for $v\ge1$. The effective Theorem A of `k2_wraps.md` already uses this. Going further requires the binary density of $3^b$ (Proposition N3 of `digit_reduction.md`), the known wall.
+
+**Review (third round).** An independent automated referee, not told the verdict, re-ran every table entry and checked the residue enumeration, the symmetrisation and the true maximum. It also verified one returned $\nu$ against all $h=2^a3^b$ with $a,b<400$ in exact residue arithmetic. It found no fatal error. Its serious findings were overclaims in wording: the tested moduli, the BG "decided near the axes" sentence, and the pointwise versus uniform statement. These and its minor points (Ruzsa citation; known non-essential Kazhdan sets; the $S_L$ count; papers searched; rate in $Q$; certification in floating point; constants $(1-\varepsilon)^2$; $v\ge1$) are corrected above.
+
 ## 6. What does not work, and why (c)
 
 - **Extending K3 to all rational spectra.** Part 1 of K3 gives, for $\sigma$ carried by $\mathbb Q/\mathbb Z\setminus\{0\}$, $\Phi_{P_{23}}(\sigma)\ge2-s^*$ with $s^*=\sup_\theta(\mathrm{Re}\,\eta_2(\theta)+\mathrm{Re}\,\eta_3(\theta))$, where $\eta_2,\eta_3$ are the orbit means of $\cos2\pi(\cdot)$. Numerically $s^*\ge1.42$ (Section 7), so this bounds $\Phi_{P_{23}}$ only by $0.58$ here, and the inf over rationals may be much lower. Proving $s^*<2$ would already show that $P_{23}$ (hence $F$) is Kazhdan relative to periodic representations. But a rational with $C_2+C_3$ small is a rational whose binary and ternary periods both have few digit changes. Writing both periods as sums of blocks gives an $S$-unit equation whose number of terms grows with the period: the same wall as Theorem Q7 of `exp1146q`.
@@ -264,5 +300,5 @@ A second independent automated referee (no verdict given) re-derived Section 5b.
 ## 9. Files
 
 - `notes/kazhdan.md` (this note); referee summaries are in Sections 8 and 8b and in `notes/referee/kazhdan.md`.
-- `code/kazhdan/`: `gauss_scan.py`, `c23_scan.py`, `c23_family.py`, `c23_family2.py`, `smooth6_check.py`, `rho_scan.py`, `rho_family.py`, `rho_family_plus.py` and their outputs `*.txt`. Run them from that folder (`rho_family*.py` import `rho_scan.py`; they need numpy and sympy).
+- `code/kazhdan/`: `gauss_scan.py`, `c23_scan.py`, `c23_family.py`, `c23_family2.py`, `smooth6_check.py`, `rho_scan.py`, `rho_family.py`, `rho_family_plus.py`, `kaz_lp.py`, `kaz_lp_p23.py` and their outputs `*.txt`. Run them from that folder (`rho_family*.py` import `rho_scan.py`; they need numpy and sympy).
 - Sources read (not redistributed): arXiv:1804.01369v2, arXiv:1812.09014v2, Sion 1958, arXiv:1901.01452v1.
