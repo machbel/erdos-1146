@@ -228,12 +228,13 @@ So the three regimes are now explicit for periodic orbits:
 | $432=2^43^3$ | 6-adic | 1.4175 | 1.3220 |
 | $5184=2^63^4$ | 6-adic | 1.3302 | 1.2241 |
 | $20736=2^83^4$ | 6-adic | 1.2927 | 1.1939 |
+| $248832=2^{10}3^5$ | 6-adic | 1.2324 | – |
 | $8640=2^63^3\cdot5$ | mixed | 1.3114 | 1.2139 |
 | $12096=2^63^3\cdot7$ | mixed | 1.3168 | 1.2009 |
 | $51840=2^73^4\cdot5$ | mixed | 1.2803 | – |
 | $6553$ (prime) | coprime | 1.5772 | 1.5772 |
 
-All moduli run: $2^i3^jN'$ with $N'\in\{1,5,7,13,35\}$ and $Q\le51840$ (outputs `kazlp_6adic.txt`, `kazlp_mixed.txt`, `kazlp_p23.txt`), and $Q=6553$. Primes other than $5,7,13,6553$, and $N'=11$ and others, were not tested.
+All moduli run: $2^i3^jN'$ with $N'\in\{1,5,7,13,35\}$ and $Q\le51840$, plus $Q=2^{10}3^5=248832$ ($2^93^5$ timed out) (outputs `kazlp_6adic.txt`, `kazlp_mixed.txt`, `kazlp_p23.txt`), and $Q=6553$. Primes other than $5,7,13,6553$, and $N'=11$ and others, were not tested.
 
 Reading:
 - For 6-adic $Q$ the values are $\ge1$ by K3(2). K3(3) bounds them above by about $1+O(\log\log Q/\log Q)$, since the number of scales is about $\log Q$. The slow decrease is consistent with this. That the mixed values also tend to $1$ is extrapolation (c): for mixed $Q$ the proved lower bound is only $c^*/(1+c^*)$.
